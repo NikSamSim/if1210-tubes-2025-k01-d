@@ -1,10 +1,20 @@
 // Include any necessary headers
 #include <stdio.h>
-#include "header/tes.h"
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include "header/function.h"
+#include "header/adt.h"
+#include "header/Boolean.h"
 
 int main() {
-    // Your code goes here
-    printf("Hello, World!\n");
-    tes();
-    return 0;
+    boolean login =  FALSE ; char input ='r' ;
+    printf("Apakah anda mau login?(y/n) ") ;
+    scanf("%c", &input);
+    if(input == 'y') login = TRUE ;
+    while(login){
+        keluarProgram(&login) ;
+    }
+    printf("Terima kasih udah menggunakan!\n") ; 
+
 }
