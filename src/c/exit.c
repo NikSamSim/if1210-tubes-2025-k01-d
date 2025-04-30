@@ -1,19 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "function.h"
 #include "Boolean.h"
 #include "adt.h"
 
-void exit(boolean *status){
-    if(status == TRUE){
+void keluarProgram(boolean *status){
+    if(*status == TRUE){
         char simpanFile ;
-        scanf("Apakah Anda mau melakukan penyimpanan file yang sudah diubah? (y/n) %c", &simpanFile) ;
-        while(simpanFile != 'y' && simpanFile != 'Y' && simpanFile != 'n' && simpanFile != 'N'){
-            scanf("Apakah Anda mau melakukan penyimpanan file yang sudah diubah? (y/n) %c", &simpanFile) ;
+        while(TRUE){
+            printf("Apakah Anda mau melakukan penyimpanan file yang sudah diubah? (y/n) ");
+            scanf(" %c", &simpanFile) ;
+            if(simpanFile == 'y' || simpanFile == 'n') break ;
         }
         if (simpanFile == 'y'){
-            save() ;
+            //save() ;
             *status = FALSE ;
         } else {
             *status = FALSE ;
