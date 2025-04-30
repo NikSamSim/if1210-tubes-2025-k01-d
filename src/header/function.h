@@ -8,7 +8,7 @@
 
 void lupapassword(databasePengguna *db);
 /* I.S. */
-void exit(boolean *status) ;
+void keluarProgram(boolean *status) ;
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
         */
 #endif

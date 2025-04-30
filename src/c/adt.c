@@ -19,8 +19,8 @@ typedef enum{
 } status ;
 
 typedef struct{
-    char *username[50];
-    char *password[50];
+    char *username;
+    char *password;
     status status ;
 } pengguna ; 
 
