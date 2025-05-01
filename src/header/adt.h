@@ -56,9 +56,8 @@ typedef struct{
 } Pengguna;
 
 typedef struct{
-    Pengguna *data;
-    int jumlah;
-    int kapasitas;
+    Pengguna data[MAX_USER];
+    int pengguna_aktif;
 } DatabasePengguna;
 
 
