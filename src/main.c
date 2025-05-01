@@ -14,16 +14,14 @@ int main()
 
     CreateDatabase(&db);
     CreateDatabasePasien(&dp);
-    LoadUsers("users.csv", &db, &dp);
+    LoadUsers(&db, &dp);
 
     printf("Data Pengguna:\n");
     for (int i = 0; i < db.jumlah; ++i)
     {
-        printf("ID: %d, Username: %s, Nama: %s, Email: %s\n",
+        printf("ID: %d, Username: %s\n",
                db.data[i].id,
-               db.data[i].username,
-               db.data[i].nama,
-               db.data[i].email);
+               db.data[i].username);
     }
 
     int pilihan;

@@ -26,12 +26,12 @@ char *ParsingBuffer(const char *buffer)
     return (*ptr == ';') ? token : NULL;
 }
 
-void LoadUsers(const char *nama_file, DatabasePengguna *pengguna, DatabasePasien *pasien)
+void LoadUsers(DatabasePengguna *pengguna, DatabasePasien *pasien)
 {
-    FILE *file = fopen(nama_file, "r");
+    FILE *file = fopen("user.csv", "r");
     if (file == NULL)
     {
-        printf("File %s tidak ditemukan.\n", nama_file);
+        printf("File user.csv tidak ditemukan.\n");
         return;
     }
 
@@ -39,9 +39,6 @@ void LoadUsers(const char *nama_file, DatabasePengguna *pengguna, DatabasePasien
     int isHeader = 1;
     int count = 0;
     int count_pasien = 0;
-
-    pengguna->data = malloc(sizeof(Pengguna) * MAX_CAPACITY);
-    pasien->data = malloc(sizeof(Pasien) * MAX_CAPACITY);
 
     while (fgets(buffer, sizeof(buffer), file))
     {

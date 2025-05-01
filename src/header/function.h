@@ -16,7 +16,7 @@ int SearchUser(DatabasePengguna *db, const char *username);
 
 void CreateDatabasePasien(DatabasePasien *dp);
 
-void LoadUsers(const char *nama_file, DatabasePengguna *pengguna, DatabasePasien *pasien);
+void LoadUsers(DatabasePengguna *pengguna, DatabasePasien *pasien);
 
 void Login(DatabasePengguna *db, int *status_login);
 

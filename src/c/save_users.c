@@ -41,5 +41,4 @@ void SaveUsersToCSV(const char *filename, DatabasePengguna *users, DatabasePasie
     }
 
     fclose(file);
-    printf("Data berhasil disimpan ke %s.\n", filename);
 }
