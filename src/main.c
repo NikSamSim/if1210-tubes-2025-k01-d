@@ -8,11 +8,14 @@
 #include "header/Boolean.h"
 
 int main() {
+    pengguna *currentUser = NULL;
+    
     boolean login =  FALSE ; char input ='r' ;
     printf("Apakah anda mau login?(y/n) ") ;
     scanf("%c", &input);
     if(input == 'y') login = TRUE ;
     while(login){
+        help(currentUser);
         keluarProgram(&login) ;
     }
     printf("Terima kasih udah menggunakan!\n") ; 
