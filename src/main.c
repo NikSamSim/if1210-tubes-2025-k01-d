@@ -32,20 +32,20 @@ int main() {
     pengguna dummyManager = {"nimonsslatte", "password123", MANAGER};
     pengguna dummyDokter = {"Neroifa", "password123", DOKTER};
     pengguna dummyPasien = {"GRO", "password123", PASIEN};
-    pengguna *currentUser = NULL;
+    pengguna *current = NULL;
 
     char pilihan;
     printf("infokan role apa dawg? (m = manager, d = dokter, p = pasien, n = lom login x = keluar): ");
     scanf(" %c", &pilihan);
 
     if (pilihan == 'm') {
-        currentUser = &dummyManager;
+        current = &dummyManager;
     } else if (pilihan == 'd') {
-        currentUser = &dummyDokter;
+        current = &dummyDokter;
     } else if (pilihan == 'p') {
-        currentUser = &dummyPasien;
+        current = &dummyPasien;
     } else if (pilihan == 'n') {
-        currentUser = NULL;
+        current = NULL;
     } else if (pilihan == 'x') {
         printf("Keluar program...\n");
         return 0;
@@ -54,7 +54,7 @@ int main() {
         return 0;
     }
 
-    help(currentUser);
+    Help(current);
 
 //kode run dari gpt hehe
 
