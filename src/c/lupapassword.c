@@ -6,11 +6,12 @@
 #include "adt.h"
 
 void lupapassword(databasePengguna *db){
-    char *username ; char *kode_unik ;
+    char *username ; char *kode_unik ; char *rle_result ;
     scanf("Username: %s", username) ;
     scanf("Kode Unik: %s", kode_unik) ;
 
-    for(int i = 0 ; i < db->jumlah_pengguna ; i++){
-        
-    }
+    boolean status_username = FALSE ;
+    
+
+    
 }
