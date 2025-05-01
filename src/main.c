@@ -7,14 +7,29 @@
 #include "header/adt.h"
 #include "header/Boolean.h"
 
-int main() {
-    boolean login =  FALSE ; char input ='r' ;
-    printf("Apakah anda mau login?(y/n) ") ;
-    scanf("%c", &input);
-    if(input == 'y') login = TRUE ;
-    while(login){
-        keluarProgram(&login) ;
-    }
-    printf("Terima kasih udah menggunakan!\n") ; 
+int main()
+{
+    DatabasePengguna db;
+    DatabasePasien dp;
 
+    CreateDatabase(&db);
+    CreateDatabasePasien(&dp);
+    LoadUsers("users.csv", &db, &dp);
+
+    printf("Data Pengguna:\n");
+    for (int i = 0; i < db.jumlah; ++i)
+    {
+        printf("ID: %d, Username: %s, Nama: %s, Email: %s\n",
+               db.data[i].id,
+               db.data[i].username,
+               db.data[i].nama,
+               db.data[i].email);
+    }
+
+    int pilihan;
+    scanf("%d", &pilihan);
+
+    printf("Data pengguna berhasil dimuat.\n");
+    int status_login = 0;
+    Login(&db, &status_login);
 }

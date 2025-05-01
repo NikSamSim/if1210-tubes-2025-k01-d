@@ -26,7 +26,7 @@ char *ParsingBuffer(const char *buffer)
     return (*ptr == ';') ? token : NULL;
 }
 
-void LoadUser(const char *nama_file, DatabasePengguna *pengguna, DatabasePasien *pasien)
+void LoadUsers(const char *nama_file, DatabasePengguna *pengguna, DatabasePasien *pasien)
 {
     FILE *file = fopen(nama_file, "r");
     if (file == NULL)

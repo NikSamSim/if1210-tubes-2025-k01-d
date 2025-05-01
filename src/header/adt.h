@@ -83,10 +83,4 @@ typedef struct
     int kapasitas;
 } DatabasePasien;
 
-void CreateDatabase(DatabasePengguna *db);
-
-void AddNewUser(DatabasePengguna *db, Pengguna pengguna_baru);
-
-int SearchUser(DatabasePengguna *db, const char *username);
-
 #endif // ADT_H
