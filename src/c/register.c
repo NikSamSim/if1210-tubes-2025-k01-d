@@ -4,7 +4,7 @@
 #include "Boolean.h"
 #include "adt.h"
 
-void Register(DatabasePasien *dp, DatabasePengguna *db)
+void Register(databasePengguna *db)
 {
     printf(">>> Register\n");
     char username[50], password[50];
@@ -13,7 +13,7 @@ void Register(DatabasePasien *dp, DatabasePengguna *db)
     printf("Password: ");
     scanf("%s", password);
 
-    if (SearchPesien(dp, username) != -1)
+    if (SearchUser(db, username) != -1)
     {
         printf("Registrasi gagal! Pasien dengan nama Denis sudah terdaftar.");
     }

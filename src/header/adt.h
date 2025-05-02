@@ -45,18 +45,7 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
-    char riwayat_penyakit[];
-} Pengguna;
-
-typedef struct
-{
-    Pengguna *data;
-    int jumlah;
-    int kapasitas;
-} DatabasePengguna;
-
-typedef struct
-{
+    char riwayat_penyakit[500];
     float suhu_tubuh;
     int tekanan_darah_sistolik;
     int tekanan_darah_diastolik;
@@ -68,19 +57,13 @@ typedef struct
     int kadar_kolesterol;
     int kadar_kolestrol_ldl;
     int trombosit;
-} DataKesehatan;
+} Pengguna;
 
 typedef struct
 {
-    Pengguna *p;
-    DataKesehatan kesehatan;
-} Pasien;
-
-typedef struct
-{
-    Pasien *data;
+    Pengguna *data;
     int jumlah;
     int kapasitas;
-} DatabasePasien;
+} databasePengguna;
 
-#endif // ADT_H
+#endif

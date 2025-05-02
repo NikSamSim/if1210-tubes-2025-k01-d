@@ -9,25 +9,15 @@
 
 int main()
 {
-    DatabasePengguna db;
-    DatabasePasien dp;
+    databasePengguna db;
+    int status_login = 0;
 
     CreateDatabase(&db);
-    CreateDatabasePasien(&dp);
-    LoadUsers(&db, &dp);
+    LoadUser(&db);
 
     printf("Data Pengguna:\n");
     for (int i = 0; i < db.jumlah; ++i)
     {
-        printf("ID: %d, Username: %s\n",
-               db.data[i].id,
-               db.data[i].username);
+        printf("%d | %s | %s\n", db.data[i].id, db.data[i].username, db.data[i].password);
     }
-
-    int pilihan;
-    scanf("%d", &pilihan);
-
-    printf("Data pengguna berhasil dimuat.\n");
-    int status_login = 0;
-    Login(&db, &status_login);
 }

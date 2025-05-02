@@ -5,7 +5,7 @@
 #include "adt.h"
 #include "function.h"
 
-void Login(DatabasePengguna *db, int *status_login)
+void Login(databasePengguna *db, int *status_login)
 {
     if (*status_login == 0)
     {

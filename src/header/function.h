@@ -8,19 +8,11 @@
 
 #define MAX_PENYAKIT 100
 
-void CreateDatabase(DatabasePengguna *db);
+void CreateDatabase(databasePengguna *db);
+void AddNewUser(databasePengguna *db, Pengguna *p);
+void LoadUser(databasePengguna *db);
+void Login(databasePengguna *db, int *status_login);
 
-void AddNewUser(DatabasePengguna *db, Pengguna pengguna_baru);
-
-int SearchUser(DatabasePengguna *db, const char *username);
-
-void CreateDatabasePasien(DatabasePasien *dp);
-
-void LoadUsers(DatabasePengguna *pengguna, DatabasePasien *pasien);
-
-void Login(DatabasePengguna *db, int *status_login);
-
-void keluarProgram(boolean *status);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
 #endif
