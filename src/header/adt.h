@@ -45,25 +45,63 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
-    char riwayat_penyakit[500];
+    char riwayat_penyakit[50];
+} pengguna;
+
+typedef struct
+{
+    pengguna *data;
+    int jumlah;
+    int kapasitas;
+} databasePengguna;
+
+typedef struct
+{
+    pengguna *data;
     float suhu_tubuh;
     int tekanan_darah_sistolik;
     int tekanan_darah_diastolik;
     int detak_jantung;
     int saturasi_oksigen;
-    int kadar_gula_darah;
+    float kadar_gula_darah;
     float berat_badan;
-    int tinggi_badan;
-    int kadar_kolesterol;
-    int kadar_kolestrol_ldl;
-    int trombosit;
-} Pengguna;
+    float tinggi_badan;
+    float kadar_kolesterol;
+} pasien;
 
 typedef struct
 {
-    Pengguna *data;
+    pasien *data;
     int jumlah;
     int kapasitas;
-} databasePengguna;
+} databasePasien;
+
+typedef struct
+{
+    pengguna *data;
+    int ruang;
+} dokter;
+
+typedef struct
+{
+    dokter *data;
+    int jumlah;
+    int kapasitas;
+} databaseDokter;
+
+typedef struct
+{
+    pengguna *dokter;
+    int id_pasien[MAX_CAPACITY];
+    int jumlah_pasien;
+} ruangan;
+
+typedef struct
+{
+    int baris;
+    int kolom;
+    int kapasitas_ruangan;
+    ruangan **grid;
+} denah;
 
 #endif
