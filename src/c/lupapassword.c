@@ -5,13 +5,58 @@
 #include "Boolean.h"
 #include "adt.h"
 
-void lupapassword(databasePengguna *db){
-    char *username ; char *kode_unik ; char *rle_result ;
-    scanf("Username: %s", username) ;
-    scanf("Kode Unik: %s", kode_unik) ;
+void lupapassword(databasePengguna *db) {
+    char username[100], kode_unik[200];
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Kode Unik: ");
+    scanf("%s", kode_unik);
 
-    boolean status_username = FALSE ;
-    
+    int index_pengguna = -1;
+    for (int i = 0; i < db->pengguna_aktif; i++) {
+        if (strcmp(db->data[i].username, username) == 0) {
+            index_pengguna = i;
+            break;
+        }
+    }
 
-    
+    if (index_pengguna == -1) {
+        printf("Username tidak terdaftar!\n");
+        return;
+    }
+
+    // Buat RLE
+    int len = strlen(username);
+    char *rle_result = (char *)malloc(2 * len + 1); // max RLE size
+    if (!rle_result) {
+        fprintf(stderr, "Memory allocation failed.\n");
+        return;
+    }
+
+    int count, pos = 0;
+    for (int i = 0; i < len; i++) {
+        count = 1;
+        while (i < len - 1 && username[i] == username[i + 1]) {
+            count++;
+            i++;
+        }
+        if (count == 1)
+            pos += sprintf(rle_result + pos, "%c", username[i]);
+        else
+            pos += sprintf(rle_result + pos, "%d%c", count, username[i]);
+    }
+    rle_result[pos] = '\0';
+
+    if (strcmp(rle_result, kode_unik) == 0) {
+        printf("Halo %s %s, silahkan daftarkan ulang password anda!\n",
+               db->data[index_pengguna].role,
+               db->data[index_pengguna].username);
+        printf("Password Baru: ");
+        scanf("%s", db->data[index_pengguna].password);
+    } else {
+        printf("Kode unik salah!\n");
+    }
+
+    free(rle_result);
 }
+
