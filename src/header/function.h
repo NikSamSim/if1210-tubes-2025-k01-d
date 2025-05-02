@@ -19,5 +19,7 @@ void Login(databasePengguna *db, int *status_login);
 void Register(databasePengguna *db);
 
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
- */
+        */
+
+void lupaPassword(databasePengguna *db);
 #endif
