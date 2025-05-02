@@ -5,7 +5,7 @@
 #include "Boolean.h"
 #include "adt.h"
 
-void lupapassword(databasePengguna *db) {
+void lupaPassword(databasePengguna *db) {
     char username[100], kode_unik[200];
     printf("Username: ");
     scanf("%s", username);

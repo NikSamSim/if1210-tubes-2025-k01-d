@@ -8,13 +8,5 @@
 #include "header/Boolean.h"
 
 int main() {
-    boolean login =  FALSE ; char input ='r' ;
-    printf("Apakah anda mau login?(y/n) ") ;
-    scanf("%c", &input);
-    if(input == 'y') login = TRUE ;
-    while(login){
-        keluarProgram(&login) ;
-    }
-    printf("Terima kasih udah menggunakan!\n") ; 
 
 }
