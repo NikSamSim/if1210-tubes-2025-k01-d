@@ -8,5 +8,5 @@
 #include "header/Boolean.h"
 
 int main() {
-
+    
 }
