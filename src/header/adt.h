@@ -3,11 +3,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #define MAX_USER 100
 #define MAX_CAPACITY 100
 #define MAX_SIZE 51
 
-typedef enum{
+typedef enum
+{
     L,
     REGISTER,
     LOGOUT,
@@ -30,13 +32,15 @@ typedef enum{
     EXIT
 } perintah;
 
-typedef enum{
+typedef enum
+{
     MANAGER,
     DOKTER,
     PASIEN
 } role;
 
-typedef struct{
+typedef struct
+{
     int id;
     char username[50];
     char password[50];
@@ -55,11 +59,11 @@ typedef struct{
     int trombosit;
 } Pengguna;
 
-typedef struct{
-    Pengguna data[MAX_USER];
-    int pengguna_aktif;
+typedef struct
+{
+    Pengguna *data;
+    int jumlah;
+    int kapasitas;
 } databasePengguna;
 
-
-
-#endif // ADT_H
+#endif
