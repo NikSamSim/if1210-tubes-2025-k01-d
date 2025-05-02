@@ -13,7 +13,7 @@ void lupaPassword(databasePengguna *db) {
     scanf("%s", kode_unik);
 
     int index_pengguna = -1;
-    for (int i = 0; i < db->pengguna_aktif; i++) {
+    for (int i = 0; i < db->kapasitas; i++) {
         if (strcmp(db->data[i].username, username) == 0) {
             index_pengguna = i;
             break;
