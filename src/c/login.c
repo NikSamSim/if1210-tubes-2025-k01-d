@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Boolean.h"
 #include "adt.h"
 #include "function.h"
 
@@ -22,17 +21,17 @@ void Login(databasePengguna *db, int *status_login)
         {
             printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s\n", username);
         }
-        else if (db->data[found].password == password)
+        else if (strcmp(db->data[found].password, password) == 0)
         {
-            if (db->data[found].role == "Pasien")
+            if (strcmp(db->data[found].role, "manager") == 0)
             {
                 printf("Selamat datang Manager %s!\n", username);
             }
-            else if (db->data[found].role == "Manager")
+            else if (strcmp(db->data[found].role, "dokter") == 0)
             {
                 printf("Selamat datang Dokter %s!\n", username);
             }
-            else if (db->data[found].role == "Pasien")
+            else
             {
                 printf("Selamat datang, %s! Ada keluhan apa?\n", username);
             }

@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Boolean.h"
 #include "adt.h"
+#include "function.h"
 
 void Register(databasePengguna *db)
 {
@@ -15,7 +16,7 @@ void Register(databasePengguna *db)
 
     if (SearchUser(db, username) != -1)
     {
-        printf("Registrasi gagal! Pasien dengan nama Denis sudah terdaftar.");
+        printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
     }
     else
     {
@@ -24,7 +25,7 @@ void Register(databasePengguna *db)
         strcpy(pengguna_baru.username, username);
         strcpy(pengguna_baru.password, password);
 
-        addNewUser(db, pengguna_baru);
+        AddNewUser(db, pengguna_baru);
         printf("Selamat datang, %s! Ada keluhan apa?\n", username);
     }
 }

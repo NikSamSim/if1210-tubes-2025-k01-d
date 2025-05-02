@@ -26,10 +26,9 @@ void LoadUser(databasePengguna *db)
         for (int k = 0;; k++)
         {
             char c = buffer[k];
-            if (c == ';' || c == '\n' || c == '\0')
+            if (c == ',' || c == '\n' || c == '\0')
             {
                 temp[j] = '\0';
-                printf("Field %d: [%s]\n", field, temp);
                 switch (field)
                 {
                 case 0:
@@ -81,7 +80,6 @@ void LoadUser(databasePengguna *db)
                     user.trombosit = atoi(temp);
                     break;
                 }
-
                 field++;
                 j = 0;
 
@@ -94,7 +92,7 @@ void LoadUser(databasePengguna *db)
                     temp[j++] = c;
             }
         }
-
+        printf("Parsed user: %d, %s, %s\n", user.id, user.username, user.password);
         AddNewUser(db, user);
     }
 
