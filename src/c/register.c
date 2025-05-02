@@ -24,6 +24,7 @@ void Register(databasePengguna *db)
         pengguna_baru.id = db->jumlah + 1;
         strcpy(pengguna_baru.username, username);
         strcpy(pengguna_baru.password, password);
+        strcpy(pengguna_baru.role, "pasien");
 
         AddNewUser(db, pengguna_baru);
         printf("Selamat datang, %s! Ada keluhan apa?\n", username);
