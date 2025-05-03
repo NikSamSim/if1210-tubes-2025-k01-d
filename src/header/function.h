@@ -22,4 +22,5 @@ void Register(databasePengguna *db);
         */
 
 void lupaPassword(databasePengguna *db);
+void tambahDokter(databasePengguna *db_utama, databaseDokter *db_dokter)
 #endif
