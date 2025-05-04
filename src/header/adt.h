@@ -58,7 +58,7 @@ typedef struct
 typedef struct
 {
     pengguna *data;
-    float suhu_tubuh;
+    float uhu_tubuh;
     int tekanan_darah_sistolik;
     int tekanan_darah_diastolik;
     int detak_jantung;
