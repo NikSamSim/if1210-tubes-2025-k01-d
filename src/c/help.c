@@ -45,11 +45,11 @@ void HelpPasien(char *username) {
 void Help(pengguna *current) {
     if (current == NULL) {
         HelpGuest();
-    } else if (current->status == MANAGER) {
+    } else if (current->role == MANAGER) {
         HelpManager(current->username);
-    } else if (current->status == DOKTER) {
+    } else if (current->role == DOKTER) {
         HelpDokter(current->username);
-    } else if (current->status == PASIEN) {
+    } else if (current->role == PASIEN) {
         HelpPasien(current->username);
     }
 }

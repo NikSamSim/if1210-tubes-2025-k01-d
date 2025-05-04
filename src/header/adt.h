@@ -15,12 +15,12 @@ typedef enum{
 
 typedef enum{
     MANAGER, DOKTER, PASIEN
-} status ;
+} role ;
 
 typedef struct{
     char username[50];
     char password[50];
-    status status ;
+    role role ;
 } pengguna ; 
 
 typedef struct{
