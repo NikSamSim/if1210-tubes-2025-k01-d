@@ -55,10 +55,12 @@ int main(int argc, char *argv[])
             // Help()
         }
         else if(strcmp(perintah, "LIHAT_DENAH") == 0){
-            // Denah()
+            lihatDenah(d) ;
         }
         else if(strcmp(perintah, "LIHAT_RUANGAN") == 0){
-            // Lihat_Ruangan()
+            char kode[10] = "" ;
+            scanf("%s", kode) ;
+            lihatDetailRuangan(d, db, kode) ;
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {

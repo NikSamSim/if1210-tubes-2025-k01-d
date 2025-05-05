@@ -39,6 +39,6 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
 void lupaPassword(DatabasePengguna *db);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status) ;
 void FreeDatabaseDokter(DatabaseDokter *dd);
-void Logout(int *status_login, Pengguna *current_user) ;
+void Logout(boolean *status_login, Pengguna *current_user) ;
 
 #endif
