@@ -28,7 +28,6 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db);
 
-<<<<<<< HEAD
 void muatUserCSV(DatabasePengguna *db, const char *filename);
 void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
@@ -37,8 +36,6 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
 
-=======
->>>>>>> c3a10d27527332d3c0a8cbbde4aa075608a352f2
 void lupaPassword(DatabasePengguna *db);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status) ;
 void FreeDatabaseDokter(DatabaseDokter *dd);
