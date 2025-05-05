@@ -40,7 +40,7 @@ void tambahDokter(databasePengguna *db_utama, databaseDokter *db_dokter){
         dokter_baru.ruang = -1 ;
 
         // Harusnya ada function yang handle pemasukan data ini ke database dokter
-
+        
 
 
     }
