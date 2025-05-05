@@ -31,28 +31,29 @@ int main(int argc, char *argv[])
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
 
     char perintah[20];
+    printf(">>> ");
     scanf("%s", perintah);
 
     while (strcmp(perintah, "EXIT") != 0)
     {
         if (status_login == FALSE)
         {
-            if (strcmp(perintah, "LOGIN") != 0)
+            if (strcmp(perintah, "LOGIN") == 0)
             {
+                loginPengguna(&db, &status_login, &current_user);
             }
-            else if (strcmp(perintah, "REGISTER") != 0)
+            else if (strcmp(perintah, "REGISTER") == 0)
             {
+                registerPasien(&db);
             }
-            else if (strcmp(perintah, "HELP") != 0)
+            else if (strcmp(perintah, "HELP") == 0)
             {
             }
         }
+
+        printf(">>> ");
+        scanf("%s", perintah);
     }
-
-    registerPasien(&db);
-    loginPengguna(&db, &status_login, &current_user);
-
-    printf("%d, %s, %s", current_user.id, current_user.username, current_user.password);
 
     saveUser(&db, &dp);
 

@@ -17,11 +17,6 @@ void addNewUser(DatabasePengguna *db, Pengguna pengguna_baru)
     {
         db->kapasitas *= 2;
         Pengguna *slot_baru = realloc(db->pengguna, sizeof(Pengguna) * db->kapasitas);
-        if (slot_baru == NULL)
-        {
-            fprintf(stderr, "Gagal memperluas memori.\n");
-            exit(EXIT_FAILURE);
-        }
         db->pengguna = slot_baru;
     }
     db->pengguna[db->jumlah++] = pengguna_baru;

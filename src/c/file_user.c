@@ -22,6 +22,8 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     FILE *file = fopen(path, "r");
     char buffer[MAX_CAPACITY];
     fgets(buffer, sizeof(buffer), file);
+    fgets(buffer, sizeof(buffer), file);
+    fgets(buffer, sizeof(buffer), file);
 
     while (fgets(buffer, sizeof(buffer), file))
     {
@@ -131,24 +133,24 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
     strcpy(nama_file, "user.csv");
     snprintf(path, sizeof(path), "%s/%s", nama_folder_tutup, nama_file);
 
-    printf("Saving...");
+    printf("Saving...\n");
 
     if (!doesLocationExist(path))
     {
-        printf("Membuat folder data %s...\n", nama_folder_tutup);
+        printf("\nMembuat folder data %s...\n", nama_folder_tutup);
+        makeFolder(nama_folder_tutup);
     }
 
     FILE *file = fopen(path, "w");
     if (file == NULL)
     {
-        printf("Gagal membuka file user.csv.\n");
+        printf("Gagal membuka file user.csv\n");
         return;
     }
 
     fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolestrol_ldl,trombosit\n");
 
     int idx_pasien = 0;
-    int idx_doktor = 0;
 
     for (int i = 0; i < db->jumlah; i++)
     {
@@ -173,10 +175,10 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
         }
         else
         {
-            fprintf(file, ", , , , , , , , , , \n");
+            fprintf(file, "\n");
         }
     }
-    printf("Berhasil menyimpan data di folder data %s!", nama_folder_tutup);
+    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
 
     fclose(file);
 }

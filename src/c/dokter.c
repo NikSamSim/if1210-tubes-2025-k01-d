@@ -17,11 +17,6 @@ void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru)
     {
         dd->kapasitas *= 2;
         Dokter *slot_baru = realloc(dd->dokter, sizeof(Dokter) * dd->kapasitas);
-        if (slot_baru == NULL)
-        {
-            fprintf(stderr, "Gagal memperluas memori.\n");
-            exit(EXIT_FAILURE);
-        }
         dd->dokter = slot_baru;
     }
     dd->dokter[dd->jumlah++] = dokter_baru;

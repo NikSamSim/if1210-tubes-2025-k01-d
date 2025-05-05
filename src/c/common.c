@@ -17,3 +17,10 @@ boolean doesLocationExist(const char *path)
         return FALSE;
     }
 }
+
+void makeFolder(const char *path)
+{
+    char perintah[MAX_CAPACITY];
+    snprintf(perintah, sizeof(perintah), "mkdir %s", path);
+    system(perintah);
+}
