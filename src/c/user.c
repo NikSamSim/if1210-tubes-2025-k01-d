@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <dirent.h>
 #include "adt.h"
 #include "function.h"
 
@@ -68,17 +67,6 @@ int caseInsensitiveChecker(DatabasePengguna **db, const char *username)
         }
     }
     return -1;
-}
-
-int doesFolderExist(const char *nama_folder)
-{
-    DIR *dir = opendir(nama_folder);
-    if (dir)
-    {
-        closedir(dir);
-        return 1;
-    }
-    return 0;
 }
 
 void freeDatabasePengguna(DatabasePengguna *db)

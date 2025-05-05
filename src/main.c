@@ -11,8 +11,8 @@ int main(int argc, char *argv[])
 {
     if (argc < 2)
     {
-        printf("Tidak ada nama folder yang diberikan!\n");
-        printf("Usage : ./main %s\n", argv[1]);
+        printf("\nTidak ada nama folder yang diberikan!\n");
+        printf("Usage : ./main <<nama_folder>>\n");
         return 1;
     }
 
@@ -46,10 +46,6 @@ int main(int argc, char *argv[])
             else if (strcmp(perintah, "HELP") != 0)
             {
             }
-        }
-        else
-        {
-            if ()
         }
     }
 
