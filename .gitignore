@@ -1,2 +1,11 @@
-build/
-main
+# Object files
+*.o
+
+# Executables
+*.out
+*.exe
+
+# Build directories
+/build/
+/bin/
+/obj/
