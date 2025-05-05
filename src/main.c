@@ -36,24 +36,32 @@ int main(int argc, char *argv[])
 
     while (strcmp(perintah, "EXIT") != 0)
     {
-        if (status_login == FALSE)
+        if (strcmp(perintah, "REGISTER") == 0)
         {
-            if (strcmp(perintah, "LOGIN") == 0)
-            {
-                loginPengguna(&db, &status_login, &current_user);
-            }
-            else if (strcmp(perintah, "REGISTER") == 0)
-            {
-                registerPasien(&db);
-            }
-            else if (strcmp(perintah, "HELP") == 0)
-            {
-            }
+            registerPasien(&db);
         }
-
-        printf(">>> ");
+        else if (strcmp(perintah, "LOGIN") == 0)
+        {
+            loginPengguna(&db, &status_login, &current_user);
+            printf("%d, %s, %s", current_user.id, current_user.username, current_user.password);
+        }
+        else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
+        {
+            lupaPassword(&db);
+        }
+        else if (strcmp(perintah, "SAVE") == 0)
+        {
+            saveUser(&db, &dp);
+        }
+        else
+        {
+            printf("Perintah tidak dikenali.\n");
+        }
         scanf("%s", perintah);
     }
+
+
+    printf("%d, %s, %s", current_user.id, current_user.username, current_user.password);
 
     saveUser(&db, &dp);
 
