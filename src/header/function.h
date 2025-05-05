@@ -26,9 +26,6 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db);
 
-/* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
- */
-
 void lupaPassword(DatabasePengguna *db);
 
 void FreeDatabaseDokter(DatabaseDokter *dd);
