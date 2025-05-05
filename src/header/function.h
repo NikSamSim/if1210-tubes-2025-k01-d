@@ -19,7 +19,9 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
 
-int doesFolderExist(const char *nama_folder);
+boolean doesLocationExist(const char *path);
+void makeFolder(const char *nama_folder);
+
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
 void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 

@@ -11,8 +11,8 @@ int main(int argc, char *argv[])
 {
     if (argc < 2)
     {
-        printf("Tidak ada nama folder yang diberikan!\n");
-        printf("Usage : ./main %s\n", argv[1]);
+        printf("\nTidak ada nama folder yang diberikan!\n");
+        printf("Usage : ./main <<nama_folder>>\n");
         return 1;
     }
 
@@ -31,6 +31,7 @@ int main(int argc, char *argv[])
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
 
     char perintah[20];
+    printf(">>> ");
     scanf("%s", perintah);
 
     while (strcmp(perintah, "EXIT") != 0)
