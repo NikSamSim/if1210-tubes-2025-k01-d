@@ -4,20 +4,6 @@
 #include "adt.h"
 #include "function.h"
 
-boolean doesFolderExist(const char *path)
-{
-    FILE *file = fopen(path, "r");
-    if (file)
-    {
-        fclose(file);
-        return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
-}
-
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
 {
     char path[MAX_CAPACITY];
@@ -25,9 +11,9 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     strcpy(nama_file, "user.csv");
     snprintf(path, sizeof(path), "%s/%s", nama_folder_buka, nama_file);
 
-    if (!doesFolderExist(path))
+    if (!doesLocationExist(path))
     {
-        printf("\nFolder %s tidak ditemukan.\n", nama_folder_buka);
+        printf("\nFolder %s atau file %s tidak ditemukan.\n", nama_folder_buka, nama_file);
         return;
     }
 
@@ -147,11 +133,11 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
 
     printf("Saving...");
 
-    if (!doesFolderExist(path))
+    if (!doesLocationExist(path))
     {
         printf("Membuat folder data %s...\n", nama_folder_tutup);
-        return;
     }
+
     FILE *file = fopen(path, "w");
     if (file == NULL)
     {
