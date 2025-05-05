@@ -3,9 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#include "header/function.h"
-#include "header/adt.h"
-#include "header/Boolean.h"
+#include "function.h"
+#include "adt.h"
+#include "Boolean.h"
 
 int main() {
     DatabasePengguna dbUser;

@@ -9,7 +9,7 @@ void Logout(boolean *status_login, Pengguna *current_user)
     if (*status_login == TRUE)
     {
         // Logout erhasil
-        *status_login = 0;
+        *status_login = FALSE;
         current_user->id = 0 ;
         strcpy(current_user->password, "") ;
         strcpy(current_user->riwayat_penyakit, "") ;

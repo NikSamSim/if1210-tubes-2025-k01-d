@@ -22,6 +22,7 @@ int main(int argc, char *argv[])
     DatabaseDokter dd;
     Manager manager;
     Pengguna current_user;
+    Denah d;
     boolean status_login = FALSE;
     boolean status_program = TRUE ;
 
@@ -30,6 +31,7 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
+    muatDenahDariConfig("file/config.txt", &d, &dd, &db);
 
     char perintah[20];
     printf(">>> ");
