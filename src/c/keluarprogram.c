@@ -3,8 +3,9 @@
 #include <string.h>
 #include "Boolean.h"
 #include "adt.h"
+#include "function.h"
 
-void keluarProgram(boolean *status){
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status){
     if(*status == TRUE){
         char simpanFile ;
         while(TRUE){
@@ -13,7 +14,7 @@ void keluarProgram(boolean *status){
             if(simpanFile == 'y' || simpanFile == 'n') break ;
         }
         if (simpanFile == 'y'){
-            //save() ;
+            saveUser(&db, &dp) ;
             *status = FALSE ;
         } else {
             *status = FALSE ;

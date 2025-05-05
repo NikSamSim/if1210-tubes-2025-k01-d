@@ -23,6 +23,7 @@ int main(int argc, char *argv[])
     Manager manager;
     Pengguna current_user;
     boolean status_login = FALSE;
+    boolean status_program = TRUE ;
 
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
@@ -34,36 +35,48 @@ int main(int argc, char *argv[])
     printf(">>> ");
     scanf("%s", perintah);
 
-    while (strcmp(perintah, "EXIT") != 0)
+    while (status_program)
     {
-        if (strcmp(perintah, "REGISTER") == 0)
-        {
-            registerPasien(&db);
+        if(strcmp(perintah, "LOGIN") == 0){
+            loginPengguna(&db, &status_login, &current_user); 
         }
-        else if (strcmp(perintah, "LOGIN") == 0)
-        {
-            loginPengguna(&db, &status_login, &current_user);
-            printf("%d, %s, %s", current_user.id, current_user.username, current_user.password);
+        else if(strcmp(perintah, "REGISTER") == 0){
+            registerPasien(&db) ;
         }
-        else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
-        {
-            lupaPassword(&db);
+        else if(strcmp(perintah, "LOGOUT") == 0){
+            Logout(&status_login, &current_user) ;
+        }
+        else if(strcmp(perintah, "LUPA_PASSWORD") == 0){
+            lupaPassword(&db) ;
+        }
+        else if(strcmp(perintah, "HELP") == 0){
+            // Help()
+        }
+        else if(strcmp(perintah, "LIHAT_DENAH") == 0){
+            // Denah()
+        }
+        else if(strcmp(perintah, "LIHAT_RUANGAN") == 0){
+            // Lihat_Ruangan()
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {
             saveUser(&db, &dp);
         }
+        else if(strcmp(perintah, "EXIT") == 0){
+            keluarProgram(&db, &dp, &status_program) ;
+            break ;
+        }
         else
         {
             printf("Perintah tidak dikenali.\n");
         }
+        printf(">>> ") ;
         scanf("%s", perintah);
     }
 
 
-    printf("%d, %s, %s", current_user.id, current_user.username, current_user.password);
+    printf("%d, %s, %s\n", current_user.id, current_user.username, current_user.password);
 
-    saveUser(&db, &dp);
 
     return 0;
 }

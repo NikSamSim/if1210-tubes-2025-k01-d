@@ -5,7 +5,7 @@
 #include "Boolean.h"
 #include "adt.h"
 
-void lupaPassword(databasePengguna *db) {
+void lupaPassword(DatabasePengguna *db) {
     char username[100], kode_unik[200];
     printf("Username: ");
     scanf("%s", username);
@@ -14,7 +14,7 @@ void lupaPassword(databasePengguna *db) {
 
     int index_pengguna = -1;
     for (int i = 0; i < db->kapasitas; i++) {
-        if (strcmp(db->data[i].username, username) == 0) {
+        if (strcmp(db->pengguna[i].username, username) == 0) {
             index_pengguna = i;
             break;
         }
@@ -49,10 +49,10 @@ void lupaPassword(databasePengguna *db) {
 
     if (strcmp(rle_result, kode_unik) == 0) {
         printf("Halo %s %s, silahkan daftarkan ulang password anda!\n",
-               db->data[index_pengguna].role,
-               db->data[index_pengguna].username);
+               db->pengguna[index_pengguna].role,
+               db->pengguna[index_pengguna].username);
         printf("Password Baru: ");
-        scanf("%s", db->data[index_pengguna].password);
+        scanf("%s", db->pengguna[index_pengguna].password);
     } else {
         printf("Kode unik salah!\n");
     }

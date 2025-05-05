@@ -29,7 +29,8 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
 void registerPasien(DatabasePengguna *db);
 
 void lupaPassword(DatabasePengguna *db);
-
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status) ;
 void FreeDatabaseDokter(DatabaseDokter *dd);
+void Logout(int *status_login, Pengguna *current_user) ;
 
 #endif

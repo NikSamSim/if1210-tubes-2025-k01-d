@@ -1,14 +1,20 @@
 #include <stdio.h>
 #include "adt.h" 
+#include "boolean.h"
 
-void Logout(int *status_login)
+void Logout(boolean *status_login, Pengguna *current_user)
 {
     printf(">>> LOGOUT\n");
     
-    if (*status_login == 1)
+    if (*status_login == TRUE)
     {
-        // Logout berhasil
+        // Logout erhasil
         *status_login = 0;
+        current_user->id = 0 ;
+        strcpy(current_user->password, "") ;
+        strcpy(current_user->riwayat_penyakit, "") ;
+        strcpy(current_user->role, "") ;
+        strcpy(current_user->username, "") ;
         printf("Sampai jumpa!\n");
     }
     else
