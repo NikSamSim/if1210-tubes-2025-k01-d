@@ -118,7 +118,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             manager->data = p;
         }
     }
-    printf("Selamat datang kembali di Rumah Sakit Nimons!");
+    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
 
     fclose(file);
 }

@@ -30,6 +30,29 @@ int main(int argc, char *argv[])
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
 
+    char perintah[20];
+    scanf("%s", perintah);
+
+    while (strcmp(perintah, "EXIT") != 0)
+    {
+        if (status_login == FALSE)
+        {
+            if (strcmp(perintah, "LOGIN") != 0)
+            {
+            }
+            else if (strcmp(perintah, "REGISTER") != 0)
+            {
+            }
+            else if (strcmp(perintah, "HELP") != 0)
+            {
+            }
+        }
+        else
+        {
+            if ()
+        }
+    }
+
     registerPasien(&db);
     loginPengguna(&db, &status_login, &current_user);
 
