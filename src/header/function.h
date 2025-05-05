@@ -4,22 +4,33 @@
 #include <stdlib.h>
 #include <string.h>
 #include "adt.h"
-#include "Boolean.h"
+#include "boolean.h"
 
 #define MAX_PENYAKIT 100
 
-void CreateDatabase(databasePengguna *db);
-void AddNewUser(databasePengguna *db, Pengguna p);
-int SearchUser(databasePengguna *db, const char *username);
+void createDatabaseUser(DatabasePengguna *db);
+void addNewUser(DatabasePengguna *db, Pengguna p);
+int searchUser(DatabasePengguna *db, const char *username);
+int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
 
-void LoadUser(databasePengguna *db);
-void SaveUser(databasePengguna *users);
+void createDatabasePasien(DatabasePasien *dp);
+void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 
-void Login(databasePengguna *db, int *status_login);
-void Register(databasePengguna *db);
+void createDatabaseDokter(DatabaseDokter *dd);
+void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+
+int doesFolderExist(const char *nama_folder);
+void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
+void saveUser(DatabasePengguna *db, DatabasePasien *dp);
+
+void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
+void registerPasien(DatabasePengguna *db);
 
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
-        */
+ */
 
-void lupaPassword(databasePengguna *db);
+void lupaPassword(DatabasePengguna *db);
+
+void FreeDatabaseDokter(DatabaseDokter *dd);
+
 #endif
