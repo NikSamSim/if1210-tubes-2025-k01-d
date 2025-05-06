@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include "function.h"
+
+int HitungUser(DatabasePengguna *db, role target) {
+    int count = 0;
+    for (int i = 0; i < db->jumlah; i++) {
+        if (db->pengguna[i].status == target) {
+            count++;
+        }
+    }
+    return count;
+}
+
+void HelpFootnote() {
+    printf("Footnote:\n");
+    printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
+    printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
+}
+
+void HelpGuest() {
+    printf("=========== HELP ===========\n\n");
+    printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n");
+    printf("    1. LOGIN   : Masuk ke dalam akun yang sudah terdaftar\n");
+    printf("    2. REGISTER: Membuat akun baru\n\n");
+    HelpFootnote();
+}
+
+void HelpManager(char *username, DatabasePengguna *db) {
+    printf("=========== HELP ===========\n\n");
+    printf("Halo Manager %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
+    printf("    1. LOGOUT        : Keluar dari akun\n");
+    printf("    2. TAMBAH_DOKTER : Mendaftarkan dokter baru ke sistem\n");
+    printf("    3. LIHAT_USER    : Melihat daftar pengguna\n");
+    printf("    - Total Manager : %d\n", HitungUser(db, MANAGER));
+    printf("    - Total Dokter  : %d\n", HitungUser(db, DOKTER));
+    printf("    - Total Pasien  : %d\n", HitungUser(db, PASIEN));
+    printf("\n");
+    HelpFootnote();
+}
+
+void HelpDokter(char *username) {
+    printf("=========== HELP ===========\n\n");
+    printf("Halo Dokter %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
+    printf("    1. LOGOUT   : Keluar dari akun\n");
+    printf("    2. DIAGNOSIS: Melakukan diagnosis pasien\n");
+    printf("    3. NGOBATIN : Memberikan obat kepada pasien\n\n");
+    HelpFootnote();
+}
+
+void HelpPasien(char *username) {
+    printf("=========== HELP ===========\n\n");
+    printf("Selamat datang, %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
+    printf("    1. LOGOUT         : Keluar dari akun\n");
+    printf("    2. DAFTAR_CHECKUP : Mendaftar pemeriksaan dokter\n");
+    printf("    3. ANTRIAN        : Melihat status antrian\n\n");
+    HelpFootnote();
+}
+
+void Help(Pengguna *current_user, DatabasePengguna *db) {
+    if (current_user == NULL) {
+        HelpGuest();
+    } else if (current_user->status == MANAGER) {
+        HelpManager(current_user->username, db);
+    } else if (current_user->status == DOKTER) {
+        HelpDokter(current_user->username);
+    } else if (current_user->status == PASIEN) {
+        HelpPasien(current_user->username);
+    }
+}

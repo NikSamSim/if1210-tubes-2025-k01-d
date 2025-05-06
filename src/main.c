@@ -1,8 +1,6 @@
-// Include any necessary headers
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 #include "header/function.h"
 #include "header/adt.h"
 #include "header/boolean.h"
@@ -52,7 +50,7 @@ int main(int argc, char *argv[])
             lupaPassword(&db) ;
         }
         else if(strcmp(perintah, "HELP") == 0){
-            // Help()
+            Help(&current_user, &db);
         }
         else if(strcmp(perintah, "LIHAT_DENAH") == 0){
             lihatDenah(d) ;

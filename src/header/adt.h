@@ -1,3 +1,4 @@
+
 #ifndef ADT_H
 #define ADT_H
 #include <stdio.h>
@@ -46,6 +47,7 @@ typedef struct
     char password[50];
     char role[10];
     char riwayat_penyakit[50];
+    role status;
 } Pengguna;
 
 typedef struct
