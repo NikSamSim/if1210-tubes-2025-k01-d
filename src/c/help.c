@@ -56,14 +56,14 @@ void HelpPasien(char *username) {
     HelpFootnote();
 }
 
-void Help(Pengguna *current, DatabasePengguna *db) {
-    if (current == NULL) {
+void Help(Pengguna *current_user, DatabasePengguna *db) {
+    if (current_user == NULL) {
         HelpGuest();
-    } else if (current->status == MANAGER) {
-        HelpManager(current->username, db);
-    } else if (current->status == DOKTER) {
-        HelpDokter(current->username);
-    } else if (current->status == PASIEN) {
-        HelpPasien(current->username);
+    } else if (current_user->status == MANAGER) {
+        HelpManager(current_user->username, db);
+    } else if (current_user->status == DOKTER) {
+        HelpDokter(current_user->username);
+    } else if (current_user->status == PASIEN) {
+        HelpPasien(current_user->username);
     }
 }
