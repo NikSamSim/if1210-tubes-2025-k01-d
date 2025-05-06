@@ -1,6 +1,16 @@
 #include <stdio.h>
 #include "function.h"
 
+int HitungUser(DatabasePengguna *db, role target) {
+    int count = 0;
+    for (int i = 0; i < db->jumlah; i++) {
+        if (db->pengguna[i].status == target) {
+            count++;
+        }
+    }
+    return count;
+}
+
 void HelpFootnote() {
     printf("Footnote:\n");
     printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
@@ -15,12 +25,16 @@ void HelpGuest() {
     HelpFootnote();
 }
 
-void HelpManager(char *username) {
+void HelpManager(char *username, DatabasePengguna *db) {
     printf("=========== HELP ===========\n\n");
     printf("Halo Manager %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
     printf("    1. LOGOUT        : Keluar dari akun\n");
     printf("    2. TAMBAH_DOKTER : Mendaftarkan dokter baru ke sistem\n");
-    printf("    3. LIHAT_USER    : Melihat daftar pengguna\n\n");
+    printf("    3. LIHAT_USER    : Melihat daftar pengguna\n");
+    printf("    - Total Manager : %d\n", HitungUser(db, MANAGER));
+    printf("    - Total Dokter  : %d\n", HitungUser(db, DOKTER));
+    printf("    - Total Pasien  : %d\n", HitungUser(db, PASIEN));
+    printf("\n");
     HelpFootnote();
 }
 
@@ -42,14 +56,14 @@ void HelpPasien(char *username) {
     HelpFootnote();
 }
 
-void Help(pengguna *current) {
+void Help(Pengguna *current, DatabasePengguna *db) {
     if (current == NULL) {
         HelpGuest();
-    } else if (current->role == MANAGER) {
-        HelpManager(current->username);
-    } else if (current->role == DOKTER) {
+    } else if (current->status == MANAGER) {
+        HelpManager(current->username, db);
+    } else if (current->status == DOKTER) {
         HelpDokter(current->username);
-    } else if (current->role == PASIEN) {
+    } else if (current->status == PASIEN) {
         HelpPasien(current->username);
     }
 }

@@ -1,32 +1,116 @@
+
 #ifndef ADT_H
 #define ADT_H
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #define MAX_USER 100
+#define MAX_CAPACITY 100
+#define MAX_SIZE 51
 
+typedef enum
+{
+    L,
+    REGISTER,
+    LOGOUT,
+    LOGIN,
+    HELP,
+    LIHAT_DENAH,
+    LIHAT_USER,
+    CARI_USER,
+    CARI_PASIEN,
+    LIHAT_SEMUA_ANTRIAN,
+    TAMBAH_DOKTER,
+    ASSIGN_DOKTER,
+    DIAGNOSIS,
+    NGOBATIN,
+    PULANGDOK,
+    DAFTAR_CHECKUP,
+    ANTRIAN,
+    MINUM_OBAT,
+    PENAWAR,
+    EXIT
+} perintah;
 
-typedef enum{
-    L, REGISTER, LOGOUT, LOGIN, HELP, LIHAT_DENAH, LIHAT_USER, 
-    CARI_USER, CARI_PASIEN, LIHAT_SEMUA_ANTRIAN, TAMBAH_DOKTER, 
-    ASSIGN_DOKTER, DIAGNOSIS, NGOBATIN, PULANGDOK, DAFTAR_CHECKUP,
-    ANTRIAN, MINUM_OBAT, PENAWAR, EXIT 
-} perintah ;
+typedef enum
+{
+    MANAGER,
+    DOKTER,
+    PASIEN
+} role;
 
-typedef enum{
-    MANAGER, DOKTER, PASIEN
-} role ;
-
-typedef struct{
+typedef struct
+{
+    int id;
     char username[50];
     char password[50];
-    role role ;
-} pengguna ; 
+    char role[10];
+    char riwayat_penyakit[50];
+    role status;
+} Pengguna;
 
-typedef struct{
-    pengguna *user[MAX_USER] ;
-    int jumlah_pengguna ;
-} databasePengguna ;
+typedef struct
+{
+    Pengguna *pengguna;
+    int jumlah;
+    int kapasitas;
+} DatabasePengguna;
 
+typedef struct
+{
+    Pengguna *data;
+    float suhu_tubuh;
+    int tekanan_darah_sistolik;
+    int tekanan_darah_diastolik;
+    int detak_jantung;
+    float saturasi_oksigen;
+    int kadar_gula_darah;
+    float berat_badan;
+    int tinggi_badan;
+    int kadar_kolesterol;
+    int kadar_kolestrol_ldl;
+    int trombosit;
+} Pasien;
 
-#endif // ADT_H
+typedef struct
+{
+    Pasien *pasien;
+    int jumlah;
+    int kapasitas;
+} DatabasePasien;
+
+typedef struct
+{
+    Pengguna *data;
+    int ruang;
+} Dokter;
+
+typedef struct
+{
+    Dokter *dokter;
+    int jumlah;
+    int kapasitas;
+} DatabaseDokter;
+
+typedef struct adt
+{
+    Pengguna data;
+} Manager;
+
+typedef struct
+{
+    Pengguna *dokter;
+    int id_pasien[MAX_CAPACITY];
+    int jumlah_pasien;
+} Ruangan;
+
+typedef struct
+{
+    int baris;
+    int kolom;
+    int kapasitas_ruangan;
+    Ruangan **grid;
+} Denah;
+
+#endif

@@ -1,16 +1,45 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 #include <stdio.h>
-#include <stdlib.h> 
+#include <stdlib.h>
 #include <string.h>
 #include "adt.h"
-#include "Boolean.h"
+#include "boolean.h"
 
-void lupapassword(databasePengguna *db);
-/* I.S. */
-void keluarProgram(boolean *status) ;
+#define MAX_PENYAKIT 100
+
+void createDatabaseUser(DatabasePengguna *db);
+void addNewUser(DatabasePengguna *db, Pengguna p);
+int searchUser(DatabasePengguna *db, const char *username);
+int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
+
+void createDatabasePasien(DatabasePasien *dp);
+void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
+
+void createDatabaseDokter(DatabaseDokter *dd);
+void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+
+boolean doesLocationExist(const char *path);
+void makeFolder(const char *nama_folder);
+
+void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
+void saveUser(DatabasePengguna *db, DatabasePasien *dp);
+
+void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
+void registerPasien(DatabasePengguna *db);
+
+void muatUserCSV(DatabasePengguna *db, const char *filename);
+void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
+void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
+void lihatDenah(Denah d);
+void Help(Pengguna *current, DatabasePengguna *db);
+void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
-        */
-void Help(pengguna *current);
+ */
+
+void lupaPassword(DatabasePengguna *db);
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status) ;
+void FreeDatabaseDokter(DatabaseDokter *dd);
+void Logout(boolean *status_login, Pengguna *current_user) ;
 
 #endif
