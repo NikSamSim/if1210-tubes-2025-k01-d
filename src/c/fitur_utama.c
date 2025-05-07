@@ -76,6 +76,6 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
             printf("Pasien %s berhasil ditambahkan!\n", username);
         }
     }else{
-        printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi") ;
+        printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi\n") ;
     }
 }
