@@ -26,7 +26,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
-void registerPasien(DatabasePengguna *db);
+void registerPasien(DatabasePengguna *db, boolean *status_login);
 
 void muatUserCSV(DatabasePengguna *db, const char *filename);
 void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);

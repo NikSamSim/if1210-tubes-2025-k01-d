@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
             loginPengguna(&db, &status_login, &current_user); 
         }
         else if(strcmp(perintah, "REGISTER") == 0){
-            registerPasien(&db) ;
+            registerPasien(&db, &status_login) ;
         }
         else if(strcmp(perintah, "LOGOUT") == 0){
             Logout(&status_login, &current_user) ;

@@ -50,28 +50,33 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
     }
 }
 
-void registerPasien(DatabasePengguna *db)
+void registerPasien(DatabasePengguna *db, boolean *status_login)
 {
-    char username[50], password[50];
-    printf("Username: ");
-    scanf("%s", username);
-    printf("Password: ");
-    scanf("%s", password);
+    if(*status_login == FALSE){
+        char username[50], password[50];
+        printf("Username: ");
+        scanf("%s", username);
+        printf("Password: ");
+        scanf("%s", password);
 
-    int found = caseInsensitiveChecker(&db, username);
-    if (found != -1)
-    {
-        printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
-    }
-    else
-    {
-        Pengguna pengguna_baru;
-        pengguna_baru.id = db->jumlah + 1;
-        strcpy(pengguna_baru.username, username);
-        strcpy(pengguna_baru.password, password);
-        strcpy(pengguna_baru.role, "pasien");
+        int found = caseInsensitiveChecker(&db, username);
+        if (found != -1)
+        {
+            printf("Registrasi gagal! Pasien dengan nama %s sudah   terdaftar.\n", username);
+        }
+        else
+        {
+            Pengguna pengguna_baru;
+            pengguna_baru.id = db->jumlah + 1;
+            strcpy(pengguna_baru.username, username);
+            strcpy(pengguna_baru.password, password);
+            strcpy(pengguna_baru.role, "pasien");
 
-        addNewUser(db, pengguna_baru);
-        printf("Pasien %s berhasil ditambahkan!\n", username);
+            addNewUser(db, pengguna_baru);
+            printf("Pasien %s berhasil ditambahkan!\n", username);
+        }
+    }else{
+        printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi") ;
     }
+    
 }
