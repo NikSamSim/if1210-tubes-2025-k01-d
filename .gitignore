@@ -9,3 +9,6 @@
 /build/
 /bin/
 /obj/
+src/main
+src/obj/main.o
+src/main
