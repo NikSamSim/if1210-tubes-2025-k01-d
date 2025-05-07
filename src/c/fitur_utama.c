@@ -62,7 +62,7 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
         int found = caseInsensitiveChecker(&db, username);
         if (found != -1)
         {
-            printf("Registrasi gagal! Pasien dengan nama %s sudah   terdaftar.\n", username);
+            printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
         }
         else
         {
