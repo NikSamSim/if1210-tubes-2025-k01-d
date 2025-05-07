@@ -7,8 +7,8 @@
 
 # Build directories
 /build/
-/bin/
-/obj/
+src/bin/
+src/obj/
 src/main
 src/obj/main.o
 src/main
