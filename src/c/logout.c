@@ -4,8 +4,6 @@
 
 void Logout(boolean *status_login, Pengguna *current_user)
 {
-    printf(">>> LOGOUT\n");
-    
     if (*status_login == TRUE)
     {
         // Logout erhasil

@@ -68,6 +68,11 @@ int main(int argc, char *argv[])
             keluarProgram(&db, &dp, &status_program) ;
             break ;
         }
+        else if(strcmp(perintah, "PRINT") == 0){
+            for(int i = 0 ; i < db.jumlah ; i++){
+                printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password) ;
+            }
+        }
         else
         {
             printf("Perintah tidak dikenali.\n");

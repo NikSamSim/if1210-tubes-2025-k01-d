@@ -78,5 +78,4 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
     }else{
         printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi") ;
     }
-    
 }
