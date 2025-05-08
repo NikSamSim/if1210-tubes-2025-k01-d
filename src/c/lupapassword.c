@@ -5,8 +5,8 @@
 #include "Boolean.h"
 #include "adt.h"
 
-void lupaPassword(DatabasePengguna *db, boolean status_pengguna) {
-    if(status_pengguna == TRUE){
+void lupaPassword(DatabasePengguna *db, boolean *status_pengguna) {
+    if(*status_pengguna == TRUE){
         char username[100], kode_unik[200];
     printf("Username: ");
     scanf("%s", username);

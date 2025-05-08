@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
-            lupaPassword(&db);
+            lupaPassword(&db, &status_login);
         }
         else if (strcmp(perintah, "HELP") == 0)
         {

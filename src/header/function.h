@@ -38,7 +38,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
 
- void lupaPassword(DatabasePengguna *db, boolean status_pengguna) ;
+void lupaPassword(DatabasePengguna *db, boolean *status_pengguna) ;
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
 void FreeDatabaseDokter(DatabaseDokter *dd);
 void Logout(boolean *status_login, Pengguna *current_user);
