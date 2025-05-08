@@ -8,6 +8,9 @@
 
 #define MAX_PENYAKIT 100
 
+void welcomePage();
+void perintahPage();
+
 void createDatabaseUser(DatabasePengguna *db);
 void addNewUser(DatabasePengguna *db, Pengguna p);
 int searchUser(DatabasePengguna *db, const char *username);
@@ -34,6 +37,7 @@ void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, 
 void lihatDenah(Denah d);
 
 void Help(Pengguna *current_user, DatabasePengguna *db);
+int hitungRole(DatabasePengguna *db, const char *role_type);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
@@ -43,6 +47,6 @@ void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
 void FreeDatabaseDokter(DatabaseDokter *dd);
 void Logout(boolean *status_login, Pengguna *current_user);
 
-void tambahDokter(DatabasePengguna *db_utama, DatabaseDokter *db_dokter);
+void tambahDokter(DatabasePengguna *db_utama, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 
 #endif

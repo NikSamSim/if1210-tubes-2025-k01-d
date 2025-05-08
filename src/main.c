@@ -30,6 +30,9 @@ int main(int argc, char *argv[])
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
     muatDenahDariConfig("file/config.txt", &d, &dd, &db);
 
+    welcomePage();
+    perintahPage();
+
     char perintah[20];
     printf(">>> ");
     scanf("%s", perintah);
@@ -38,40 +41,49 @@ int main(int argc, char *argv[])
     {
         if (strcmp(perintah, "LOGIN") == 0)
         {
+            // printf(">>> LOGIN\n");
             loginPengguna(&db, &status_login, &current_user);
         }
         else if (strcmp(perintah, "REGISTER") == 0)
         {
+            // printf(">>> REGISTER\n");
             registerPasien(&db, &status_login);
         }
         else if (strcmp(perintah, "LOGOUT") == 0)
         {
+            // printf(">>> LOGOUT\n");
             Logout(&status_login, &current_user);
         }
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
+            // printf(">>> LUPA_PASSWORD\n");
             lupaPassword(&db);
         }
         else if (strcmp(perintah, "HELP") == 0)
         {
+            // printf(">>> HELP\n");
             Help(&current_user, &db);
         }
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {
+            // printf(">>> LIHAT_DENAH"\n);
             lihatDenah(d);
         }
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
+            // printf(">>> LIHAT_RUANGAN\n");
             char kode[10] = "";
             scanf("%s", kode);
             lihatDetailRuangan(d, db, kode);
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {
+            // printf(">>> SAVE\n");
             saveUser(&db, &dp);
         }
         else if (strcmp(perintah, "PRINT") == 0)
         {
+            // printf(">>> PRINT\n");
             for (int i = 0; i < db.jumlah; i++)
             {
                 printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password);
@@ -82,7 +94,7 @@ int main(int argc, char *argv[])
             printf("Perintah tidak dikenali.\n");
         }
 
-        printf(">>> ");
+        printf("\n>>> ");
         scanf("%s", perintah);
     }
 
