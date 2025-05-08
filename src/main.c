@@ -22,7 +22,6 @@ int main(int argc, char *argv[])
     Pengguna current_user;
     Denah d;
     boolean status_login = FALSE;
-    boolean status_program = TRUE ;
 
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
@@ -35,55 +34,59 @@ int main(int argc, char *argv[])
     printf(">>> ");
     scanf("%s", perintah);
 
-    while (status_program)
+    while (strcmp(perintah, "EXIT") != 0)
     {
-        if(strcmp(perintah, "LOGIN") == 0){
-            loginPengguna(&db, &status_login, &current_user); 
+        if (strcmp(perintah, "LOGIN") == 0)
+        {
+            loginPengguna(&db, &status_login, &current_user);
         }
-        else if(strcmp(perintah, "REGISTER") == 0){
-            registerPasien(&db, &status_login) ;
+        else if (strcmp(perintah, "REGISTER") == 0)
+        {
+            registerPasien(&db, &status_login);
         }
-        else if(strcmp(perintah, "LOGOUT") == 0){
-            Logout(&status_login, &current_user) ;
+        else if (strcmp(perintah, "LOGOUT") == 0)
+        {
+            Logout(&status_login, &current_user);
         }
-        else if(strcmp(perintah, "LUPA_PASSWORD") == 0){
-            lupaPassword(&db) ;
+        else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
+        {
+            lupaPassword(&db);
         }
-        else if(strcmp(perintah, "HELP") == 0){
+        else if (strcmp(perintah, "HELP") == 0)
+        {
             Help(&current_user, &db);
         }
-        else if(strcmp(perintah, "LIHAT_DENAH") == 0){
-            lihatDenah(d) ;
+        else if (strcmp(perintah, "LIHAT_DENAH") == 0)
+        {
+            lihatDenah(d);
         }
-        else if(strcmp(perintah, "LIHAT_RUANGAN") == 0){
-            char kode[10] = "" ;
-            scanf("%s", kode) ;
-            lihatDetailRuangan(d, db, kode) ;
+        else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
+        {
+            char kode[10] = "";
+            scanf("%s", kode);
+            lihatDetailRuangan(d, db, kode);
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {
             saveUser(&db, &dp);
         }
-        else if(strcmp(perintah, "EXIT") == 0){
-            keluarProgram(&db, &dp, &status_program) ;
-            break ;
-        }
-        else if(strcmp(perintah, "PRINT") == 0){
-            for(int i = 0 ; i < db.jumlah ; i++){
-                printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password) ;
+        else if (strcmp(perintah, "PRINT") == 0)
+        {
+            for (int i = 0; i < db.jumlah; i++)
+            {
+                printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password);
             }
         }
         else
         {
             printf("Perintah tidak dikenali.\n");
         }
-        printf(">>> ") ;
+
+        printf(">>> ");
         scanf("%s", perintah);
     }
 
-
-    printf("%d, %s, %s\n", current_user.id, current_user.username, current_user.password);
-
+    keluarProgram(&db, &dp, &status_login);
 
     return 0;
 }

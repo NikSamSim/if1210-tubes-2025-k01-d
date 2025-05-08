@@ -19,7 +19,7 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
 
-boolean doesLocationExist(const char *path);
+int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
 
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
@@ -39,8 +39,8 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
  */
 
 void lupaPassword(DatabasePengguna *db);
-void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status) ;
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
 void FreeDatabaseDokter(DatabaseDokter *dd);
-void Logout(boolean *status_login, Pengguna *current_user) ;
+void Logout(boolean *status_login, Pengguna *current_user);
 
 #endif

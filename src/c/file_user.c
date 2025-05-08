@@ -1,28 +1,48 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <dirent.h>
 #include "adt.h"
 #include "function.h"
 
+int doesFolderExist(const char *nama_folder)
+{
+    DIR *dir = opendir(nama_folder);
+    if (dir)
+    {
+        closedir(dir);
+        return 1;
+    }
+    return 0;
+}
+
+void makeFolder(const char *nama_folder)
+{
+    char perintah[MAX_CAPACITY];
+    snprintf(perintah, sizeof(perintah), "mkdir %s", nama_folder);
+    system(perintah);
+}
+
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
 {
-    char path[MAX_CAPACITY];
-    char nama_file[10];
-    strcpy(nama_file, "user.csv");
-    snprintf(path, sizeof(path), "%s/%s", nama_folder_buka, nama_file);
-
-    if (!doesLocationExist(path))
+    if (!doesFolderExist(nama_folder_buka))
     {
-        printf("\nFolder %s atau file %s tidak ditemukan.\n", nama_folder_buka, nama_file);
+        printf("Folder '%s' tidak ditemukan.\n", nama_folder_buka);
         return;
     }
 
-    printf("\nLoading...\n\n");
-
+    char path[100];
+    snprintf(path, sizeof(path), "%s/user.csv", nama_folder_buka);
     FILE *file = fopen(path, "r");
-    char buffer[MAX_CAPACITY];
-    fgets(buffer, sizeof(buffer), file);
-    fgets(buffer, sizeof(buffer), file);
+    if (file == NULL)
+    {
+        printf("File user.csv tidak ditemukan.\n");
+        return;
+    }
+
+    printf("Loading...\n");
+
+    char buffer[1024];
     fgets(buffer, sizeof(buffer), file);
 
     while (fgets(buffer, sizeof(buffer), file))
@@ -117,7 +137,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             manager->data = p;
         }
     }
-    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
+    printf("Selamat datang kembali di Rumah Sakit Nimons!\n\n");
 
     fclose(file);
 }
@@ -128,29 +148,27 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
     printf("Masukkan nama folder: ");
     scanf("%s", nama_folder_tutup);
 
-    char path[MAX_CAPACITY];
-    char nama_file[10];
-    strcpy(nama_file, "user.csv");
-    snprintf(path, sizeof(path), "%s/%s", nama_folder_tutup, nama_file);
+    printf("Saving...");
 
-    printf("Saving...\n");
-
-    if (!doesLocationExist(path))
+    if (!doesFolderExist(nama_folder_tutup))
     {
-        printf("\nMembuat folder data %s...\n", nama_folder_tutup);
+        printf("Membuat folder data %s...\n", nama_folder_tutup);
         makeFolder(nama_folder_tutup);
     }
 
+    char path[100];
+    snprintf(path, sizeof(path), "%s/user.csv", nama_folder_tutup);
     FILE *file = fopen(path, "w");
     if (file == NULL)
     {
-        printf("Gagal membuka file user.csv\n");
+        printf("Gagal membuka file user.csv.\n");
         return;
     }
 
     fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolestrol_ldl,trombosit\n");
 
     int idx_pasien = 0;
+    int idx_doktor = 0;
 
     for (int i = 0; i < db->jumlah; i++)
     {
@@ -175,10 +193,10 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
         }
         else
         {
-            fprintf(file, "\n");
+            fprintf(file, ", , , , , , , , , , \n");
         }
     }
-    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
+    printf("Berhasil menyimpan data di folder data %s!", nama_folder_tutup);
 
     fclose(file);
 }
