@@ -43,6 +43,6 @@ void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
 void FreeDatabaseDokter(DatabaseDokter *dd);
 void Logout(boolean *status_login, Pengguna *current_user);
 
-void tambahDokter(DatabasePengguna *db_utama, DatabaseDokter *db_dokter);
+void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 
 #endif
