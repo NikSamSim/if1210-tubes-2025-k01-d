@@ -71,15 +71,15 @@ void Help(Pengguna *current_user, DatabasePengguna *db)
     {
         HelpGuest();
     }
-    else if (current_user->status == MANAGER)
+    else if (strcmp(current_user->role, "manager") == 0)
     {
         HelpManager(current_user->username, db);
     }
-    else if (current_user->status == DOKTER)
+    else if (strcmp(current_user->role, "dokter") == 0)
     {
         HelpDokter(current_user->username);
     }
-    else if (current_user->status == PASIEN)
+    else if (strcmp(current_user->role, "pasien") == 0)
     {
         HelpPasien(current_user->username);
     }

@@ -47,7 +47,7 @@ typedef struct
     char password[50];
     char role[10];
     char riwayat_penyakit[50];
-    role status;
+    role status; // Hapus aja
 } Pengguna;
 
 typedef struct
