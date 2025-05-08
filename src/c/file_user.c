@@ -195,7 +195,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
             fprintf(file, ", , , , , , , , , , \n");
         }
     }
-    printf("Berhasil menyimpan data di folder data %s!", nama_folder_tutup);
+    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
 
     fclose(file);
 }
