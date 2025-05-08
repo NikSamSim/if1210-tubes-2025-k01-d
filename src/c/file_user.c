@@ -147,7 +147,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
     printf("Masukkan nama folder: ");
     scanf("%s", nama_folder_tutup);
 
-    printf("Saving...");
+    printf("Saving...\n");
 
     if (!doesFolderExist(nama_folder_tutup))
     {
