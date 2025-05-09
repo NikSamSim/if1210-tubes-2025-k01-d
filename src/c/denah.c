@@ -5,57 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-void muatUserCSV(DatabasePengguna *db, const char *filename) {
-    FILE *fp = fopen(filename, "r");
-    if (!fp) {
-        printf("Gagal membuka %s\n", filename);
-        exit(1);
-    }
-
-    db->jumlah = 0;
-    db->kapasitas = MAX_CAPACITY;
-    db->pengguna = malloc(sizeof(Pengguna) * db->kapasitas);
-
-    char line[512];
-    fgets(line, sizeof(line), fp);
-
-    while (fgets(line, sizeof(line), fp)) {
-        Pengguna user = {0};
-        char *token = strtok(line, ",");
-        if (token) user.id = atoi(token);
-
-        token = strtok(NULL, ",");
-        if (token) strcpy(user.username, token);
-
-        token = strtok(NULL, ",");
-        if (token) strcpy(user.password, token);
-
-        token = strtok(NULL, ",");
-        if (token) strcpy(user.role, token);
-
-        token = strtok(NULL, ",");
-        if (token) strcpy(user.riwayat_penyakit, token);
-
-        db->pengguna[db->jumlah++] = user;
-    }
-
-    fclose(fp);
-}
-
-void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok) {
-    dbDok->jumlah = 0;
-    dbDok->kapasitas = MAX_CAPACITY;
-    dbDok->dokter = malloc(sizeof(Dokter) * dbDok->kapasitas);
-
-    for (int i = 0; i < dbUser->jumlah; i++) {
-        if (strcmp(dbUser->pengguna[i].role, "dokter") == 0) {
-            dbDok->dokter[dbDok->jumlah].data = &dbUser->pengguna[i];
-            dbDok->dokter[dbDok->jumlah].ruang = -1;
-            dbDok->jumlah++;
-        }
-    }
-}
-
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser) {
     FILE *fp = fopen(filename, "r");
     if (!fp) {
