@@ -9,36 +9,6 @@
 #define MAX_CAPACITY 100
 #define MAX_SIZE 51
 
-typedef enum
-{
-    L,
-    REGISTER,
-    LOGOUT,
-    LOGIN,
-    HELP,
-    LIHAT_DENAH,
-    LIHAT_USER,
-    CARI_USER,
-    CARI_PASIEN,
-    LIHAT_SEMUA_ANTRIAN,
-    TAMBAH_DOKTER,
-    ASSIGN_DOKTER,
-    DIAGNOSIS,
-    NGOBATIN,
-    PULANGDOK,
-    DAFTAR_CHECKUP,
-    ANTRIAN,
-    MINUM_OBAT,
-    PENAWAR,
-    EXIT
-} perintah;
-
-typedef enum
-{
-    MANAGER,
-    DOKTER,
-    PASIEN
-} role;
 
 typedef struct
 {
@@ -47,7 +17,6 @@ typedef struct
     char password[50];
     char role[10];
     char riwayat_penyakit[50];
-    role status; // Hapus aja
 } Pengguna;
 
 typedef struct
