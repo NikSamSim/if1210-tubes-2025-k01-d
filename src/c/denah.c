@@ -64,59 +64,75 @@ void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, 
     fclose(fp);
 }
 
-void lihatDenah(Denah d) {
-    printf("\n     ");
-    for (int j = 0; j < d.kolom; j++) {
-        printf(" %d    ", j + 1);
+void lihatDenah(Denah d, boolean *status_pengguna) {
+    printf("\n------------- DENAH RUANGAN RUMAH SAKIT NIMONS -------------\n");
+    if (*status_pengguna == FALSE) {
+        printf("--------------------- Login Diperlukan ---------------------\n");
+        printf("     LOGIN TERLEBIH DAHULU UNTUK MELIHAT DENAH RUANGAN\n");
+        printf("       Gunakan perintah -LOGIN- untuk melakukan login\n");
     }
-    printf("\n");
-    printf("   +");
-    for (int j = 0; j < d.kolom; j++) printf("-----+");
-    for (int i = 0; i < d.baris; i++) {
-        printf("\n %c |", 'A' + i);
+    else {
+        printf("\n     ");
         for (int j = 0; j < d.kolom; j++) {
-            printf(" %c%d  |", 'A' + i, j + 1);
+            printf(" %d    ", j + 1);
         }
-        printf("\n   +");
+        printf("\n");
+        printf("   +");
         for (int j = 0; j < d.kolom; j++) printf("-----+");
+        for (int i = 0; i < d.baris; i++) {
+            printf("\n %c |", 'A' + i);
+            for (int j = 0; j < d.kolom; j++) {
+                printf(" %c%d  |", 'A' + i, j + 1);
+            }
+            printf("\n   +");
+            for (int j = 0; j < d.kolom; j++) printf("-----+");
+        }
+        printf("\n");
     }
-    printf("\n");
+    printf("------------------------------------------------------------\n");
 }
 
-void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode) {
-    int row = kode[0] - 'A';
-    int col = atoi(&kode[1]) - 1;
-
-    if (row >= d.baris || col >= d.kolom) {
-        printf("Kode ruangan tidak valid.\n");
-        return;
-    }
-
-    Ruangan r = d.grid[row][col];
-
-    printf("\n--- Detail Ruangan %s ---\n", kode);
-    printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-    if (r.dokter != NULL) {
-        printf("Dokter     : Dr. %s\n", r.dokter->username);
+void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna) {
+    if (*status_pengguna == FALSE) {
+        printf("\n---------------------- DETAIL RUANGAN ----------------------\n");
+        printf("--------------------- Login Diperlukan ---------------------\n");
+        printf("     LOGIN TERLEBIH DAHULU UNTUK MELIHAT DETAIL RUANGAN\n");
+        printf("       Gunakan perintah -LOGIN- untuk melakukan login\n");
     }
     else {
-        printf("Dokter     : -\n");
-    }
+        int row = kode[0] - 'A';
+        int col = atoi(&kode[1]) - 1;
 
-    printf("Pasien di dalam ruangan:\n");
-    if (r.jumlah_pasien == 0) {
-        printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
-    }
-    else {
-        for (int i = 0; i < r.jumlah_pasien; i++) {
-            int id = r.id_pasien[i];
-            for (int j = 0; j < db.jumlah; j++) {
-                if (db.pengguna[j].id == id) {
-                    printf("  %d. %s\n", i + 1, db.pengguna[j].username);
-                    break;
+        if (row >= d.baris || col >= d.kolom) {
+            printf("Kode ruangan tidak valid.\n");
+            return;
+        }
+
+        Ruangan r = d.grid[row][col];
+        printf("\n-------------------- DETAIL RUANGAN %s --------------------\n", kode);
+        printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
+        if (r.dokter != NULL) {
+            printf("Dokter     : Dr. %s\n", r.dokter->username);
+        }
+        else {
+            printf("Dokter     : -\n");
+        }
+
+        printf("Pasien di dalam ruangan:\n");
+        if (r.jumlah_pasien == 0) {
+            printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
+        }
+        else {
+            for (int i = 0; i < r.jumlah_pasien; i++) {
+                int id = r.id_pasien[i];
+                for (int j = 0; j < db.jumlah; j++) {
+                    if (db.pengguna[j].id == id) {
+                        printf("  %d. %s\n", i + 1, db.pengguna[j].username);
+                        break;
+                    }
                 }
             }
         }
     }
-    printf("------------------------------\n\n");
+    printf("------------------------------------------------------------\n");
 }
