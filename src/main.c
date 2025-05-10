@@ -87,6 +87,9 @@ int main(int argc, char *argv[])
             // printf(">>> SAVE\n");
             saveUser(&db, &dp);
         }
+        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
+            tambahDokter(&db, &dd, &current_user, &status_login) ;
+        }
         else if (strcmp(perintah, "PRINT") == 0)
         {
             // printf(">>> PRINT\n");
