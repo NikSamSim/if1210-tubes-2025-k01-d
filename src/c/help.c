@@ -58,7 +58,7 @@ void HelpDokter(char *username)
 void HelpPasien(char *username)
 {
     printf("=========== HELP ===========\n\n");
-    printf("Selamat datang, Pasien %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
+    printf("Selamat datang, %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
     printf("    1. LOGOUT         : Keluar dari akun\n");
     printf("    2. DAFTAR_CHECKUP : Mendaftar pemeriksaan dokter\n");
     printf("    3. ANTRIAN        : Melihat status antrian\n\n");
@@ -67,7 +67,7 @@ void HelpPasien(char *username)
 
 void Help(Pengguna *current_user, DatabasePengguna *db)
 {
-    if (strcmp(current_user->role, "") == 0)
+    if (current_user == NULL)
     {
         HelpGuest();
     }
