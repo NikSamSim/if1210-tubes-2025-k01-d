@@ -66,14 +66,14 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {
             // printf(">>> LIHAT_DENAH"\n);
-            lihatDenah(d);
+            lihatDenah(d, &status_login);
         }
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
             // printf(">>> LIHAT_RUANGAN\n");
             char kode[10] = "";
             scanf("%s", kode);
-            lihatDetailRuangan(d, db, kode);
+            lihatDetailRuangan(d, db, kode, &status_login);
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {

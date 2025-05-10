@@ -31,14 +31,12 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db, boolean *status_login);
 
-void muatUserCSV(DatabasePengguna *db, const char *filename);
-void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
-void lihatDenah(Denah d);
+void lihatDenah(Denah d, boolean *status_pengguna);
 
 void Help(Pengguna *current_user, DatabasePengguna *db);
 int hitungRole(DatabasePengguna *db, const char *role_type);
-void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
+void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
 
