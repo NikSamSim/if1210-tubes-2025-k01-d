@@ -67,7 +67,7 @@ void HelpPasien(char *username)
 
 void Help(Pengguna *current_user, DatabasePengguna *db)
 {
-    if (current_user == NULL)
+    if (strcmp(current_user->role, "") == 0)
     {
         HelpGuest();
     }

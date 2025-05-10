@@ -42,7 +42,10 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
 
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna) ;
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
-void FreeDatabaseDokter(DatabaseDokter *dd);
+void freeDatabasePengguna(DatabasePengguna *db) ;
+void freeDatabasePasien(DatabasePasien *dp) ;
+void freeDatabaseDokter(DatabaseDokter *dd) ;
+
 void Logout(boolean *status_login, Pengguna *current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);

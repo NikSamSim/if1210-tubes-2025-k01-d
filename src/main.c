@@ -23,6 +23,13 @@ int main(int argc, char *argv[])
     Denah d;
     boolean status_login = FALSE;
 
+    // Inisialisasi Pengguna Aktif
+    current_user.id = 0 ;
+    strcpy(current_user.username, "");
+    strcpy(current_user.password, "");
+    strcpy(current_user.role, "");
+    strcpy(current_user.riwayat_penyakit, "");
+
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
@@ -98,6 +105,8 @@ int main(int argc, char *argv[])
     }
 
     keluarProgram(&db, &dp, &status_login);
-
+    freeDatabasePengguna(&db) ;
+    freeDatabasePasien(&dp) ;
+    freeDatabaseDokter(&dd) ;
     return 0;
 }
