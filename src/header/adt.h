@@ -47,7 +47,6 @@ typedef struct
     char password[50];
     char role[10];
     char riwayat_penyakit[50];
-    role status; // Hapus aja
 } Pengguna;
 
 typedef struct
@@ -69,7 +68,7 @@ typedef struct
     float berat_badan;
     int tinggi_badan;
     int kadar_kolesterol;
-    int kadar_kolestrol_ldl;
+    int kadar_kolesterol_ldl;
     int trombosit;
 } Pasien;
 

@@ -32,7 +32,8 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
         {
             Pengguna p;
             memset(&p, 0, sizeof(Pengguna));
-            p.id = db->jumlah++;
+            db->jumlah++;
+            p.id = db->jumlah;
             strcpy(p.username, username);
             strcpy(p.password, password);
             strcpy(p.role, "dokter");

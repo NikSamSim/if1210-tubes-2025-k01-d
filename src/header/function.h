@@ -15,12 +15,15 @@ void createDatabaseUser(DatabasePengguna *db);
 void addNewUser(DatabasePengguna *db, Pengguna p);
 int searchUser(DatabasePengguna *db, const char *username);
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
+void freeDatabasePengguna(DatabasePengguna *db);
 
 void createDatabasePasien(DatabasePasien *dp);
 void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
+void freeDatabasePasien(DatabasePasien *dp);
 
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+void freeDatabaseDokter(DatabaseDokter *dd);
 
 int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
@@ -36,17 +39,14 @@ void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah d);
 
-void Help(Pengguna *current_user, DatabasePengguna *db);
+void help(Pengguna *current_user, DatabasePengguna *db);
 int hitungRole(DatabasePengguna *db, const char *role_type);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode);
-/* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
- */
 
 void lupaPassword(DatabasePengguna *db);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
-void FreeDatabaseDokter(DatabaseDokter *dd);
-void Logout(boolean *status_login, Pengguna *current_user);
+void logout(boolean *status_login, Pengguna *current_user);
 
-void tambahDokter(DatabasePengguna *db_utama, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
+void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 
 #endif
