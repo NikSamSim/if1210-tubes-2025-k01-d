@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    muatDenahDariConfig("file/config.txt", &d, &dd, &db);
+    muatDenahDariConfig("file/config.txt", &d, &dd);
 
     welcomePage();
     perintahPage();
@@ -80,7 +80,7 @@ int main(int argc, char *argv[])
             // printf(">>> LIHAT_RUANGAN\n");
             char kode[10] = "";
             scanf("%s", kode);
-            lihatDetailRuangan(d, db, kode, &status_login);
+            lihatDetailRuangan(d, dd, dp, kode, &status_login);
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {

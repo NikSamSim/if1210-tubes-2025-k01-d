@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser) {
+void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok) {
     FILE *fp = fopen(filename, "r");
     if (!fp) {
         printf("Gagal membuka file konfigurasi.\n");
@@ -92,7 +92,7 @@ void lihatDenah(Denah d, boolean *status_pengguna) {
     printf("------------------------------------------------------------\n");
 }
 
-void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna) {
+void lihatDetailRuangan(Denah d, DatabaseDokter dd, DatabasePasien dp, char *kode, boolean *status_pengguna) {
     if (*status_pengguna == FALSE) {
         printf("\n---------------------- DETAIL RUANGAN ----------------------\n");
         printf("--------------------- Login Diperlukan ---------------------\n");
@@ -125,9 +125,9 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
         else {
             for (int i = 0; i < r.jumlah_pasien; i++) {
                 int id = r.id_pasien[i];
-                for (int j = 0; j < db.jumlah; j++) {
-                    if (db.pengguna[j].id == id) {
-                        printf("  %d. %s\n", i + 1, db.pengguna[j].username);
+                for (int j = 0; j < dp.jumlah; j++) {
+                    if (dp.pasien[j].data->id == id) {
+                        printf("  %d. %s\n", i + 1, dp.pasien[j].data->username);
                         break;
                     }
                 }
