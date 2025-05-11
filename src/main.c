@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "HELP") == 0)
         {
             // printf(">>> HELP\n");
-            Help(&current_user, &db);
+            Help(&current_user, &manager, &dd, &dp);
         }
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {

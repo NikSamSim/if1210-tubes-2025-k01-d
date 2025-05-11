@@ -34,8 +34,10 @@ void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok);
 void lihatDenah(Denah d, boolean *status_pengguna);
 
-void Help(Pengguna *current_user, DatabasePengguna *db);
-int hitungRole(DatabasePengguna *db, const char *role_type);
+void Help(Pengguna *current_user, Manager *mgr, DatabaseDokter *dd, DatabasePasien *dp);
+int hitungManager(Manager *mgr);
+int hitungDokter(DatabaseDokter *dd);
+int hitungPasien(DatabasePasien *dp);
 void lihatDetailRuangan(Denah d, DatabaseDokter dd, DatabasePasien dp, char *kode, boolean *status_pengguna);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
