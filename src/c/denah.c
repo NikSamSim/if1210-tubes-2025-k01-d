@@ -111,7 +111,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
         Ruangan r = d.grid[row][col];
         printf("\n-------------------- DETAIL RUANGAN %s --------------------\n", kode);
         printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-        if (r.dokter != NULL) {
+        if (r.dokter != NULL && r.dokter->id != 0) {
             printf("Dokter     : Dr. %s\n", r.dokter->username);
         }
         else {
@@ -119,7 +119,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
         }
 
         printf("Pasien di dalam ruangan:\n");
-        if (r.jumlah_pasien == 0) {
+        if (r.jumlah_pasien == 0 || r.id_pasien[0] == 0) {
             printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
         }
         else {
