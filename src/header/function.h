@@ -34,17 +34,17 @@ void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah d, boolean *status_pengguna);
 
-void Help(Pengguna *current_user, DatabasePengguna *db);
+void help(Pengguna *current_user, DatabasePengguna *db);
 int hitungRole(DatabasePengguna *db, const char *role_type);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
 /* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
  */
 
-void lupaPassword(DatabasePengguna *db, boolean *status_pengguna) ;
+void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
-void freeDatabasePengguna(DatabasePengguna *db) ;
-void freeDatabasePasien(DatabasePasien *dp) ;
-void freeDatabaseDokter(DatabaseDokter *dd) ;
+void freeDatabasePengguna(DatabasePengguna *db);
+void freeDatabasePasien(DatabasePasien *dp);
+void freeDatabaseDokter(DatabaseDokter *dd);
 
 void Logout(boolean *status_login, Pengguna *current_user);
 

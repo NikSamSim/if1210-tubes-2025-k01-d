@@ -9,7 +9,6 @@
 #define MAX_CAPACITY 100
 #define MAX_SIZE 51
 
-
 typedef struct
 {
     int id;
@@ -38,7 +37,7 @@ typedef struct
     float berat_badan;
     int tinggi_badan;
     int kadar_kolesterol;
-    int kadar_kolestrol_ldl;
+    int kadar_kolesterol_ldl;
     int trombosit;
 } Pasien;
 

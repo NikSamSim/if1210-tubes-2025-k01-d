@@ -1,0 +1,12 @@
+id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolestrol_ldl,trombosit
+1,user1,pass11,pasien,Anemia,36.099998,92,77,66,93.699997,127,52.400002,177,193,54
+32766,,,,, , , , , , , , , , 
+0,ş,,,sien, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 
+0,,,,, , , , , , , , , , 

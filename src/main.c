@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
     boolean status_login = FALSE;
 
     // Inisialisasi Pengguna Aktif
-    current_user.id = 0 ;
+    current_user.id = 0;
     strcpy(current_user.username, "");
     strcpy(current_user.password, "");
     strcpy(current_user.role, "");
@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "HELP") == 0)
         {
             // printf(">>> HELP\n");
-            Help(&current_user, &db);
+            help(&current_user, &db);
         }
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {
@@ -87,16 +87,43 @@ int main(int argc, char *argv[])
             // printf(">>> SAVE\n");
             saveUser(&db, &dp);
         }
-        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
-            tambahDokter(&db, &dd, &current_user, &status_login) ;
+        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
+        {
+            tambahDokter(&db, &dd, &current_user, &status_login);
         }
         else if (strcmp(perintah, "PRINT") == 0)
         {
-            // printf(">>> PRINT\n");
+            // === MENAMPILKAN DATA YANG TELAH DIMUAT ===
+            printf("=== Seluruh Pengguna ===\n");
             for (int i = 0; i < db.jumlah; i++)
             {
-                printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password);
+                printf("ID: %d, Username: %s, Role: %s\n",
+                       db.pengguna[i].id,
+                       db.pengguna[i].username,
+                       db.pengguna[i].role);
             }
+
+            printf("\n=== Seluruh Pasien ===\n");
+            for (int i = 0; i < dp.jumlah; i++)
+            {
+                printf("ID: %d, Username: %s, Suhu: %.1f\n",
+                       dp.pasien[i].data->id,
+                       dp.pasien[i].data->username,
+                       dp.pasien[i].suhu_tubuh);
+            }
+
+            printf("\n=== Seluruh Dokter ===\n");
+            for (int i = 0; i < dd.jumlah; i++)
+            {
+                printf("ID: %d, Username: %s\n",
+                       dd.dokter[i].data->id,
+                       dd.dokter[i].data->username);
+            }
+
+            printf("\n=== Manager ===\n");
+            printf("ID: %d, Username: %s\n",
+                   manager.data.id,
+                   manager.data.username);
         }
         else
         {
@@ -108,8 +135,8 @@ int main(int argc, char *argv[])
     }
 
     keluarProgram(&db, &dp, &status_login);
-    freeDatabasePengguna(&db) ;
-    freeDatabasePasien(&dp) ;
-    freeDatabaseDokter(&dd) ;
+    freeDatabasePengguna(&db);
+    freeDatabasePasien(&dp);
+    freeDatabaseDokter(&dd);
     return 0;
 }
