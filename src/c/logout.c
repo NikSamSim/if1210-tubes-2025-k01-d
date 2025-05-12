@@ -2,7 +2,7 @@
 #include "adt.h"
 #include "boolean.h"
 
-void Logout(boolean *status_login, Pengguna *current_user)
+void logout(boolean *status_login, Pengguna *current_user)
 {
     if (*status_login == TRUE)
     {

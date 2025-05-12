@@ -59,7 +59,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LOGOUT") == 0)
         {
             // printf(">>> LOGOUT\n");
-            Logout(&status_login, &current_user);
+            logout(&status_login, &current_user);
         }
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "HELP") == 0)
         {
             // printf(">>> HELP\n");
-            Help(&current_user, &manager, &dd, &dp);
+            help(&current_user, &manager, &dd, &dp);
         }
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {

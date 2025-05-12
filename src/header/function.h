@@ -34,7 +34,7 @@ void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok);
 void lihatDenah(Denah d, boolean *status_pengguna);
 
-void Help(Pengguna *current_user, Manager *mgr, DatabaseDokter *dd, DatabasePasien *dp);
+void help(Pengguna *current_user, Manager *mgr, DatabaseDokter *dd, DatabasePasien *dp);
 int hitungManager(Manager *mgr);
 int hitungDokter(DatabaseDokter *dd);
 int hitungPasien(DatabasePasien *dp);
@@ -48,7 +48,7 @@ void freeDatabasePengguna(DatabasePengguna *db) ;
 void freeDatabasePasien(DatabasePasien *dp) ;
 void freeDatabaseDokter(DatabaseDokter *dd) ;
 
-void Logout(boolean *status_login, Pengguna *current_user);
+void logout(boolean *status_login, Pengguna *current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 
