@@ -1,4 +1,3 @@
-
 #ifndef ADT_H
 #define ADT_H
 #include <stdio.h>
@@ -9,6 +8,36 @@
 #define MAX_CAPACITY 100
 #define MAX_SIZE 51
 
+typedef enum
+{
+    L,
+    REGISTER,
+    LOGOUT,
+    LOGIN,
+    HELP,
+    LIHAT_DENAH,
+    LIHAT_USER,
+    CARI_USER,
+    CARI_PASIEN,
+    LIHAT_SEMUA_ANTRIAN,
+    TAMBAH_DOKTER,
+    ASSIGN_DOKTER,
+    DIAGNOSIS,
+    NGOBATIN,
+    PULANGDOK,
+    DAFTAR_CHECKUP,
+    ANTRIAN,
+    MINUM_OBAT,
+    PENAWAR,
+    EXIT
+} perintah;
+
+typedef enum
+{
+    MANAGER,
+    DOKTER,
+    PASIEN
+} role;
 
 typedef struct
 {
@@ -38,7 +67,7 @@ typedef struct
     float berat_badan;
     int tinggi_badan;
     int kadar_kolesterol;
-    int kadar_kolestrol_ldl;
+    int kadar_kolesterol_ldl;
     int trombosit;
 } Pasien;
 

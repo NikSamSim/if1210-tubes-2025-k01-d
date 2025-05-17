@@ -3,25 +3,30 @@
 #include "function.h"
 #include "adt.h"
 
-int hitungManager(Manager *mgr) {
+int hitungManager(Manager *mgr)
+{
     return (strlen(mgr->data.username) > 0) ? 1 : 0;
 }
 
-int hitungDokter(DatabaseDokter *dd) {
+int hitungDokter(DatabaseDokter *dd)
+{
     return dd->jumlah;
 }
 
-int hitungPasien(DatabasePasien *dp) {
+int hitungPasien(DatabasePasien *dp)
+{
     return dp->jumlah;
 }
 
-void helpFootnote() {
+void helpFootnote()
+{
     printf("Footnote:\n");
     printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
     printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
 }
 
-void helpGuest() {
+void helpGuest()
+{
     printf("\n=========== HELP ===========\n\n");
     printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n");
     printf("    1. LOGIN   : Masuk ke dalam akun yang sudah terdaftar\n");
@@ -45,7 +50,8 @@ void helpManager(char *username,
     helpFootnote();
 }
 
-void helpDokter(char *username) {
+void helpDokter(char *username)
+{
     printf("\n=========== HELP ===========\n\n");
     printf("Halo Dokter %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
     printf("    1. LOGOUT   : Keluar dari akun\n");
@@ -54,7 +60,8 @@ void helpDokter(char *username) {
     helpFootnote();
 }
 
-void helpPasien(char *username) {
+void helpPasien(char *username)
+{
     printf("\n=========== HELP ===========\n\n");
     printf("Selamat datang, Pasien %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
     printf("    1. LOGOUT         : Keluar dari akun\n");
@@ -68,16 +75,20 @@ void help(Pengguna *current_user,
           DatabaseDokter *dd,
           DatabasePasien *dp)
 {
-    if (strcmp(current_user->role, "") == 0) {
+    if (strcmp(current_user->role, "") == 0)
+    {
         helpGuest();
     }
-    else if (strcmp(current_user->role, "manager") == 0) {
+    else if (strcmp(current_user->role, "manager") == 0)
+    {
         helpManager(current_user->username, mgr, dd, dp);
     }
-    else if (strcmp(current_user->role, "dokter") == 0) {
+    else if (strcmp(current_user->role, "dokter") == 0)
+    {
         helpDokter(current_user->username);
     }
-    else if (strcmp(current_user->role, "pasien") == 0) {
+    else if (strcmp(current_user->role, "pasien") == 0)
+    {
         helpPasien(current_user->username);
     }
 }

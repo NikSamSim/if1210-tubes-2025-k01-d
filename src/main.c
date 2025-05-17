@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
     boolean status_login = FALSE;
 
     // Inisialisasi Pengguna Aktif
-    current_user.id = 0 ;
+    current_user.id = 0;
     strcpy(current_user.username, "");
     strcpy(current_user.password, "");
     strcpy(current_user.role, "");
@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    muatDenahDariConfig("file/config.txt", &d, &dd);
+    muatDenahDariConfig("file/config.txt", &d, &dd, &db);
 
     welcomePage();
     perintahPage();
@@ -48,43 +48,36 @@ int main(int argc, char *argv[])
     {
         if (strcmp(perintah, "LOGIN") == 0)
         {
-            // printf(">>> LOGIN\n");
             loginPengguna(&db, &status_login, &current_user);
         }
         else if (strcmp(perintah, "REGISTER") == 0)
         {
-            // printf(">>> REGISTER\n");
             registerPasien(&db, &status_login);
+        }
+        else if (strcmp(perintah, "HELP") == 0)
+        {
+            help(&current_user, &manager, &dd, &dp);
+        }
+        else if (strcmp(perintah, "LIHAT_DENAH") == 0)
+        {
+            lihatDenah(d, &status_login);
+        }
+        else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
+        {
+            char kode[10] = "";
+            scanf("%s", kode);
+            lihatDetailRuangan(d, db, kode, &status_login);
         }
         else if (strcmp(perintah, "LOGOUT") == 0)
         {
-            // printf(">>> LOGOUT\n");
             logout(&status_login, &current_user);
         }
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
             lupaPassword(&db, &status_login);
         }
-        else if (strcmp(perintah, "HELP") == 0)
-        {
-            // printf(">>> HELP\n");
-            help(&current_user, &manager, &dd, &dp);
-        }
-        else if (strcmp(perintah, "LIHAT_DENAH") == 0)
-        {
-            // printf(">>> LIHAT_DENAH"\n);
-            lihatDenah(d, &status_login);
-        }
-        else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
-        {
-            // printf(">>> LIHAT_RUANGAN\n");
-            char kode[10] = "";
-            scanf("%s", kode);
-            lihatDetailRuangan(d, dd, dp, kode, &status_login);
-        }
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            // printf(">>> SAVE\n");
             saveUser(&db, &dp);
         }
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
@@ -92,7 +85,6 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "PRINT") == 0)
         {
-            // printf(">>> PRINT\n");
             for (int i = 0; i < db.jumlah; i++)
             {
                 printf("%d %s %s\n", db.pengguna[i].id, db.pengguna[i].username, db.pengguna[i].password);
@@ -108,8 +100,8 @@ int main(int argc, char *argv[])
     }
 
     keluarProgram(&db, &dp, &status_login);
-    freeDatabasePengguna(&db) ;
-    freeDatabasePasien(&dp) ;
-    freeDatabaseDokter(&dd) ;
+    freeDatabasePengguna(&db);
+    freeDatabasePasien(&dp);
+    freeDatabaseDokter(&dd);
     return 0;
 }

@@ -29,24 +29,25 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
-void registerPasien(DatabasePengguna *db, boolean *status_login);
+void registerPasien(DatabasePengguna *db, boolean *status_login) ;
+void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
+void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
+void lihatDenah(Denah, boolean *status_login);
+void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
 
-void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok);
-void lihatDenah(Denah d, boolean *status_pengguna);
-
-void help(Pengguna *current_user, Manager *mgr, DatabaseDokter *dd, DatabasePasien *dp);
+void help(Pengguna *current_user,
+          Manager *mgr,
+          DatabaseDokter *dd,
+          DatabasePasien *dp);
 int hitungManager(Manager *mgr);
 int hitungDokter(DatabaseDokter *dd);
 int hitungPasien(DatabasePasien *dp);
-void lihatDetailRuangan(Denah d, DatabaseDokter dd, DatabasePasien dp, char *kode, boolean *status_pengguna);
-/* I.S. Terbaca status login user di sistem. status = 0 --> logout dan status = 1 --> login
- */
 
-void lupaPassword(DatabasePengguna *db, boolean *status_pengguna) ;
+void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
-void freeDatabasePengguna(DatabasePengguna *db) ;
-void freeDatabasePasien(DatabasePasien *dp) ;
-void freeDatabaseDokter(DatabaseDokter *dd) ;
+void freeDatabasePengguna(DatabasePengguna *db);
+void freeDatabasePasien(DatabasePasien *dp);
+void freeDatabaseDokter(DatabaseDokter *dd);
 
 void logout(boolean *status_login, Pengguna *current_user);
 

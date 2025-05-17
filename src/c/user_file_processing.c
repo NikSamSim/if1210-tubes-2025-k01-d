@@ -102,7 +102,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                         else if (substring == 14)
                             pas.kadar_kolesterol = atoi(temp);
                         else if (substring == 15)
-                            pas.kadar_kolestrol_ldl = atoi(temp);
+                            pas.kadar_kolesterol_ldl = atoi(temp);
                         else if (substring == 16)
                             pas.trombosit = atoi(temp);
                     }
@@ -137,6 +137,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             manager->data = p;
         }
     }
+    printf("Selamat datang kembali di Rumah Sakit Nimons!");
 
     fclose(file);
 }
@@ -164,7 +165,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
         return;
     }
 
-    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolestrol_ldl,trombosit\n");
+    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
 
     int idx_pasien = 0;
     int idx_doktor = 0;
@@ -186,7 +187,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
                     pasien.berat_badan,
                     pasien.tinggi_badan,
                     pasien.kadar_kolesterol,
-                    pasien.kadar_kolestrol_ldl,
+                    pasien.kadar_kolesterol_ldl,
                     pasien.trombosit);
             idx_pasien++;
         }
