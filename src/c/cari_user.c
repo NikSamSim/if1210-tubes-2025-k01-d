@@ -201,8 +201,11 @@ void cariPasien(DatabasePasien dp, Pengguna current_user){
             }
         }
         else if(basis_pencarian == 3){
-            char penyakit[100] ;
-            fgets(penyakit, sizeof(penyakit), stdin) ;
+            char penyakit[100];
+            printf(">>> Masukkan nama penyakit: ");
+            getchar();  // fix penting!
+            fgets(penyakit, sizeof(penyakit), stdin);
+            penyakit[strcspn(penyakit, "\n")] = '\0';  // hapus newline agar cocok dengan strcmp
 
             int basis_pengurutan ; int urutan_sort ;
             printf("Urutkan berdasarkan?\n") ;
@@ -219,18 +222,38 @@ void cariPasien(DatabasePasien dp, Pengguna current_user){
             scanf("%d", &urutan_sort) ;
             printf("\n") ;
 
-            if(pencarianPenyakit(dp, penyakit) == 0){
+            if(pencarianPenyakit(dp, penyakit)){
                 if(basis_pengurutan == 1 && urutan_sort == 1){
                     printf("Menampilkan pasien dengan penyakit %s dengan ID terurut ascendant...\n", penyakit) ;
+                    printf("ID  | Nama           | Penyakit\n");
+                    printf("----------------------------------------------\n");
+
+                    for(int i = 0 ; i < dp.jumlah ; i++){
+                        if(strcmp(dp.pasien[i].data->riwayat_penyakit, penyakit) == 0){
+                            printf("%d   | %s          | %s      \n", dp.pasien[i].data->id, dp.pasien[i].data->username, dp.pasien[i].data->riwayat_penyakit) ;
+                        }
+                    }
                 }
                 else if(basis_pengurutan == 1 && urutan_sort == 2){
                     printf("Menampilkan pasien dengan penyakit %s dengan ID terurut descendant...\n", penyakit) ;
+                    printf("ID  | Nama           | Penyakit\n");
+                    printf("----------------------------------------------\n");
+
+                    for(int i = dp.jumlah-1 ; i >= 0 ; i--){
+                        if(strcmp(dp.pasien[i].data->riwayat_penyakit, penyakit) == 0){
+                            printf("%d   | %s          | %s      \n", dp.pasien[i].data->id, dp.pasien[i].data->username, dp.pasien[i].data->riwayat_penyakit) ;
+                        }
+                    }
                 }
                 else if(basis_pengurutan == 2 && urutan_sort == 1){
                     printf("Menampilkan pasien dengan penyakit %s dengan nama terurut ascendant...\n", penyakit) ;
+                    printf("ID  | Nama           | Penyakit\n");
+                    printf("----------------------------------------------\n");
                 }
                 else if(basis_pengurutan == 2 && urutan_sort == 2){
                     printf("Menampilkan pasien dengan penyakit %s dengan nama terurut descendant...\n", penyakit) ;
+                    printf("ID  | Nama           | Penyakit\n");
+                    printf("----------------------------------------------\n");
                 }
             }
             
@@ -238,6 +261,76 @@ void cariPasien(DatabasePasien dp, Pengguna current_user){
         }
     } 
     else{
+        printf("MAAF, ANDA TIDAK PUNYA AKSES!\n") ;
+    }
+}
+
+void cariDokter(DatabaseDokter dd, Pengguna currentUser){
+    if(strcmp(currentUser.role, "manager") == 0){
+        int basis_pencarian ;
+        printf("Cari berdasarkan?\n") ;
+        printf("1. ID\n") ;
+        printf("2. Nama\n") ;
+        printf("\n") ;
+        printf(">>> Pilihan: ") ;
+        scanf("%d", &basis_pencarian) ;
+        printf("\n") ;
+
+        // Pencarian berdasarkan ID
+        if(basis_pencarian == 1){
+            // Memasukkan ID pencarian dari masukan pengguna
+            int ID ;
+            printf(">>> Masukkan nomor ID user: ");
+            scanf("%d", &ID) ;
+            printf("\n") ;
+            
+            // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
+            int indexData = binarySearchIdDokter(dd, dd.jumlah, ID) ;
+
+            // Kondisi ketika rekaman dimana ID_cari = ID_aktual
+            if(indexData != -1){
+                printf("Menampilkan pengguna dengan nomor ID %d...\n", ID) ;
+                printf("ID  | Nama           | Penyakit\n");
+                printf("----------------------------------------------\n");
+                printf("%d   | %s          | %s        ", dd.dokter[indexData].data->id, dd.dokter[indexData].data->username, dd.dokter[indexData].data->riwayat_penyakit) ;
+                printf("\n") ;
+            } 
+            // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
+            else{
+                printf("Tidak ditemukan pengguna dengan nomor ID %d\n", ID) ;
+            }
+        } 
+        // Pencarian berdasarkan Nama
+        else if(basis_pencarian == 2){
+            // Pemasukan nama yang ingin dicari dari pengguna
+            printf("Masukkan nama Pengguna: ");
+            char nama[100] ;
+            scanf("%s", nama) ;
+
+            // Pencarian menggunakan algoritma sekuensial
+            int indexCari = -1;
+            for(int i = 0 ; i < dd.jumlah ; i++){
+                if(strcmp(nama, dd.dokter[i].data->username) == 0){
+                    indexCari = i ;
+                    break ;
+                }
+            }
+
+            // Kondisi ketika ada rekaman dimana nama_cari = nama_rekaman
+            if(indexCari != -1){
+                printf("Menampilkan pengguna dengan nama %s... \n", nama) ;
+                printf("ID  | Nama           | Penyakit\n");
+                printf("----------------------------------------------\n");
+                printf("%d   | %s          | %s      \n", dd.dokter[indexCari].data->id, dd.dokter[indexCari].data->username, dd.dokter[indexCari].data->riwayat_penyakit) ; ;
+                printf("\n") ;
+
+            }
+            // Kondisi ketika tidak ada rekaman dimana nama_cari = nama_rekaman
+            else{
+                printf("Tidak ditemukan pengguna dengan nama %s\n", nama) ;
+            }
+        }
+    }else{
         printf("MAAF, ANDA TIDAK PUNYA AKSES!\n") ;
     }
 }

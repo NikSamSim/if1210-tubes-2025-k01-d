@@ -86,6 +86,9 @@ int main(int argc, char *argv[])
         else if(strcmp(perintah, "CARI_PASIEN") == 0){
             cariPasien(dp, current_user) ;
         }
+        else if(strcmp(perintah, "CARI_DOKTER") == 0){
+            cariDokter(dd, current_user) ;
+        }
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
             tambahDokter(&db, &dd, &current_user, &status_login) ;
         }
