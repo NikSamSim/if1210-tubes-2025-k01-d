@@ -52,5 +52,7 @@ void freeDatabaseDokter(DatabaseDokter *dd);
 void logout(boolean *status_login, Pengguna *current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void cari_user(DatabasePengguna db, Pengguna currentUser);
+int binary_search_id(DatabasePengguna db, int lengthArr, int target) ;
 
 #endif

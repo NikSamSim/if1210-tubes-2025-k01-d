@@ -80,6 +80,9 @@ int main(int argc, char *argv[])
         {
             saveUser(&db, &dp);
         }
+        else if(strcmp(perintah, "CARI_USER") == 0){
+            cari_user(db, current_user) ;
+        }
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
             tambahDokter(&db, &dd, &current_user, &status_login) ;
         }
