@@ -4,7 +4,7 @@
 #include "adt.h"
 #include "function.h"
 
-int binary_search_id(DatabasePengguna db, int lengthArr, int target){
+int binarySearchIDUser(DatabasePengguna db, int lengthArr, int target){
     int left = 0 ;
     int rigth = lengthArr - 1;
     
@@ -21,7 +21,51 @@ int binary_search_id(DatabasePengguna db, int lengthArr, int target){
     }
     return -1 ;
 }
-void cari_user(DatabasePengguna db, Pengguna currentUser){
+
+int binarySearchIDPasien(DatabasePasien dp, int lengthArr, int target){
+    int left = 0 ;
+    int rigth = lengthArr - 1;
+    
+    while(left <= rigth){
+        int mid = left + (rigth - left)/2 ;
+
+        if(dp.pasien[mid].data->id == target){
+            return mid ;
+        } else if(dp.pasien[mid].data->id < target){
+            left = mid + 1;
+        } else if(dp.pasien[mid].data->id > target){
+            rigth = mid -1 ;
+        }
+    }
+    return -1 ;
+}
+
+int binarySearchIdDokter(DatabaseDokter dd, int lengthArr, int target){
+    int left = 0 ;
+    int rigth = lengthArr - 1;
+    
+    while(left <= rigth){
+        int mid = left + (rigth - left)/2 ;
+
+        if(dd.dokter[mid].data->id == target){
+            return mid ;
+        } else if(dd.dokter[mid].data->id < target){
+            left = mid + 1;
+        } else if(dd.dokter[mid].data->id > target){
+            rigth = mid -1 ;
+        }
+    }
+    return -1 ;
+}
+
+boolean pencarianPenyakit(DatabasePasien dp, char penyakit[]){
+    for(int i = 0 ; i < dp.jumlah ; i++){
+        if(strcmp(dp.pasien[i].data->riwayat_penyakit, penyakit) == 0) return TRUE ;
+    }
+    return FALSE ;
+
+}
+void cariUser(DatabasePengguna db, Pengguna currentUser){
     if(strcmp(currentUser.role, "manager") == 0){
         int basis_pencarian ;
         printf("Cari berdasarkan?\n") ;
@@ -41,7 +85,7 @@ void cari_user(DatabasePengguna db, Pengguna currentUser){
             printf("\n") ;
             
             // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-            int indexData = binary_search_id(db, db.jumlah, ID) ;
+            int indexData = binarySearchIDUser(db, db.jumlah, ID) ;
 
             // Kondisi ketika rekaman dimana ID_cari = ID_aktual
             if(indexData != -1){
@@ -87,6 +131,113 @@ void cari_user(DatabasePengguna db, Pengguna currentUser){
             }
         }
     }else{
+        printf("MAAF, ANDA TIDAK PUNYA AKSES!\n") ;
+    }
+}
+
+void cariPasien(DatabasePasien dp, Pengguna current_user){
+    if(strcmp(current_user.role, "manager") == 0){
+        int basis_pencarian ;
+        printf("Cari berdasarkan?\n") ;
+        printf("1. ID\n") ;
+        printf("2. Nama\n") ;
+        printf("3. Penyakit\n") ;
+        printf("\n") ;
+        printf(">>> Pilihan: ") ;
+        scanf("%d", &basis_pencarian) ;
+        printf("\n") ;
+
+        // Pencarian berdasarkan ID
+        if(basis_pencarian == 1){
+            // Memasukkan ID pencarian dari masukan pengguna
+            int ID ;
+            printf(">>> Masukkan nomor ID pasien: ");
+            scanf("%d", &ID) ;
+            printf("\n") ;
+            
+            // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
+            int indexData = binarySearchIDPasien(dp, dp.jumlah, ID) ;
+            // Kondisi ketika rekaman dimana ID_cari = ID_aktual
+            if(indexData != -1){
+                printf("Menampilkan pengguna dengan nomor ID %d...\n", ID) ;
+                printf("ID  | Nama           | Penyakit\n");
+                printf("----------------------------------------------\n");
+                printf("%d   | %s          | %s     ", dp.pasien[indexData].data->id, dp.pasien[indexData].data->username, dp.pasien[indexData].data->riwayat_penyakit) ;
+                printf("\n") ;
+            } 
+            // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
+            else{
+                printf("Tidak ditemukan pasien dengan nomor ID %d\n", ID) ;
+            }
+        }
+        // Pencarian berdasarkan Nama
+        else if(basis_pencarian == 2){
+            // Pemasukan nama yang ingin dicari dari pengguna
+            printf("Masukkan nama Pengguna: ");
+            char nama[100] ;
+            scanf("%s", nama) ;
+
+            // Pencarian menggunakan algoritma sekuensial
+            int indexCari = -1;
+            for(int i = 0 ; i < dp.jumlah ; i++){
+                if(strcmp(nama, dp.pasien[i].data->username) == 0){
+                    indexCari = i ;
+                    break ;
+                }
+            }
+
+            // Kondisi ketika ada rekaman dimana nama_cari = nama_rekaman
+            if(indexCari != -1){
+                printf("Menampilkan pasien dengan nama... %s\n", nama) ;
+                printf("ID  | Nama           | Penyakit\n");
+                printf("----------------------------------------------\n");
+                printf("%d   | %s          | %s      ", dp.pasien[indexCari].data->id, dp.pasien[indexCari].data->username, dp.pasien[indexCari].data->riwayat_penyakit) ;
+                printf("\n") ;
+
+            }
+            // Kondisi ketika tidak ada rekaman dimana nama_cari = nama_rekaman
+            else{
+                printf("Tidak ditemukan pasien dengan nama %s\n", nama) ;
+            }
+        }
+        else if(basis_pencarian == 3){
+            char penyakit[100] ;
+            fgets(penyakit, sizeof(penyakit), stdin) ;
+
+            int basis_pengurutan ; int urutan_sort ;
+            printf("Urutkan berdasarkan?\n") ;
+            printf("1. ID\n") ;
+            printf("2. Nama\n") ;
+            printf(">>> Pilihan: ");
+            scanf("%d", &basis_pengurutan) ;
+            printf("\n") ;
+
+            printf("Urutan sort ID?\n") ;
+            printf("1. ASC (A-Z)\n") ;
+            printf("2. DESC (Z-A)\n");
+            printf(">>> Pilihan: ");
+            scanf("%d", &urutan_sort) ;
+            printf("\n") ;
+
+            if(pencarianPenyakit(dp, penyakit) == 0){
+                if(basis_pengurutan == 1 && urutan_sort == 1){
+                    printf("Menampilkan pasien dengan penyakit %s dengan ID terurut ascendant...\n", penyakit) ;
+                }
+                else if(basis_pengurutan == 1 && urutan_sort == 2){
+                    printf("Menampilkan pasien dengan penyakit %s dengan ID terurut descendant...\n", penyakit) ;
+                }
+                else if(basis_pengurutan == 2 && urutan_sort == 1){
+                    printf("Menampilkan pasien dengan penyakit %s dengan nama terurut ascendant...\n", penyakit) ;
+                }
+                else if(basis_pengurutan == 2 && urutan_sort == 2){
+                    printf("Menampilkan pasien dengan penyakit %s dengan nama terurut descendant...\n", penyakit) ;
+                }
+            }
+            
+
+        }
+    } 
+    else{
         printf("MAAF, ANDA TIDAK PUNYA AKSES!\n") ;
     }
 }
