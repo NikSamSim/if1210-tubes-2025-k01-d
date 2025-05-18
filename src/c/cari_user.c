@@ -46,9 +46,9 @@ void cari_user(DatabasePengguna db, Pengguna currentUser){
             // Kondisi ketika rekaman dimana ID_cari = ID_aktual
             if(indexData != -1){
                 printf("Menampilkan pengguna dengan nomor ID %d...\n", ID) ;
-                printf("ID  | Nama           | Role     | Penyakit\n");
+                printf("ID  | Nama           | Role       | Penyakit\n");
                 printf("----------------------------------------------\n");
-                printf("%d  | %s             | %s       | %s        ", db.pengguna[indexData].id, db.pengguna[indexData].username, db.  pengguna[indexData].role, db.pengguna[indexData].riwayat_penyakit) ;
+                printf("%d   | %s          | %s     | %s        ", db.pengguna[indexData].id, db.pengguna[indexData].username, db.  pengguna[indexData].role, db.pengguna[indexData].riwayat_penyakit) ;
                 printf("\n") ;
             } 
             // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
@@ -74,10 +74,10 @@ void cari_user(DatabasePengguna db, Pengguna currentUser){
 
             // Kondisi ketika ada rekaman dimana nama_cari = nama_rekaman
             if(indexCari != -1){
-                printf("Menampilkan pengguna dengan nama %s\n", nama) ;
-                printf("ID  | Nama           | Role     | Penyakit\n");
+                printf("Menampilkan pengguna dengan nama... %s\n", nama) ;
+                printf("ID  | Nama           | Role       | Penyakit\n");
                 printf("----------------------------------------------\n");
-                printf("%d  | %s             | %s       | %s        ", db.pengguna[indexCari].id, db.pengguna[indexCari].username, db.  pengguna[indexCari].role, db.pengguna[indexCari].riwayat_penyakit) ;
+                printf("%d   | %s          | %s    | %s        ", db.pengguna[indexCari].id, db.pengguna[indexCari].username, db.  pengguna[indexCari].role, db.pengguna[indexCari].riwayat_penyakit) ;
                 printf("\n") ;
 
             }
