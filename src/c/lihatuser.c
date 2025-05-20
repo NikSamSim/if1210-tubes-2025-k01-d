@@ -3,7 +3,28 @@
 #include <string.h>
 
 int bandingkanNama(const char *a, const char *b) {
-    return strcmp(a, b);
+    while (*a && *b) {
+        
+        if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9') {
+            int num1 = 0, num2 = 0;
+
+            while (*a >= '0' && *a <= '9') {
+                num1 = num1 * 10 + (*a - '0');
+                a++;
+            }
+            while (*b >= '0' && *b <= '9') {
+                num2 = num2 * 10 + (*b - '0');
+                b++;
+            }
+
+            if (num1 != num2) return num1 - num2;
+        } else {
+            if (*a != *b) return (*a > *b) ? 1 : -1;
+            a++;
+            b++;
+        }
+    }
+    return *a - *b;
 }
 
 void tukar(Pengguna *a, Pengguna *b) {
@@ -16,8 +37,10 @@ void urutkan(Pengguna arr[], int n, int mode, int ascending) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
             int hasil;
-            if (mode == 1) hasil = arr[j].id - arr[j + 1].id;
-            else hasil = bandingkanNama(arr[j].username, arr[j + 1].username);
+            if (mode == 1)
+                hasil = arr[j].id - arr[j + 1].id;
+            else
+                hasil = bandingkanNama(arr[j].username, arr[j + 1].username);
 
             if ((ascending && hasil > 0) || (!ascending && hasil < 0)) {
                 tukar(&arr[j], &arr[j + 1]);
@@ -30,7 +53,6 @@ void deskripsiSort(int mode, int order, const char *tipe) {
     printf("\nMenampilkan %s dengan ", tipe);
     if (mode == 1) printf("ID terurut ");
     else printf("nama terurut ");
-
     if (order == 1) printf("ascending...\n");
     else printf("descending...\n");
 }
