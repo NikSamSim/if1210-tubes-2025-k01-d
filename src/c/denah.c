@@ -5,54 +5,65 @@
 #include <stdlib.h>
 #include <string.h>
 
-void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser)
-{
-    FILE *fp = fopen(filename, "r");
-    if (!fp)
-    {
+int ambilAngka(const char *str, int *index) {
+    int result = 0;
+    while (str[*index] == ' ' || str[*index] == '\n') (*index)++;
+
+    while (str[*index] >= '0' && str[*index] <= '9') {
+        result = result * 10 + (str[*index] - '0');
+        (*index)++;
+    }
+
+    return result;
+}
+
+void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser) {
+    char config_file_name[150];
+    sprintf(config_file_name, "%s/config.txt", folderPath); 
+
+    FILE *fp = fopen(config_file_name, "r");
+    if (!fp) {
         printf("Gagal membuka file konfigurasi.\n");
         exit(1);
     }
 
-    fscanf(fp, "%d %d", &d->baris, &d->kolom);
-    fscanf(fp, "%d", &d->kapasitas_ruangan);
+    char line[256];
+    int idx;
+
+    fgets(line, sizeof(line), fp);
+    idx = 0;
+    d->baris = ambilAngka(line, &idx);
+    d->kolom = ambilAngka(line, &idx);
+
+    fgets(line, sizeof(line), fp);
+    idx = 0;
+    d->kapasitas_ruangan = ambilAngka(line, &idx);
 
     int total = d->baris * d->kolom;
 
     d->grid = malloc(sizeof(Ruangan *) * d->baris);
-    for (int i = 0; i < d->baris; i++)
-    {
+    for (int i = 0; i < d->baris; i++) {
         d->grid[i] = malloc(sizeof(Ruangan) * d->kolom);
     }
 
-    char line[256];
-    fgets(line, sizeof(line), fp);
-
-    for (int i = 0; i < total; i++)
-    {
+    for (int i = 0; i < total; i++) {
         int x = i / d->kolom;
         int y = i % d->kolom;
 
         d->grid[x][y].dokter = NULL;
         d->grid[x][y].jumlah_pasien = 0;
 
-        if (fgets(line, sizeof(line), fp) == NULL)
-        {
+        if (fgets(line, sizeof(line), fp) == NULL) {
             printf("Baris data untuk ruangan ke-%d hilang!\n", i + 1);
             break;
         }
 
-        char *token = strtok(line, " \n");
-        if (!token)
-            continue;
+        idx = 0;
+        int dokterId = ambilAngka(line, &idx);
 
-        int dokterId = atoi(token);
-        if (dokterId != 0)
-        {
-            for (int j = 0; j < dbDok->jumlah; j++)
-            {
-                if (dbDok->dokter[j].data->id == dokterId)
-                {
+        if (dokterId != 0) {
+            for (int j = 0; j < dbDok->jumlah; j++) {
+                if (dbDok->dokter[j].data->id == dokterId) {
                     d->grid[x][y].dokter = dbDok->dokter[j].data;
                     dbDok->dokter[j].ruang = i;
                     break;
@@ -61,18 +72,17 @@ void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, 
         }
 
         int count = 0;
-        token = strtok(NULL, " \n");
-        while (token && count < d->kapasitas_ruangan)
-        {
-            int pasienId = atoi(token);
+        while (count < d->kapasitas_ruangan && line[idx] != '\0') {
+            int pasienId = ambilAngka(line, &idx);
+            if (pasienId == 0) break;
             d->grid[x][y].id_pasien[count++] = pasienId;
-            token = strtok(NULL, " \n");
         }
         d->grid[x][y].jumlah_pasien = count;
     }
 
     fclose(fp);
 }
+
 
 void lihatDenah(Denah d, boolean *status_login)
 {

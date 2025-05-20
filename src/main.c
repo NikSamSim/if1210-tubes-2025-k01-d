@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    muatDenahDariConfig("file/config.txt", &d, &dd, &db);
+    muatDenahDariConfig("file", &d, &dd, &db);
 
     welcomePage();
     perintahPage();
