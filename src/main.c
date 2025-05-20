@@ -80,17 +80,29 @@ int main(int argc, char *argv[])
         {
             saveUser(&db, &dp);
         }
-        else if(strcmp(perintah, "CARI_USER") == 0){
-            cariUser(db, current_user) ;
+        else if (strcmp(perintah, "CARI_USER") == 0)
+        {
+            cariUser(db, current_user);
         }
-        else if(strcmp(perintah, "CARI_PASIEN") == 0){
-            cariPasien(dp, current_user) ;
+        else if (strcmp(perintah, "CARI_PASIEN") == 0)
+        {
+            cariPasien(dp, current_user);
         }
-        else if(strcmp(perintah, "CARI_DOKTER") == 0){
-            cariDokter(dd, current_user) ;
+        else if (strcmp(perintah, "CARI_DOKTER") == 0)
+        {
+            cariDokter(dd, current_user);
         }
-        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
-            tambahDokter(&db, &dd, &current_user, &status_login) ;
+        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
+        {
+            tambahDokter(&db, &dd, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "ASSIGN_DOKTER") == 0)
+        {
+            assignDokter(&d, &dd, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "PRINT_DOKTER") == 0)
+        {
+            printDokter(&dd);
         }
         else if (strcmp(perintah, "PRINT") == 0)
         {

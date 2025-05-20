@@ -13,6 +13,7 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
         scanf("%s", username);
         printf("Password: ");
         scanf("%s", password);
+        printf("\n");
 
         int found = searchUser(db, username);
         if (found == -1)
@@ -52,12 +53,14 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
 
 void registerPasien(DatabasePengguna *db, boolean *status_login)
 {
-    if(*status_login == FALSE){
+    if (*status_login == FALSE)
+    {
         char username[50], password[50];
         printf("Username: ");
         scanf("%s", username);
         printf("Password: ");
         scanf("%s", password);
+        printf("\n");
 
         int found = caseInsensitiveChecker(&db, username);
         if (found != -1)
@@ -75,8 +78,10 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
             addNewUser(db, pengguna_baru);
             printf("Pasien %s berhasil ditambahkan!\n", username);
         }
-    }else{
-        printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi\n") ;
+    }
+    else
+    {
+        printf("Anda sudah Login! Silahkan logout terlebih dahulu untuk registrasi\n");
     }
 }
 
