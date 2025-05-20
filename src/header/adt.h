@@ -99,6 +99,17 @@ typedef struct
     int trombosit_max;
 } Penyakit;
 
+typedef struct {
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct {
+    int obat_id;
+    int penyakit_id;
+    int urutan_minum;
+} ObatPenyakit;
+
 typedef struct
 {
     Pasien *pasien;
