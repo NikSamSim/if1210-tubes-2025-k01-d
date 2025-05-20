@@ -83,6 +83,24 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
             tambahDokter(&db, &dd, &current_user, &status_login) ;
         }
+                else if (strcmp(perintah, "LIHAT_USER") == 0)
+        {
+                lihatUser(db);
+        }
+        else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
+        {
+            if (status_login && strcmp(current_user.role, "manager") == 0)
+                lihatPasien(db);
+            else
+                printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+        }
+        else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
+        {
+            if (status_login && strcmp(current_user.role, "manager") == 0)
+                lihatDokter(db);
+            else
+                printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+        }
         else if (strcmp(perintah, "PRINT") == 0)
         {
             for (int i = 0; i < db.jumlah; i++)

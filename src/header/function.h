@@ -53,4 +53,8 @@ void logout(boolean *status_login, Pengguna *current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 
+void lihatUser(DatabasePengguna db); 
+void lihatPasien(DatabasePengguna db);
+void lihatDokter(DatabasePengguna db);
+
 #endif
