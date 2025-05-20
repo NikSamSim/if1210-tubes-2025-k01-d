@@ -21,6 +21,8 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void printDokter(DatabaseDokter *dd);
 
 int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
@@ -29,7 +31,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
-void registerPasien(DatabasePengguna *db, boolean *status_login) ;
+void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
