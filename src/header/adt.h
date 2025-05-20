@@ -7,6 +7,8 @@
 #define MAX_USER 100
 #define MAX_CAPACITY 100
 #define MAX_SIZE 51
+#define MAX_ANTRIAN 100
+
 
 typedef enum
 {
@@ -96,11 +98,19 @@ typedef struct adt
     Pengguna data;
 } Manager;
 
+typedef struct {
+    int data[MAX_ANTRIAN]; 
+    int front;
+    int rear;
+    int size;
+} Queue;
+
 typedef struct
 {
     Pengguna *dokter;
     int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
+    Queue antrian;
 } Ruangan;
 
 typedef struct
