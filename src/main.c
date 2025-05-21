@@ -18,6 +18,8 @@ int main(int argc, char *argv[])
     DatabasePengguna db;
     DatabasePasien dp;
     DatabaseDokter dd;
+    DatabaseObat dbO ;
+    DatabasePenyakit dbP;
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -30,13 +32,20 @@ int main(int argc, char *argv[])
     strcpy(current_user.role, "");
     strcpy(current_user.riwayat_penyakit, "");
 
+    initDatabaseObat(&dbO);
+    initDatabasePenyakit(&dbP);
+
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    muatDenahDariConfig("file", &d, &dd, &db);
+    loadObat(nama_folder_buka, &dbO);
+    loadPenyakit(nama_folder_buka, &dbP);
+    muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
+    printObat(dbO);
+    printPenyakit(dbP);
     welcomePage();
     perintahPage();
 
@@ -80,8 +89,29 @@ int main(int argc, char *argv[])
         {
             saveUser(&db, &dp);
         }
-        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0){
-            tambahDokter(&db, &dd, &current_user, &status_login) ;
+        else if (strcmp(perintah, "CARI_USER") == 0)
+        {
+            cariUser(db, current_user);
+        }
+        else if (strcmp(perintah, "CARI_PASIEN") == 0)
+        {
+            cariPasien(dp, current_user);
+        }
+        else if (strcmp(perintah, "CARI_DOKTER") == 0)
+        {
+            cariDokter(dd, current_user);
+        }
+        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
+        {
+            tambahDokter(&db, &dd, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "ASSIGN_DOKTER") == 0)
+        {
+            assignDokter(&d, &dd, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "PRINT_DOKTER") == 0)
+        {
+            printDokter(&dd);
         }
                 else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
@@ -121,5 +151,7 @@ int main(int argc, char *argv[])
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);
+    freeDatabaseObat(&dbO) ;
+    freeDatabasePenyakit(&dbP) ;
     return 0;
 }

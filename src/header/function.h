@@ -21,6 +21,8 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void printDokter(DatabaseDokter *dd);
 
 int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
@@ -29,7 +31,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp);
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
-void registerPasien(DatabasePengguna *db, boolean *status_login) ;
+void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
@@ -51,10 +53,27 @@ void freeDatabaseDokter(DatabaseDokter *dd);
 
 void logout(boolean *status_login, Pengguna *current_user);
 
-void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void createStack(Stack *s);
+boolean isStackEmpty(Stack *s);
+boolean isStackFull(Stack *s);
+void push(Stack *s, const char *val);
+char pop(Stack *s);
+char *peek(Stack *s);
 
 void lihatUser(DatabasePengguna db); 
 void lihatPasien(DatabasePengguna db);
 void lihatDokter(DatabasePengguna db);
 
+void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void cariPasien(DatabasePasien dp, Pengguna current_user);
+void cariUser(DatabasePengguna db, Pengguna currentUser);
+void cariDokter(DatabaseDokter dd, Pengguna currentUser);
+void loadObat(const char *folder_name, DatabaseObat *db);
+void loadPenyakit(const char *folder_name, DatabasePenyakit *db);
+void printObat(DatabaseObat db);
+void printPenyakit(DatabasePenyakit db);
+void initDatabaseObat(DatabaseObat *db);
+void initDatabasePenyakit(DatabasePenyakit *db);
+void freeDatabasePenyakit(DatabasePenyakit *db);
+void freeDatabaseObat(DatabaseObat *db);
 #endif

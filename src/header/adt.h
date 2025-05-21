@@ -4,9 +4,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_USER 100
+#define IDX_UNDEFF -1
+
 #define MAX_CAPACITY 100
+#define MAX_STRING 50
+#define MAX_USER 100
 #define MAX_SIZE 51
+#define MAX_ANTRIAN 100
+#define MAX_STACK 100
 
 typedef enum
 {
@@ -38,6 +43,8 @@ typedef enum
     DOKTER,
     PASIEN
 } role;
+
+typedef int address;
 
 typedef struct
 {
@@ -73,6 +80,52 @@ typedef struct
 
 typedef struct
 {
+    int id_penyakit;
+    char nama_penyakit[50];
+    float suhu_tubuh_min;
+    float suhu_tubuh_max;
+    int tekanan_darah_sistolik_min;
+    int tekanan_darah_sistolik_max;
+    int tekanan_darah_diastolik_min;
+    int tekanan_darah_diastolik_max;
+    int detak_jantung_min;
+    int detak_jantung_max;
+    float saturasi_oksigen_min;
+    float saturasi_oksigen_max;
+    int kadar_gula_darah_min;
+    int kadar_gula_darah_max;
+    float berat_badan_min;
+    float berat_badan_max;
+    int tinggi_badan_min;
+    int tinggi_badan_max;
+    int kadar_kolesterol_min;
+    int kadar_kolesterol_max;
+    int trombosit_min;
+    int trombosit_max;
+} Penyakit;
+
+typedef struct
+{
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
+
+typedef struct
+{
+    Penyakit *data;
+    int jumlah;
+    int kapasitas;
+} DatabasePenyakit;
+
+typedef struct
+{
     Pasien *pasien;
     int jumlah;
     int kapasitas;
@@ -98,9 +151,24 @@ typedef struct adt
 
 typedef struct
 {
+    int data[MAX_ANTRIAN];
+    int front;
+    int rear;
+    int size;
+} Queue;
+
+typedef struct
+{
+    char *data[MAX_STACK];
+    int idx_top;
+} Stack;
+
+typedef struct
+{
     Pengguna *dokter;
     int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
+    Queue antrian;
 } Ruangan;
 
 typedef struct
