@@ -4,46 +4,62 @@
 
 int bandingkanNama(const char *a, const char *b) {
     while (*a && *b) {
-        
         if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9') {
-            int num1 = 0, num2 = 0;
+            int num1 = 0;
+            int num2 = 0;
 
             while (*a >= '0' && *a <= '9') {
                 num1 = num1 * 10 + (*a - '0');
                 a++;
             }
+
             while (*b >= '0' && *b <= '9') {
                 num2 = num2 * 10 + (*b - '0');
                 b++;
             }
 
-            if (num1 != num2) return num1 - num2;
+            if (num1 != num2) {
+                return num1 - num2;
+            }
         } else {
-            if (*a != *b) return (*a > *b) ? 1 : -1;
+            if (*a != *b) {
+                if (*a > *b) {
+                    return 1;
+                } else {
+                    return -1;
+                }
+            }
+
             a++;
             b++;
         }
     }
+
     return *a - *b;
 }
 
-void tukar(Pengguna *a, Pengguna *b) {
-    Pengguna temp = *a;
+void swap(Pengguna *a, Pengguna *b) {
+    Pengguna temp;
+    temp = *a;
     *a = *b;
     *b = temp;
 }
 
-void urutkan(Pengguna arr[], int n, int mode, int ascending) {
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            int hasil;
-            if (mode == 1)
+void sort(Pengguna arr[], int n, int mode, int ascending) {
+    int i;
+    int j;
+    int hasil;
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (mode == 1) {
                 hasil = arr[j].id - arr[j + 1].id;
-            else
+            } else {
                 hasil = bandingkanNama(arr[j].username, arr[j + 1].username);
+            }
 
             if ((ascending && hasil > 0) || (!ascending && hasil < 0)) {
-                tukar(&arr[j], &arr[j + 1]);
+                swap(&arr[j], &arr[j + 1]);
             }
         }
     }
@@ -51,30 +67,44 @@ void urutkan(Pengguna arr[], int n, int mode, int ascending) {
 
 void deskripsiSort(int mode, int order, const char *tipe) {
     printf("\nMenampilkan %s dengan ", tipe);
-    if (mode == 1) printf("ID terurut ");
-    else printf("nama terurut ");
-    if (order == 1) printf("ascending...\n");
-    else printf("descending...\n");
+
+    if (mode == 1) {
+        printf("ID terurut ");
+    } else {
+        printf("nama terurut ");
+    }
+
+    if (order == 1) {
+        printf("ascending...\n");
+    } else {
+        printf("descending...\n");
+    }
 }
 
 void lihatUser(DatabasePengguna db) {
-    int mode, order;
-    printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    int mode;
+    int order;
+    int i;
+
+    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
+
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
     Pengguna temp[MAX_USER];
-    for (int i = 0; i < db.jumlah; i++) {
+
+    for (i = 0; i < db.jumlah; i++) {
         temp[i] = db.pengguna[i];
     }
 
-    urutkan(temp, db.jumlah, mode, order == 1);
+    sort(temp, db.jumlah, mode, order == 1);
     deskripsiSort(mode, order, "semua pengguna");
 
     printf("ID  | Nama       | Role       | Penyakit\n");
     printf("---------------------------------------------\n");
-    for (int i = 0; i < db.jumlah; i++) {
+
+    for (i = 0; i < db.jumlah; i++) {
         printf("%-3d | %-10s | %-10s | %s\n",
                temp[i].id,
                temp[i].username,
@@ -84,26 +114,33 @@ void lihatUser(DatabasePengguna db) {
 }
 
 void lihatPasien(DatabasePengguna db) {
-    int mode, order;
-    printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    int mode;
+    int order;
+    int i;
+    int count = 0;
+
+    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
+
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
     Pengguna temp[MAX_USER];
-    int count = 0;
-    for (int i = 0; i < db.jumlah; i++) {
+
+    for (i = 0; i < db.jumlah; i++) {
         if (strcmp(db.pengguna[i].role, "pasien") == 0) {
-            temp[count++] = db.pengguna[i];
+            temp[count] = db.pengguna[i];
+            count++;
         }
     }
 
-    urutkan(temp, count, mode, order == 1);
+    sort(temp, count, mode, order == 1);
     deskripsiSort(mode, order, "pasien");
 
     printf("ID  | Nama       | Penyakit\n");
     printf("-------------------------------\n");
-    for (int i = 0; i < count; i++) {
+
+    for (i = 0; i < count; i++) {
         printf("%-3d | %-10s | %s\n",
                temp[i].id,
                temp[i].username,
@@ -112,26 +149,33 @@ void lihatPasien(DatabasePengguna db) {
 }
 
 void lihatDokter(DatabasePengguna db) {
-    int mode, order;
-    printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    int mode;
+    int order;
+    int i;
+    int count = 0;
+
+    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
+
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
     Pengguna temp[MAX_USER];
-    int count = 0;
-    for (int i = 0; i < db.jumlah; i++) {
+
+    for (i = 0; i < db.jumlah; i++) {
         if (strcmp(db.pengguna[i].role, "dokter") == 0) {
-            temp[count++] = db.pengguna[i];
+            temp[count] = db.pengguna[i];
+            count++;
         }
     }
 
-    urutkan(temp, count, mode, order == 1);
+    sort(temp, count, mode, order == 1);
     deskripsiSort(mode, order, "dokter");
 
     printf("ID  | Nama\n");
     printf("----------------\n");
-    for (int i = 0; i < count; i++) {
+
+    for (i = 0; i < count; i++) {
         printf("%-3d | %-10s\n", temp[i].id, temp[i].username);
     }
 }
