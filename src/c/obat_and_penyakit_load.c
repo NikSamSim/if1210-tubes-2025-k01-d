@@ -150,11 +150,12 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db) {
 
 
 void printObat(DatabaseObat db) {
+    printf("\n") ;
     printf("=========== DAFTAR OBAT ===========\n");
     printf("| %-5s | %-20s |\n", "ID", "Nama Obat");
     printf("------------------------------------\n");
     for (int i = 0; i < db.jumlah; i++) {
-        printf("| %-5d | %-20s |\n", db.data[i].id, db.data[i].nama);
+        printf("| %-5d | %-4s |\n", db.data[i].id, db.data[i].nama);
     }
     printf("------------------------------------\n\n");
 }
