@@ -57,7 +57,7 @@ void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
-char pop(Stack *s);
+char *pop(Stack *s);
 char *peek(Stack *s);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);

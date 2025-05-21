@@ -25,24 +25,24 @@ void push(Stack *s, const char *val)
     if (!isStackFull(s))
     {
         s->idx_top++;
-        s->data[s->idx_top] = *val;
+        s->data[s->idx_top] = strdup(val);
     }
 }
 
-char pop(Stack *s)
+char *pop(Stack *s)
 {
-    char *val;
     if (!isStackEmpty(s))
     {
-        val = s->data[s->idx_top];
+        char *val = s->data[s->idx_top];
         s->idx_top--;
+        return val;
     }
-    return val;
+    return NULL;
 }
 
 char *peek(Stack *s)
 {
-    if (IsStackEmpty(s))
+    if (isStackEmpty(s))
     {
         return NULL;
     }
