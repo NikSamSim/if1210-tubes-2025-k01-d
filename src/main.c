@@ -88,8 +88,8 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "SAVE") == 0)
         {
             saveUser(&db, &dp);
-            savePenyakit("lan", &dbP);
-            saveObat("lan", &dbO);
+            //savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
+            //saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
         }
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
