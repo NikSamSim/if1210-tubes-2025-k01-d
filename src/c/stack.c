@@ -10,29 +10,17 @@
 
 void createStack(Stack *s)
 {
-<<<<<<< HEAD
-    IdxTop(*s) = IDX_UNDEFF;
-    == == == =
-                 IDX_TOP(*s) = IDX_UNDEFF;
->>>>>>> origin/feat/map
+    IDX_TOP(*s) = IDX_UNDEFF;
 }
 
 boolean isStackEmpty(Stack *s)
 {
-<<<<<<< HEAD
-    return IdxTop(*s) == IDX_UNDEFF;
-    == == == =
-                 return IDX_TOP(*s) == IDX_UNDEFF;
->>>>>>> origin/feat/map
+    return IDX_TOP(*s) == IDX_UNDEFF;
 }
 
 boolean isStackFull(Stack *s)
 {
-<<<<<<< HEAD
-    return IdxTop(*s) == MAX_STACK - 1;
-    == == == =
-                 return IDX_TOP(*s) == MAX_STACK - 1;
->>>>>>> origin/feat/map
+    return IDX_TOP(*s) == MAX_STACK - 1;
 }
 
 void push(Stack *s, const char *val)
