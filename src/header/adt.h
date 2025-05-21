@@ -4,11 +4,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_USER 100
+#define IDX_UNDEFF -1
+
 #define MAX_CAPACITY 100
+#define MAX_STRING 50
+#define MAX_USER 100
 #define MAX_SIZE 51
 #define MAX_ANTRIAN 100
-
+#define MAX_STACK 100
 
 typedef enum
 {
@@ -40,6 +43,8 @@ typedef enum
     DOKTER,
     PASIEN
 } role;
+
+typedef int address;
 
 typedef struct
 {
@@ -99,18 +104,21 @@ typedef struct
     int trombosit_max;
 } Penyakit;
 
-typedef struct {
+typedef struct
+{
     int id;
     char nama[100];
 } Obat;
 
-typedef struct {
+typedef struct
+{
     Obat *data;
     int jumlah;
     int kapasitas;
 } DatabaseObat;
 
-typedef struct {
+typedef struct
+{
     Penyakit *data;
     int jumlah;
     int kapasitas;
@@ -141,12 +149,19 @@ typedef struct adt
     Pengguna data;
 } Manager;
 
-typedef struct {
-    int data[MAX_ANTRIAN]; 
+typedef struct
+{
+    int data[MAX_ANTRIAN];
     int front;
     int rear;
     int size;
 } Queue;
+
+typedef struct
+{
+    char *data[MAX_STACK];
+    int idx_top;
+} Stack;
 
 typedef struct
 {
