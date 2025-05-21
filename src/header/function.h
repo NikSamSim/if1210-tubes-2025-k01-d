@@ -63,4 +63,6 @@ void printObat(DatabaseObat db);
 void printPenyakit(DatabasePenyakit db);
 void initDatabaseObat(DatabaseObat *db);
 void initDatabasePenyakit(DatabasePenyakit *db) ;
+void freeDatabasePenyakit(DatabasePenyakit *db) ;
+void freeDatabaseObat(DatabaseObat *db) ;
 #endif

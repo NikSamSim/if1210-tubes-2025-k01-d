@@ -188,3 +188,15 @@ void initDatabasePenyakit(DatabasePenyakit *db) {
     db->jumlah = 0;
     db->kapasitas = MAX_CAPACITY;
 }
+
+void freeDatabaseObat(DatabaseObat *db){
+    db->data = NULL ;
+    db->jumlah = 0 ;
+    db->kapasitas = 0 ;
+}
+
+void freeDatabasePenyakit(DatabasePenyakit *db){
+    db->data = NULL ;
+    db->jumlah = 0 ;
+    db->kapasitas = 0 ;
+}

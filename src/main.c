@@ -133,5 +133,7 @@ int main(int argc, char *argv[])
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);
+    freeDatabaseObat(&dbO) ;
+    freeDatabasePenyakit(&dbP) ;
     return 0;
 }
