@@ -17,36 +17,6 @@
 #define IdxTop(s) (s).idx_top
 #define DataTop(s) (s).data[(s).idx_top]
 
-typedef enum
-{
-    L,
-    REGISTER,
-    LOGOUT,
-    LOGIN,
-    HELP,
-    LIHAT_DENAH,
-    LIHAT_USER,
-    CARI_USER,
-    CARI_PASIEN,
-    LIHAT_SEMUA_ANTRIAN,
-    TAMBAH_DOKTER,
-    ASSIGN_DOKTER,
-    DIAGNOSIS,
-    NGOBATIN,
-    PULANGDOK,
-    DAFTAR_CHECKUP,
-    ANTRIAN,
-    MINUM_OBAT,
-    PENAWAR,
-    EXIT
-} perintah;
-
-typedef enum
-{
-    MANAGER,
-    DOKTER,
-    PASIEN
-} role;
 
 typedef int address;
 
@@ -96,8 +66,8 @@ typedef struct
     int detak_jantung_max;
     float saturasi_oksigen_min;
     float saturasi_oksigen_max;
-    int kadar_gula_darah_min;
-    int kadar_gula_darah_max;
+    float kadar_gula_darah_min;
+    float kadar_gula_darah_max;
     float berat_badan_min;
     float berat_badan_max;
     int tinggi_badan_min;
