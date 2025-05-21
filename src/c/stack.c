@@ -5,46 +5,51 @@
 #include "boolean.h"
 #include "function.h"
 
+#define IDX_TOP(s) (s).idx_top
+#define DATA_TOP(s) (s).data[(s).idx_top]
+
 void createStack(Stack *s)
 {
-    s->idx_top = IDX_UNDEFF;
+    IDX_TOP(*s) = IDX_UNDEFF;
 }
 
 boolean isStackEmpty(Stack *s)
 {
-    return s->idx_top == IDX_UNDEFF;
+    return IDX_TOP(*s) == IDX_UNDEFF;
 }
 
 boolean isStackFull(Stack *s)
 {
-    return s->idx_top == MAX_STACK - 1;
+    return IDX_TOP(*s) == MAX_STACK - 1;
 }
 
 void push(Stack *s, const char *val)
 {
     if (!isStackFull(s))
     {
-        s->idx_top++;
-        s->data[s->idx_top] = *val;
+        IDX_TOP(*s)
+        ++;
+        DATA_TOP(*s) = strdup(val);
     }
 }
 
-char pop(Stack *s)
+char *pop(Stack *s)
 {
-    char *val;
     if (!isStackEmpty(s))
     {
-        val = s->data[s->idx_top];
-        s->idx_top--;
+        char *val = DATA_TOP(*s);
+        IDX_TOP(*s)
+        --;
+        return val;
     }
-    return val;
+    return NULL;
 }
 
 char *peek(Stack *s)
 {
-    if (IsStackEmpty(s))
+    if (isStackEmpty(s))
     {
         return NULL;
     }
-    return s->data[s->idx_top];
+    return DATA_TOP(*s);
 }

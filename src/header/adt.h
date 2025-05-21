@@ -12,6 +12,7 @@
 #define MAX_SIZE 51
 #define MAX_ANTRIAN 100
 #define MAX_STACK 100
+#define MAX_MAP 100
 
 typedef enum
 {
@@ -162,6 +163,19 @@ typedef struct
     char *data[MAX_STACK];
     int idx_top;
 } Stack;
+
+typedef struct
+{
+    char *key;
+    char **values;
+    int values_count;
+} MapEntry;
+
+typedef struct
+{
+    MapEntry data[MAX_MAP];
+    int count;
+} Map;
 
 typedef struct
 {
