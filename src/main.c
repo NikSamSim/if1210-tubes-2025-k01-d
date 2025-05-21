@@ -42,7 +42,7 @@ int main(int argc, char *argv[])
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
     loadObat(nama_folder_buka, &dbO);
     loadPenyakit(nama_folder_buka, &dbP);
-    muatDenahDariConfig("file", &d, &dd, &db);
+    muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
     printObat(dbO);
     printPenyakit(dbP);
