@@ -105,10 +105,16 @@ typedef struct {
 } Obat;
 
 typedef struct {
-    int obat_id;
-    int penyakit_id;
-    int urutan_minum;
-} ObatPenyakit;
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
+
+typedef struct {
+    Penyakit *data;
+    int jumlah;
+    int kapasitas;
+} DatabasePenyakit;
 
 typedef struct
 {

@@ -18,6 +18,8 @@ int main(int argc, char *argv[])
     DatabasePengguna db;
     DatabasePasien dp;
     DatabaseDokter dd;
+    DatabaseObat dbO ;
+    DatabasePenyakit dbP;
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -30,13 +32,20 @@ int main(int argc, char *argv[])
     strcpy(current_user.role, "");
     strcpy(current_user.riwayat_penyakit, "");
 
+    initDatabaseObat(&dbO);
+    initDatabasePenyakit(&dbP);
+
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
+    loadObat(nama_folder_buka, &dbO);
+    loadPenyakit(nama_folder_buka, &dbP);
     muatDenahDariConfig("file", &d, &dd, &db);
 
+    printObat(dbO);
+    printPenyakit(dbP);
     welcomePage();
     perintahPage();
 

@@ -57,7 +57,10 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
 void cariPasien(DatabasePasien dp, Pengguna current_user) ;
 void cariUser(DatabasePengguna db, Pengguna currentUser) ;
 void cariDokter(DatabaseDokter dd, Pengguna currentUser) ;
-int binarySearchIDUser(DatabasePengguna db, int lengthArr, int target) ;
-int binarySearchIDPasien(DatabasePasien dp, int lengthArr, int target) ;
-int binarySearchIdDokter(DatabaseDokter dd, int lengthArr, int target) ;
+void loadObat(const char *folder_name, DatabaseObat *db);
+void loadPenyakit(const char *folder_name, DatabasePenyakit *db);
+void printObat(DatabaseObat db);
+void printPenyakit(DatabasePenyakit db);
+void initDatabaseObat(DatabaseObat *db);
+void initDatabasePenyakit(DatabasePenyakit *db) ;
 #endif
