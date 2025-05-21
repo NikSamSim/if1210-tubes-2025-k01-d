@@ -60,7 +60,15 @@ void push(Stack *s, const char *val);
 char *pop(Stack *s);
 char *peek(Stack *s);
 
-void lihatUser(DatabasePengguna db); 
+void createMap(Map *m);
+boolean isMapFull(Map *m);
+boolean isMapEmpty(Map *m);
+int searchInMap(Map *m, const char *key);
+char **getValues(Map *m, const char *key, int *valuesofkey_count);
+void insertMap(Map *m, const char *key, const char *value);
+void freeMap(Map *m);
+
+void lihatUser(DatabasePengguna db);
 void lihatPasien(DatabasePengguna db);
 void lihatDokter(DatabasePengguna db);
 
