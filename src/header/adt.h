@@ -13,6 +13,9 @@
 #define MAX_ANTRIAN 100
 #define MAX_STACK 100
 
+#define IdxTop(s) (s).idx_top
+#define DataTop(s) (s).data[(s).idx_top]
+
 typedef enum
 {
     L,

@@ -7,25 +7,25 @@
 
 void createStack(Stack *s)
 {
-    s->idx_top = IDX_UNDEFF;
+    IdxTop(*s) = IDX_UNDEFF;
 }
 
 boolean isStackEmpty(Stack *s)
 {
-    return s->idx_top == IDX_UNDEFF;
+    return IdxTop(*s) == IDX_UNDEFF;
 }
 
 boolean isStackFull(Stack *s)
 {
-    return s->idx_top == MAX_STACK - 1;
+    return IdxTop(*s) == MAX_STACK - 1;
 }
 
 void push(Stack *s, const char *val)
 {
     if (!isStackFull(s))
     {
-        s->idx_top++;
-        s->data[s->idx_top] = strdup(val);
+        IdxTop(*s)++;
+        DataTop(*s) = strdup(val);
     }
 }
 
@@ -33,8 +33,8 @@ char *pop(Stack *s)
 {
     if (!isStackEmpty(s))
     {
-        char *val = s->data[s->idx_top];
-        s->idx_top--;
+        char *val = DataTop(*s);
+        IdxTop(*s)--;
         return val;
     }
     return NULL;
@@ -46,5 +46,5 @@ char *peek(Stack *s)
     {
         return NULL;
     }
-    return s->data[s->idx_top];
+    return DataTop(*s);
 }
