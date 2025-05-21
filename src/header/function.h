@@ -84,4 +84,6 @@ void initDatabaseObat(DatabaseObat *db);
 void initDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabaseObat(DatabaseObat *db);
+void savePenyakit(char nama_folder_tutup[], DatabasePenyakit *db);
+void saveObat(char nama_folder_tutup[], DatabaseObat *db);
 #endif

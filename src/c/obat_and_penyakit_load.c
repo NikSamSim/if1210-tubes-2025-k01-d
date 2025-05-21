@@ -108,8 +108,8 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db) {
                 case 9: p.detak_jantung_max = atoi(buffer); break;
                 case 10: p.saturasi_oksigen_min = atof(buffer); break;
                 case 11: p.saturasi_oksigen_max = atof(buffer); break;
-                case 12: p.kadar_gula_darah_min = atoi(buffer); break;
-                case 13: p.kadar_gula_darah_max = atoi(buffer); break;
+                case 12: p.kadar_gula_darah_min = atof(buffer); break;
+                case 13: p.kadar_gula_darah_max = atof(buffer); break;
                 case 14: p.berat_badan_min = atof(buffer); break;
                 case 15: p.berat_badan_max = atof(buffer); break;
                 case 16: p.tinggi_badan_min = atoi(buffer); break;
@@ -200,4 +200,74 @@ void freeDatabasePenyakit(DatabasePenyakit *db){
     db->data = NULL ;
     db->jumlah = 0 ;
     db->kapasitas = 0 ;
+}
+
+void saveObat(char nama_folder_tutup[], DatabaseObat *db){
+    char filename[100] ;
+    snprintf(filename, sizeof(filename), "%s/obat.csv", nama_folder_tutup);
+    FILE *file  = fopen(filename, "w") ;
+    if(file == NULL){
+        printf("Gagal membuka file obat.csv\n") ;
+        return;
+    }
+
+    fprintf(file, "obat_id,nama_obat\n") ;
+
+    for(int i = 0 ; i < db->jumlah ; i++){
+        fprintf(file, "%d,%s", db->data[i].id, db->data[i].nama) ;
+    }
+
+    fclose(file);
+}
+
+void savePenyakit(char nama_folder_tutup[], DatabasePenyakit *db){
+    char filename[100] ;
+    snprintf(filename, sizeof(filename), "%s/penyakit.csv", nama_folder_tutup);
+    FILE *fp = fopen(filename, "w");
+    if (!fp) {
+        printf("Gagal membuka file %s untuk ditulis.\n", filename);
+        return;
+    }
+
+    fprintf(fp,
+        "id;nama_penyakit;suhu_tubuh_min;suhu_tubuh_max;"
+        "tekanan_darah_sistolik_min;tekanan_darah_sistolik_max;"
+        "tekanan_darah_diastolik_min;tekanan_darah_diastolik_max;"
+        "detak_jantung_min;detak_jantung_max;"
+        "saturasi_oksigen_min;saturasi_oksigen_max;"
+        "kadar_gula_darah_min;kadar_gula_darah_max;"
+        "berat_badan_min;berat_badan_max;"
+        "tinggi_badan_min;tinggi_badan_max;"
+        "kadar_kolesterol_min;kadar_kolesterol_max;"
+        "trombosit_min;trombosit_max\n");
+
+    for (int i = 0; i < db->jumlah; i++) {
+        Penyakit *p = &db->data[i];
+        fprintf(fp,
+            "%d;%s;%.1f;%.1f;%d;%d;%d;%d;%d;%d;%.1f;%.1f;%.1f;%.1f;%.1f;%.1f;%d;%d;%d;%d;%d;%d\n",
+            p->id_penyakit,
+            p->nama_penyakit,
+            p->suhu_tubuh_min,
+            p->suhu_tubuh_max,
+            p->tekanan_darah_sistolik_min,
+            p->tekanan_darah_sistolik_max,
+            p->tekanan_darah_diastolik_min,
+            p->tekanan_darah_diastolik_max,
+            p->detak_jantung_min,
+            p->detak_jantung_max,
+            p->saturasi_oksigen_min,
+            p->saturasi_oksigen_max,
+            p->kadar_gula_darah_min,
+            p->kadar_gula_darah_max,
+            p->berat_badan_min,
+            p->berat_badan_max,
+            p->tinggi_badan_min,
+            p->tinggi_badan_max,
+            p->kadar_kolesterol_min,
+            p->kadar_kolesterol_max,
+            p->trombosit_min,
+            p->trombosit_max
+        );
+    }
+    fclose(fp);
 }

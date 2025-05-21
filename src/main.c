@@ -88,6 +88,8 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "SAVE") == 0)
         {
             saveUser(&db, &dp);
+            savePenyakit("lan", &dbP);
+            saveObat("lan", &dbO);
         }
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
