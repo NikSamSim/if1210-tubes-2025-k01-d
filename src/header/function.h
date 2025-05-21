@@ -60,6 +60,10 @@ void push(Stack *s, const char *val);
 char pop(Stack *s);
 char *peek(Stack *s);
 
+void lihatUser(DatabasePengguna db); 
+void lihatPasien(DatabasePengguna db);
+void lihatDokter(DatabasePengguna db);
+
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void cariPasien(DatabasePasien dp, Pengguna current_user);
 void cariUser(DatabasePengguna db, Pengguna currentUser);
