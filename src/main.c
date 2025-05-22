@@ -18,8 +18,8 @@ int main(int argc, char *argv[])
     DatabasePengguna db;
     DatabasePasien dp;
     DatabaseDokter dd;
-    DatabaseObat dbO ;
-    DatabasePenyakit dbP;
+    DatabaseObat dob;
+    DatabasePenyakit dpy;
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -32,20 +32,20 @@ int main(int argc, char *argv[])
     strcpy(current_user.role, "");
     strcpy(current_user.riwayat_penyakit, "");
 
-    initDatabaseObat(&dbO);
-    initDatabasePenyakit(&dbP);
+    initDatabaseObat(&dob);
+    initDatabasePenyakit(&dpy);
 
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    loadObat(nama_folder_buka, &dbO);
-    loadPenyakit(nama_folder_buka, &dbP);
+    loadObat(nama_folder_buka, &dob);
+    loadPenyakit(nama_folder_buka, &dpy);
     muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
-    printObat(dbO);
-    printPenyakit(dbP);
+    printObat(dob);
+    printPenyakit(dpy);
     welcomePage();
     perintahPage();
 
@@ -87,9 +87,9 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            saveUser(&db, &dp);
-            //savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
-            //saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
+            saveFiles(&db, &dp, &dpy, &dob);
+            // savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
+            // saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
         }
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
@@ -115,9 +115,9 @@ int main(int argc, char *argv[])
         {
             printDokter(&dd);
         }
-                else if (strcmp(perintah, "LIHAT_USER") == 0)
+        else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
-                lihatUser(db);
+            lihatUser(db);
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
@@ -153,7 +153,7 @@ int main(int argc, char *argv[])
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);
-    freeDatabaseObat(&dbO) ;
-    freeDatabasePenyakit(&dbP) ;
+    freeDatabaseObat(&dob);
+    freeDatabasePenyakit(&dpy);
     return 0;
 }

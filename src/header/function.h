@@ -28,7 +28,7 @@ int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
 
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
-void saveUser(DatabasePengguna *db, DatabasePasien *dp);
+void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup);
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db, boolean *status_login);
@@ -84,6 +84,8 @@ void initDatabaseObat(DatabaseObat *db);
 void initDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabaseObat(DatabaseObat *db);
-void savePenyakit(char nama_folder_tutup[], DatabasePenyakit *db);
-void saveObat(char nama_folder_tutup[], DatabaseObat *db);
+void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup);
+void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
+
+void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob);
 #endif

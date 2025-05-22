@@ -142,20 +142,8 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     fclose(file);
 }
 
-void saveUser(DatabasePengguna *db, DatabasePasien *dp)
+void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup)
 {
-    char nama_folder_tutup[MAX_CAPACITY];
-    printf("Masukkan nama folder: ");
-    scanf("%s", nama_folder_tutup);
-
-    printf("Saving...\n");
-
-    if (!doesFolderExist(nama_folder_tutup))
-    {
-        printf("Membuat folder data %s...\n", nama_folder_tutup);
-        makeFolder(nama_folder_tutup);
-    }
-
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_tutup);
     FILE *file = fopen(path, "w");

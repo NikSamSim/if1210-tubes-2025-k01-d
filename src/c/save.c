@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <dirent.h>
+#include "adt.h"
+#include "function.h"
+
+void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob)
+{
+    char nama_folder_tutup[MAX_CAPACITY];
+    printf("Masukkan nama folder: ");
+    scanf("%s", nama_folder_tutup);
+
+    printf("Saving...\n");
+
+    if (!doesFolderExist(nama_folder_tutup))
+    {
+        printf("Membuat folder data %s...\n", nama_folder_tutup);
+        makeFolder(nama_folder_tutup);
+    }
+
+    saveUser(db, dp, nama_folder_tutup);
+    savePenyakit(dpy, nama_folder_tutup);
+    saveObat(dob, nama_folder_tutup);
+}
