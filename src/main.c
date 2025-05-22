@@ -40,8 +40,8 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    loadObat(nama_folder_buka, &dob);
     loadPenyakit(nama_folder_buka, &dpy);
+    loadObat(nama_folder_buka, &dob);
     muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
     printObat(dob);
@@ -58,6 +58,10 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
+        }
+        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
+        {
+            lihatAkun(&current_user, &status_login);
         }
         else if (strcmp(perintah, "REGISTER") == 0)
         {
@@ -133,6 +137,14 @@ int main(int argc, char *argv[])
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
+        else if (strcmp(perintah, "MINUM_OBAT") == 0)
+        {
+            minumObat(&dp, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "PENAWAR") == 0)
+        {
+            minumPenawar(&dp, &current_user, &status_login);
+        }
         else if (strcmp(perintah, "PRINT") == 0)
         {
             for (int i = 0; i < db.jumlah; i++)
@@ -149,7 +161,7 @@ int main(int argc, char *argv[])
         scanf("%s", perintah);
     }
 
-    keluarProgram(&db, &dp, &dpy, &dob, &status_login) ;
+    keluarProgram(&db, &dp, &dpy, &dob, &status_login);
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);

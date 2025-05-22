@@ -28,6 +28,22 @@ void addNewUser(DatabasePengguna *db, Pengguna pengguna_baru)
     db->pengguna[db->jumlah++] = pengguna_baru;
 }
 
+void lihatAkun(Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Anda belum login.\n");
+    }
+    else
+    {
+        printf("===== Informasi Akun =====\n");
+        printf("ID\t\t : %d\n", current_user->id);
+        printf("Username\t : %s\n", current_user->username);
+        printf("Role\t\t : %s\n", current_user->role);
+        printf("Riwayat Penyakit : %s\n", current_user->riwayat_penyakit);
+    }
+}
+
 int searchUser(DatabasePengguna *db, const char *username)
 {
     for (int i = 0; i < db->jumlah; i++)

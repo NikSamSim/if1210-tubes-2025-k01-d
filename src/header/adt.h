@@ -13,12 +13,33 @@
 #define MAX_ANTRIAN 100
 #define MAX_STACK 100
 #define MAX_MAP 100
+#define MAX_LIST 100
 
 #define IdxTop(s) (s).idx_top
 #define DataTop(s) (s).data[(s).idx_top]
 
-
 typedef int address;
+
+typedef struct
+{
+    char **data;
+    int nEff;
+    int capacity;
+} List;
+
+typedef struct
+{
+    int data[MAX_ANTRIAN];
+    int front;
+    int rear;
+    int size;
+} Queue;
+
+typedef struct
+{
+    char *data[MAX_STACK];
+    int idx_top;
+} Stack;
 
 typedef struct
 {
@@ -38,6 +59,25 @@ typedef struct
 
 typedef struct
 {
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct
+{
+    Obat data[MAX_LIST];
+    int jumlah;
+} ListObat;
+
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
+
+typedef struct
+{
     Pengguna *data;
     float suhu_tubuh;
     int tekanan_darah_sistolik;
@@ -50,6 +90,9 @@ typedef struct
     int kadar_kolesterol;
     int kadar_kolesterol_ldl;
     int trombosit;
+    Stack perut;
+    List inventory;
+    int nyawa;
 } Pasien;
 
 typedef struct
@@ -80,23 +123,22 @@ typedef struct
 
 typedef struct
 {
-    int id;
-    char nama[100];
-} Obat;
-
-typedef struct
-{
-    Obat *data;
-    int jumlah;
-    int kapasitas;
-} DatabaseObat;
-
-typedef struct
-{
     Penyakit *data;
     int jumlah;
     int kapasitas;
 } DatabasePenyakit;
+
+typedef struct
+{
+    int id_penyakit;
+    ListObat list_obat;
+} MapEntry;
+
+typedef struct
+{
+    MapEntry data[MAX_MAP];
+    int nEff;
+} MapObatPenyakit;
 
 typedef struct
 {
@@ -125,33 +167,6 @@ typedef struct adt
 
 typedef struct
 {
-    int data[MAX_ANTRIAN];
-    int front;
-    int rear;
-    int size;
-} Queue;
-
-typedef struct
-{
-    char *data[MAX_STACK];
-    int idx_top;
-} Stack;
-
-typedef struct
-{
-    char *key;
-    char **values;
-    int values_count;
-} MapEntry;
-
-typedef struct
-{
-    MapEntry data[MAX_MAP];
-    int count;
-} Map;
-
-typedef struct
-{
     Pengguna *dokter;
     int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
@@ -165,5 +180,4 @@ typedef struct
     int kapasitas_ruangan;
     Ruangan **grid;
 } Denah;
-
 #endif

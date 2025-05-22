@@ -104,7 +104,12 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                         else if (substring == 15)
                             pas.kadar_kolesterol_ldl = atoi(temp);
                         else if (substring == 16)
+                        {
                             pas.trombosit = atoi(temp);
+                            createList(&pas.inventory);
+                            createStack(&pas.perut);
+                            pas.nyawa = 3;
+                        }
                     }
                 }
 
@@ -142,8 +147,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     printf("Selamat datang kembali di Rumah Sakit Nimons!");
     fclose(file);
 }
-
-
 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup)
 {
