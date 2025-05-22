@@ -59,6 +59,10 @@ int main(int argc, char *argv[])
         {
             loginPengguna(&db, &status_login, &current_user);
         }
+        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
+        {
+            lihatAkun(&current_user, &status_login);
+        }
         else if (strcmp(perintah, "REGISTER") == 0)
         {
             registerPasien(&db, &status_login);
@@ -133,6 +137,10 @@ int main(int argc, char *argv[])
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
+        else if (strcmp(perintah, "MINUM_OBAT") == 0)
+        {
+            minumObat(&dp, &current_user, &status_login);
+        }
         else if (strcmp(perintah, "PRINT") == 0)
         {
             for (int i = 0; i < db.jumlah; i++)
@@ -149,7 +157,7 @@ int main(int argc, char *argv[])
         scanf("%s", perintah);
     }
 
-    keluarProgram(&db, &dp, &dpy, &dob, &status_login) ;
+    keluarProgram(&db, &dp, &dpy, &dob, &status_login);
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);

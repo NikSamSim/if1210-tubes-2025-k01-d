@@ -13,12 +13,46 @@
 #define MAX_ANTRIAN 100
 #define MAX_STACK 100
 #define MAX_MAP 100
+#define MAX_LIST 100
 
 #define IdxTop(s) (s).idx_top
 #define DataTop(s) (s).data[(s).idx_top]
 
-
 typedef int address;
+
+typedef struct
+{
+    char **data;
+    int nEff;
+    int capacity;
+} List;
+
+typedef struct
+{
+    int data[MAX_ANTRIAN];
+    int front;
+    int rear;
+    int size;
+} Queue;
+
+typedef struct
+{
+    char *data[MAX_STACK];
+    int idx_top;
+} Stack;
+
+typedef struct
+{
+    char *key;
+    char **values;
+    int values_count;
+} MapEntry;
+
+typedef struct
+{
+    MapEntry data[MAX_MAP];
+    int nEff;
+} Map;
 
 typedef struct
 {
@@ -50,6 +84,9 @@ typedef struct
     int kadar_kolesterol;
     int kadar_kolesterol_ldl;
     int trombosit;
+    Stack perut;
+    List inventory;
+    int nyawa;
 } Pasien;
 
 typedef struct
@@ -122,33 +159,6 @@ typedef struct adt
 {
     Pengguna data;
 } Manager;
-
-typedef struct
-{
-    int data[MAX_ANTRIAN];
-    int front;
-    int rear;
-    int size;
-} Queue;
-
-typedef struct
-{
-    char *data[MAX_STACK];
-    int idx_top;
-} Stack;
-
-typedef struct
-{
-    char *key;
-    char **values;
-    int values_count;
-} MapEntry;
-
-typedef struct
-{
-    MapEntry data[MAX_MAP];
-    int count;
-} Map;
 
 typedef struct
 {
