@@ -43,7 +43,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     printf("Loading...\n");
 
     char buffer[1024];
-    fgets(buffer, sizeof(buffer), file);
+    fgets(buffer, sizeof(buffer), file); // skip header
 
     while (fgets(buffer, sizeof(buffer), file))
     {
@@ -58,7 +58,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         for (int k = 0;; k++)
         {
             char c = buffer[k];
-            if (c == ',' || c == '\n' || c == '\0')
+            if (c == ';' || c == '\n' || c == '\0') // <-- PEMISAH DIPERBARUI
             {
                 temp[j] = '\0';
 
@@ -107,6 +107,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                             pas.trombosit = atoi(temp);
                     }
                 }
+
                 substring++;
                 j = 0;
 
@@ -137,10 +138,12 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             manager->data = p;
         }
     }
-    printf("Selamat datang kembali di Rumah Sakit Nimons!");
 
+    printf("Selamat datang kembali di Rumah Sakit Nimons!");
     fclose(file);
 }
+
+
 
 void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup)
 {
@@ -164,7 +167,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         if (strcmp(db->pengguna[i].role, "pasien") == 0)
         {
             Pasien pasien = dp->pasien[idx_pasien];
-            fprintf(file, ",%f,%d,%d,%d,%f,%d,%f,%d,%d,%d\n",
+            fprintf(file, ",%f,%d,%d,%d,%f,%d,%f,%d,%d,%d,%d\n",
                     pasien.suhu_tubuh,
                     pasien.tekanan_darah_sistolik,
                     pasien.tekanan_darah_diastolik,
