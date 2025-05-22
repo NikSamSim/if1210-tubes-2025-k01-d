@@ -62,7 +62,7 @@ void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
-char *pop(Stack *s);
+void *pop(Stack *s, char *val);
 char *peek(Stack *s);
 
 void createMap(Map *m);
@@ -91,6 +91,7 @@ void freeDatabasePenyakit(DatabasePenyakit *db);
 void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup);
 
 void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void freeDatabaseObat(DatabaseObat *db);
 

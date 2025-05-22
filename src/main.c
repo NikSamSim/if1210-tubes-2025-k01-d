@@ -141,6 +141,10 @@ int main(int argc, char *argv[])
         {
             minumObat(&dp, &current_user, &status_login);
         }
+        else if (strcmp(perintah, "PENAWAR") == 0)
+        {
+            minumPenawar(&dp, &current_user, &status_login);
+        }
         else if (strcmp(perintah, "PRINT") == 0)
         {
             for (int i = 0; i < db.jumlah; i++)

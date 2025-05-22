@@ -60,6 +60,7 @@ void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login
         printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
         return;
     }
+
     int idx = searchPasien(dp, current_user->username);
 
     if (idx == -1)
@@ -96,5 +97,43 @@ void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login
     else
     {
         printf("Pilihan nomor tidak tersedia!");
+    }
+}
+
+void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int idx = searchPasien(dp, current_user->username);
+
+    if (idx == -1)
+    {
+        printf("Pasien tidak ditemukan.\n");
+        return;
+    }
+    Pasien *pasien = &dp->pasien[idx];
+    List *inventory = &pasien->inventory;
+    Stack *perut = &pasien->perut;
+
+    if (isStackEmpty(perut))
+    {
+        printf("Perut kosong!! Belum ada obat yang dimakan\n");
+    }
+    else
+    {
+        char obat[100];
+        pop(perut, obat);
+        insertLast(inventory, obat);
+        printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", obat);
     }
 }
