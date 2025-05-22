@@ -156,18 +156,18 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         return;
     }
 
-    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
+    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;trombosit\n");
 
     int idx_pasien = 0;
 
     for (int i = 0; i < db->jumlah; i++)
     {
-        fprintf(file, "%d,%s,%s,%s,%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role, db->pengguna[i].riwayat_penyakit);
+        fprintf(file, "%d;%s;%s;%s;%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role, db->pengguna[i].riwayat_penyakit);
 
         if (strcmp(db->pengguna[i].role, "pasien") == 0)
         {
             Pasien pasien = dp->pasien[idx_pasien];
-            fprintf(file, ",%f,%d,%d,%d,%f,%d,%f,%d,%d,%d,%d\n",
+            fprintf(file, ";%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
                     pasien.suhu_tubuh,
                     pasien.tekanan_darah_sistolik,
                     pasien.tekanan_darah_diastolik,
@@ -183,7 +183,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         }
         else
         {
-            fprintf(file, ", , , , , , , , , , \n");
+            fprintf(file, "; ; ; ; ; ; ; ; ; ; \n");
         }
     }
     printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
