@@ -100,6 +100,18 @@ void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login
     }
 }
 
+void tampilkanNyawa(int nyawa)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        if (i < nyawa)
+            printf("🔴");
+        else
+            printf("⚫");
+    }
+    printf("\n");
+}
+
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
@@ -134,6 +146,12 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
         char obat[100];
         pop(perut, obat);
         insertLast(inventory, obat);
+        if (pasien->nyawa < 3)
+        {
+            pasien->nyawa++;
+        }
         printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", obat);
+        printf("Sisa nyawa: ");
+        tampilkanNyawa(pasien->nyawa);
     }
 }
