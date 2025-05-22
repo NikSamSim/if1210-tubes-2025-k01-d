@@ -43,16 +43,15 @@ typedef struct
 
 typedef struct
 {
-    char *key;
-    char **values;
-    int values_count;
+    int id_penyakit;
+    ListObat list_obat;
 } MapEntry;
 
 typedef struct
 {
     MapEntry data[MAX_MAP];
     int nEff;
-} Map;
+} MapObatPenyakit;
 
 typedef struct
 {
@@ -123,6 +122,12 @@ typedef struct
 
 typedef struct
 {
+    Obat data[MAX_LIST];
+    int jumlah;
+} ListObat;
+
+typedef struct
+{
     Obat *data;
     int jumlah;
     int kapasitas;
@@ -175,5 +180,4 @@ typedef struct
     int kapasitas_ruangan;
     Ruangan **grid;
 } Denah;
-
 #endif

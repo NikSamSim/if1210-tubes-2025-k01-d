@@ -40,8 +40,8 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    loadObat(nama_folder_buka, &dob);
     loadPenyakit(nama_folder_buka, &dpy);
+    loadObat(nama_folder_buka, &dob);
     muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
     printObat(dob);

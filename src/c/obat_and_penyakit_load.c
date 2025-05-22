@@ -45,7 +45,7 @@ void loadObat(const char *folder_name, DatabaseObat *db)
         {
             char c = line[i];
 
-            if (c == ',' || c == '\n' || c == '\0')
+            if (c == ';' || c == '\n' || c == '\0')
             {
                 temp[pos] = '\0';
                 switch (field)
@@ -294,11 +294,11 @@ void saveObat(DatabaseObat *dob, const char *nama_folder_tutup)
         return;
     }
 
-    fprintf(file, "obat_id,nama_obat\n");
+    fprintf(file, "obat_id;nama_obat\n");
 
     for (int i = 0; i < dob->jumlah; i++)
     {
-        fprintf(file, "%d,%s", dob->data[i].id, dob->data[i].nama);
+        fprintf(file, "%d;%s", dob->data[i].id, dob->data[i].nama);
     }
 
     fclose(file);
