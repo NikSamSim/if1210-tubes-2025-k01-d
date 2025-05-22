@@ -156,7 +156,6 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
     fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
 
     int idx_pasien = 0;
-    int idx_doktor = 0;
 
     for (int i = 0; i < db->jumlah; i++)
     {
