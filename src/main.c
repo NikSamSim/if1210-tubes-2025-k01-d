@@ -149,7 +149,7 @@ int main(int argc, char *argv[])
         scanf("%s", perintah);
     }
 
-    keluarProgram(&db, &dp, &status_login);
+    keluarProgram(&db, &dp, &dpy, &dob, &status_login) ;
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);

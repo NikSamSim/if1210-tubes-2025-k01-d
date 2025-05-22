@@ -46,7 +46,7 @@ int hitungDokter(DatabaseDokter *dd);
 int hitungPasien(DatabasePasien *dp);
 
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
-void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, boolean *status);
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, boolean *status);
 void freeDatabasePengguna(DatabasePengguna *db);
 void freeDatabasePasien(DatabasePasien *dp);
 void freeDatabaseDokter(DatabaseDokter *dd);
