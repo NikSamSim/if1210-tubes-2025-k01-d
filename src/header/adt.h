@@ -43,18 +43,6 @@ typedef struct
 
 typedef struct
 {
-    int id_penyakit;
-    ListObat list_obat;
-} MapEntry;
-
-typedef struct
-{
-    MapEntry data[MAX_MAP];
-    int nEff;
-} MapObatPenyakit;
-
-typedef struct
-{
     int id;
     char username[50];
     char password[50];
@@ -68,6 +56,25 @@ typedef struct
     int jumlah;
     int kapasitas;
 } DatabasePengguna;
+
+typedef struct
+{
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct
+{
+    Obat data[MAX_LIST];
+    int jumlah;
+} ListObat;
+
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
 
 typedef struct
 {
@@ -116,29 +123,22 @@ typedef struct
 
 typedef struct
 {
-    int id;
-    char nama[100];
-} Obat;
-
-typedef struct
-{
-    Obat data[MAX_LIST];
-    int jumlah;
-} ListObat;
-
-typedef struct
-{
-    Obat *data;
-    int jumlah;
-    int kapasitas;
-} DatabaseObat;
-
-typedef struct
-{
     Penyakit *data;
     int jumlah;
     int kapasitas;
 } DatabasePenyakit;
+
+typedef struct
+{
+    int id_penyakit;
+    ListObat list_obat;
+} MapEntry;
+
+typedef struct
+{
+    MapEntry data[MAX_MAP];
+    int nEff;
+} MapObatPenyakit;
 
 typedef struct
 {
