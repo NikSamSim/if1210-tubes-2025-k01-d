@@ -50,7 +50,7 @@ int hitungPasien(DatabasePasien *dp);
 int searchPasien(DatabasePasien *dp, const char *username);
 
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
-void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, boolean *status);
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, MapObatPenyakit *dbOP, boolean *status);
 void freeDatabasePengguna(DatabasePengguna *db);
 void freeDatabasePasien(DatabasePasien *dp);
 void freeDatabaseDokter(DatabaseDokter *dd);
@@ -113,6 +113,10 @@ void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void freeDatabaseObat(DatabaseObat *db);
+void printMapObatPenyakit(MapObatPenyakit *map) ;
+void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP) ;
+void initMapObatPenyakit(MapObatPenyakit *map) ;
+void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup) ;
 
-void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob);
+void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
 #endif

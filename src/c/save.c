@@ -5,7 +5,7 @@
 #include "adt.h"
 #include "function.h"
 
-void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob)
+void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP)
 {
     char nama_folder_tutup[MAX_CAPACITY];
     printf("Masukkan nama folder: ");
@@ -22,4 +22,6 @@ void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, 
     saveUser(db, dp, nama_folder_tutup);
     savePenyakit(dpy, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
+    savePenyakitObat(dbOP, nama_folder_tutup) ;
+    
 }
