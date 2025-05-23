@@ -37,6 +37,7 @@ void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user);
 
 void help(Pengguna *current_user,
           Manager *mgr,
