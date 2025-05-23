@@ -143,8 +143,8 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
     }
     else
     {
-        char obat[100];
-        pop(perut, obat);
+        char obat[MAX_STRING];
+        strcpy(obat, pop(perut));
         insertLast(inventory, obat);
         if (pasien->nyawa < 3)
         {

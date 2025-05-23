@@ -65,7 +65,7 @@ void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
-char *pop(Stack *s, char *val);
+char *pop(Stack *s);
 char *peek(Stack *s);
 
 void createLinkedListInt(LinkedListInt **L, int info);
@@ -113,10 +113,10 @@ void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void freeDatabaseObat(DatabaseObat *db);
-void printMapObatPenyakit(MapObatPenyakit *map) ;
-void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP) ;
-void initMapObatPenyakit(MapObatPenyakit *map) ;
-void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup) ;
+void printMapObatPenyakit(MapObatPenyakit *map);
+void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP);
+void initMapObatPenyakit(MapObatPenyakit *map);
+void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup);
 
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
 #endif

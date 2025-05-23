@@ -33,11 +33,11 @@ void push(Stack *s, const char *val)
     }
 }
 
-char *pop(Stack *s, char *val)
+char *pop(Stack *s)
 {
     if (!isStackEmpty(s))
     {
-        *val = DATA_TOP(*s);
+        char *val = DATA_TOP(*s);
         IDX_TOP(*s)
         --;
         return val;
