@@ -61,8 +61,13 @@ void createList(List *l);
 void insertLast(List *l, const char *val);
 void deleteAt(List *l, int idx);
 void freeList(List *l);
+void printListObat(ListObat *lo);
+
+void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 void createStack(Stack *s);
+void copyStack(Stack *in, Stack *out);
+int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
@@ -111,7 +116,7 @@ void initDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabasePenyakit(DatabasePenyakit *db);
 void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup);
 
-void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void freeDatabaseObat(DatabaseObat *db);

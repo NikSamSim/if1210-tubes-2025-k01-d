@@ -13,6 +13,11 @@ void createStack(Stack *s)
     IDX_TOP(*s) = IDX_UNDEFF;
 }
 
+int lengthStack(Stack *s)
+{
+    return s->idx_top + 1;
+}
+
 boolean isStackEmpty(Stack *s)
 {
     return IDX_TOP(*s) == IDX_UNDEFF;
@@ -52,6 +57,15 @@ char *peek(Stack *s)
         return NULL;
     }
     return DATA_TOP(*s);
+}
+
+void copyStack(Stack *in, Stack *out)
+{
+    out->idx_top = in->idx_top;
+    for (int i = 0; i <= in->idx_top; i++)
+    {
+        out->data[i] = in->data[i];
+    }
 }
 
 void freeStack(Stack *s)

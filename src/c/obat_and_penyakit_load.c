@@ -55,6 +55,7 @@ void loadObat(const char *folder_name, DatabaseObat *db)
                     break;
                 case 1:
                     strncpy(o.nama, temp, sizeof(o.nama) - 1);
+                    o.nama[sizeof(o.nama) - 1] = '\0';
                     break;
                 }
                 field++;
@@ -125,6 +126,7 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
                 break;
             case 1:
                 strncpy(p.nama_penyakit, buffer, sizeof(p.nama_penyakit));
+                p.nama_penyakit[sizeof(p.nama_penyakit) - 1] = '\0';
                 break;
             case 2:
                 p.suhu_tubuh_min = atof(buffer);
@@ -223,9 +225,12 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
     fclose(file);
 }
 
-Obat getObatById(DatabaseObat *db, int id) {
-    for (int i = 0; i < db->jumlah; i++) {
-        if (db->data[i].id == id) {
+Obat getObatById(DatabaseObat *db, int id)
+{
+    for (int i = 0; i < db->jumlah; i++)
+    {
+        if (db->data[i].id == id)
+        {
             return db->data[i];
         }
     }
@@ -233,16 +238,20 @@ Obat getObatById(DatabaseObat *db, int id) {
     Obat kosong = {id, "N/A"};
     return kosong;
 }
-int findMapEntryIndex(MapObatPenyakit *map, int id_penyakit) {
-    for (int i = 0; i < map->nEff; i++) {
-        if (map->data[i].id_penyakit == id_penyakit) {
+int findMapEntryIndex(MapObatPenyakit *map, int id_penyakit)
+{
+    for (int i = 0; i < map->nEff; i++)
+    {
+        if (map->data[i].id_penyakit == id_penyakit)
+        {
             return i;
         }
     }
     return -1;
 }
 
-void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP){
+void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP)
+{
     char filename[100];
     sprintf(filename, "%s/obat_penyakit.csv", folder_name);
     FILE *fp = fopen(filename, "r");
@@ -255,8 +264,10 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
     char line[256];
     int isHeader = 1;
 
-    while (fgets(line, sizeof(line), fp)) {
-        if (isHeader) {
+    while (fgets(line, sizeof(line), fp))
+    {
+        if (isHeader)
+        {
             isHeader = 0; // skip baris header
             continue;
         }
@@ -266,10 +277,14 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
         int currentNumber = 0;
         int i = 0;
 
-        while (line[i] != '\0' && line[i] != '\n') {
-            if (line[i] >= '0' && line[i] <= '9') {
+        while (line[i] != '\0' && line[i] != '\n')
+        {
+            if (line[i] >= '0' && line[i] <= '9')
+            {
                 currentNumber = currentNumber * 10 + (line[i] - '0');
-            } else if (line[i] == ';') {
+            }
+            else if (line[i] == ';')
+            {
                 fields[fieldIndex++] = currentNumber;
                 currentNumber = 0;
             }
@@ -284,7 +299,8 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
         Obat obat = getObatById(dbO, obat_id);
 
         int idx = findMapEntryIndex(dbOP, penyakit_id);
-        if (idx == -1) {
+        if (idx == -1)
+        {
             idx = dbOP->nEff;
             dbOP->data[idx].id_penyakit = penyakit_id;
             dbOP->data[idx].list_obat.jumlah = 0;
@@ -295,7 +311,8 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
         int insertIdx = list->jumlah;
 
         // Sisipkan berdasarkan urutan_minum agar list terurut
-        while (insertIdx > 0 && urutan_minum < insertIdx + 1) {
+        while (insertIdx > 0 && urutan_minum < insertIdx + 1)
+        {
             list->data[insertIdx] = list->data[insertIdx - 1];
             insertIdx--;
         }
@@ -304,9 +321,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
     }
 
     fclose(fp);
-
 }
-
 
 void printObat(DatabaseObat db)
 {
@@ -340,13 +355,16 @@ void printPenyakit(DatabasePenyakit db)
     printf("---------------------------------------------------------------\n");
 }
 
-void printMapObatPenyakit(MapObatPenyakit *map) {
+void printMapObatPenyakit(MapObatPenyakit *map)
+{
     printf("\n=== Data Obat Penyakit ===\n");
-    for (int i = 0; i < map->nEff; i++) {
+    for (int i = 0; i < map->nEff; i++)
+    {
         MapEntry *entry = &map->data[i];
         printf("Penyakit ID: %d\n", entry->id_penyakit);
         printf("Daftar Obat (urutan minum):\n");
-        for (int j = 0; j < entry->list_obat.jumlah; j++) {
+        for (int j = 0; j < entry->list_obat.jumlah; j++)
+        {
             Obat *o = &entry->list_obat.data[j];
             printf("  Urutan %d: Obat ID %d, Nama: %s\n", j + 1, o->id, o->nama);
         }
@@ -368,7 +386,8 @@ void initDatabasePenyakit(DatabasePenyakit *db)
     db->kapasitas = MAX_CAPACITY;
 }
 
-void initMapObatPenyakit(MapObatPenyakit *map) {
+void initMapObatPenyakit(MapObatPenyakit *map)
+{
     map->nEff = 0;
     // Optional: memset(map->data, 0, sizeof(map->data));
 }
@@ -462,7 +481,8 @@ void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup)
     fclose(fp);
 }
 
-void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup){
+void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup)
+{
     char filename[100];
     snprintf(filename, sizeof(filename), "%s/obat_penyakit.csv", nama_folder_tutup);
     FILE *fp = fopen(filename, "w");
@@ -472,15 +492,17 @@ void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup){
         return;
     }
 
-    fprintf(fp,"obat_id;penyakit_id;urutan_minum\n") ;
+    fprintf(fp, "obat_id;penyakit_id;urutan_minum\n");
 
-    for (int i = 0; i < dbOP->nEff; i++) {
+    for (int i = 0; i < dbOP->nEff; i++)
+    {
         MapEntry *entry = &dbOP->data[i];
-        for (int j = 0; j < entry->list_obat.jumlah; j++) {
+        for (int j = 0; j < entry->list_obat.jumlah; j++)
+        {
             Obat *o = &entry->list_obat.data[j];
             int urutan = j + 1;
             fprintf(fp, "%d;%d;%d\n", o->id, entry->id_penyakit, urutan);
         }
     }
-    fclose(fp) ;
+    fclose(fp);
 }

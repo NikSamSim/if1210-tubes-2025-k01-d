@@ -45,6 +45,7 @@ int main(int argc, char *argv[])
     printObat(dob);
     printPenyakit(dpy);
     printMapObatPenyakit(&dbOP);
+
     welcomePage();
     perintahPage();
 
@@ -142,6 +143,10 @@ int main(int argc, char *argv[])
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
+        else if (strcmp(perintah, "PRINT_INVENTORY") == 0)
+        {
+            printInventory(&db, &dp, &current_user, &status_login);
+        }
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
             pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
@@ -151,7 +156,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
-            minumObat(&dp, &current_user, &status_login);
+            minumObat(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
         else if (strcmp(perintah, "PENAWAR") == 0)
         {
