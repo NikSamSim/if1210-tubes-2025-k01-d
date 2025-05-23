@@ -20,6 +20,7 @@ int main(int argc, char *argv[])
     DatabaseDokter dd;
     DatabaseObat dob;
     DatabasePenyakit dpy;
+    MapObatPenyakit dbOP ;
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -33,6 +34,7 @@ int main(int argc, char *argv[])
 
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
+    initMapObatPenyakit(&dbOP) ;
 
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
@@ -41,10 +43,12 @@ int main(int argc, char *argv[])
     loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
     loadPenyakit(nama_folder_buka, &dpy);
     loadObat(nama_folder_buka, &dob);
+    loadObatPenyakit(nama_folder_buka, &dob, &dbOP) ;
     muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
 
     printObat(dob);
     printPenyakit(dpy);
+    printMapObatPenyakit(&dbOP);
     welcomePage();
     perintahPage();
 
@@ -94,9 +98,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            saveFiles(&db, &dp, &dpy, &dob);
-            // savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
-            // saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
+            saveFiles(&db, &dp, &dpy, &dob, &dbOP);
         }
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
@@ -164,7 +166,7 @@ int main(int argc, char *argv[])
         scanf("%s", perintah);
     }
 
-    keluarProgram(&db, &dp, &dpy, &dob, &status_login);
+    keluarProgram(&db, &dp, &dpy, &dob, &dbOP, &status_login);
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);

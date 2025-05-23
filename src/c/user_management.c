@@ -103,7 +103,7 @@ void logout(boolean *status_login, Pengguna *current_user)
     }
 }
 
-void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, boolean *status)
+void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, MapObatPenyakit *dbOP, boolean *status)
 {
     char simpanFile;
     while (TRUE)
@@ -115,7 +115,7 @@ void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *d
     }
     if (simpanFile == 'y')
     {
-        saveFiles(db, dp, dpP, dbO);
+        saveFiles(db, dp, dpP, dbO, dbOP);
         *status = FALSE;
     }
     else
