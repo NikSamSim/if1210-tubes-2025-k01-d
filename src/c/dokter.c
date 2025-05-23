@@ -263,21 +263,19 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         int patientId = dequeue(&currentRoom->pasien);
         currentRoom->jumlah_pasien--;
         Pasien *patientdata ;
-
-        // Dequeue and Enqueue secara fisik
-        dequeue(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien) ;
-        denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien.size-- ;
         if(!(isQueueEmpty(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian))){
             enqueue(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien, denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian.idxHead->infoint);
             dequeue(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian) ;
             denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien.size++;
             denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian.size-- ;
-        }   
+        }
+
 
         if(patientId != IDX_UNDEFF){
             for(int i = 0 ; i < dp->jumlah ; i++){
                 if(dp->pasien[i].data->id == patientId){
                     patientdata = &dp->pasien[i] ;
+                    printf("nama : %s\n", dp->pasien[i].data->username) ;
                 }
             }
         }
@@ -291,7 +289,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         }
         for(int i = 0 ; i < dbOP.nEff ; i++){
             if(dbOP.data[i].id_penyakit == id_penyakit){
-                printf("Pasien memiliki penyakit %s", namaPenyakit) ;
+                printf("Pasien memiliki penyakit %s\n", namaPenyakit) ;
                 printf("Obat yang harus diberikan:\n") ;
                 for(int j = 0 ; j <dbOP.data[i].list_obat.jumlah ; j++){
                     printf("%d. %s\n", j+1, dbOP.data[i].list_obat.data[j].nama) ;
@@ -299,6 +297,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
                 break ;
             }
         }
+
     } else{
         printf("Anda tidak memiliki akses terhadap fitur ini!\n") ;
     }
