@@ -35,17 +35,12 @@ int main(int argc, char *argv[])
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
     initMapObatPenyakit(&dbOP);
-
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
-
-    printObat(dob);
-    printPenyakit(dpy);
-    printMapObatPenyakit(&dbOP);
-
+    
     welcomePage();
     perintahPage();
 
@@ -85,9 +80,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
-            char kode[10] = "";
-            scanf("%s", kode);
-            lihatDetailRuangan(d, db, kode, &status_login);
+            lihatDetailRuangan(d, db, &status_login);
         }
         else if (strcmp(perintah, "LOGOUT") == 0)
         {

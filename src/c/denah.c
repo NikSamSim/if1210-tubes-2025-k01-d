@@ -136,8 +136,10 @@ void lihatDenah(Denah d, boolean *status_login)
     printf("------------------------------------------------------------\n");
 }
 
-void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_login)
+void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
 {
+    char kode[10] = "";
+    scanf("%s", kode);
     if (*status_login == FALSE)
     {
         printf("\n---------------------- DETAIL RUANGAN ----------------------\n");
