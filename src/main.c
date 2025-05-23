@@ -121,10 +121,6 @@ int main(int argc, char *argv[])
         {
             assignDokter(&d, &dd, &current_user, &status_login);
         }
-        else if (strcmp(perintah, "PRINT_DOKTER") == 0)
-        {
-            printDokter(&dd);
-        }
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
             lihatUser(&db, &dp);
@@ -142,10 +138,6 @@ int main(int argc, char *argv[])
                 lihatDokter(&db);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
-        }
-        else if (strcmp(perintah, "PRINT_INVENTORY") == 0)
-        {
-            printInventory(&db, &dp, &current_user, &status_login);
         }
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
