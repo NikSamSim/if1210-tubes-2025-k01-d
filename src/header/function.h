@@ -27,6 +27,7 @@ void printDokter(DatabaseDokter *dd);
 int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
 
+void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp);
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager);
 void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup);
 
@@ -62,7 +63,7 @@ void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
-void *pop(Stack *s, char *val);
+char *pop(Stack *s);
 char *peek(Stack *s);
 
 void lihatUser(DatabasePengguna db);

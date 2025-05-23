@@ -1,3 +1,4 @@
+/*
 #include "adt.h"
 #include <stdio.h>
 #include <string.h>
@@ -179,3 +180,4 @@ void lihatDokter(DatabasePengguna db) {
         printf("%-3d | %-10s\n", temp[i].id, temp[i].username);
     }
 }
+*/

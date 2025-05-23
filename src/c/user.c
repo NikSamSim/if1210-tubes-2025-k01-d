@@ -40,7 +40,6 @@ void lihatAkun(Pengguna *current_user, boolean *status_login)
         printf("ID\t\t : %d\n", current_user->id);
         printf("Username\t : %s\n", current_user->username);
         printf("Role\t\t : %s\n", current_user->role);
-        printf("Riwayat Penyakit : %s\n", current_user->riwayat_penyakit);
     }
 }
 

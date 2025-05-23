@@ -30,7 +30,6 @@ int main(int argc, char *argv[])
     strcpy(current_user.username, "");
     strcpy(current_user.password, "");
     strcpy(current_user.role, "");
-    strcpy(current_user.riwayat_penyakit, "");
 
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
@@ -58,6 +57,10 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
+        }
+        else if (strcmp(perintah, "LIHAT_PENGGUNA") == 0)
+        {
+            printDataPengguna(&db, &dp);
         }
         else if (strcmp(perintah, "LIHAT_AKUN") == 0)
         {
@@ -95,6 +98,7 @@ int main(int argc, char *argv[])
             // savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
             // saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
         }
+        /*
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
             cariUser(db, current_user);
@@ -107,6 +111,7 @@ int main(int argc, char *argv[])
         {
             cariDokter(dd, current_user);
         }
+        */
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
         {
             tambahDokter(&db, &dd, &current_user, &status_login);
@@ -119,6 +124,7 @@ int main(int argc, char *argv[])
         {
             printDokter(&dd);
         }
+        /*
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
             lihatUser(db);
@@ -137,6 +143,7 @@ int main(int argc, char *argv[])
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
+        */
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
             minumObat(&dp, &current_user, &status_login);

@@ -91,7 +91,6 @@ void logout(boolean *status_login, Pengguna *current_user)
     {
         current_user->id = 0;
         strcpy(current_user->password, "");
-        strcpy(current_user->riwayat_penyakit, "");
         strcpy(current_user->role, "");
         strcpy(current_user->username, "");
         *status_login = FALSE;
@@ -194,5 +193,50 @@ void lupaPassword(DatabasePengguna *db, boolean *status_pengguna)
     else
     {
         printf("Anda belum Login! silahkan login terlebih dahulu untuk mengganti Password\n");
+    }
+}
+
+void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp)
+{
+    printf("id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;trombosit\n");
+
+    for (int i = 0; i < db->jumlah; i++)
+    {
+        Pengguna user = db->pengguna[i];
+
+        if (strcmp(user.role, "pasien") == 0)
+        {
+            Pasien *p = NULL;
+            for (int j = 0; j < dp->jumlah; j++)
+            {
+                if (dp->pasien[j].data->id == user.id)
+                {
+                    p = &dp->pasien[j];
+                    break;
+                }
+            }
+
+            if (p != NULL)
+            {
+                printf("%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+                       user.id, user.username, user.password, user.role,
+                       p->riwayat_penyakit,
+                       p->suhu_tubuh,
+                       p->tekanan_darah_sistolik,
+                       p->tekanan_darah_diastolik,
+                       p->detak_jantung,
+                       p->saturasi_oksigen,
+                       p->kadar_gula_darah,
+                       p->berat_badan,
+                       p->tinggi_badan,
+                       p->kadar_kolesterol,
+                       p->kadar_kolesterol_ldl,
+                       p->trombosit);
+            }
+        }
+        else
+        {
+            printf("%d;%s;%s;%s;;;;;;;;;;;;\n", user.id, user.username, user.password, user.role);
+        }
     }
 }

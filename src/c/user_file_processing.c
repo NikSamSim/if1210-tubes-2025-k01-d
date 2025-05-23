@@ -70,8 +70,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                     strcpy(p.password, temp);
                 else if (substring == 4)
                     strcpy(p.role, temp);
-                else if (substring == 5)
-                    strcpy(p.riwayat_penyakit, temp);
                 else
                 {
                     if (strcmp(p.role, "pasien") == 0)
@@ -83,7 +81,9 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                             *(pas.data) = p;
                             is_pasien = 1;
                         }
-                        if (substring == 6)
+                        if (substring == 5)
+                            strcpy(pas.riwayat_penyakit, temp);
+                        else if (substring == 6)
                             pas.suhu_tubuh = atof(temp);
                         else if (substring == 7)
                             pas.tekanan_darah_sistolik = atoi(temp);
@@ -165,12 +165,13 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
 
     for (int i = 0; i < db->jumlah; i++)
     {
-        fprintf(file, "%d;%s;%s;%s;%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role, db->pengguna[i].riwayat_penyakit);
+        fprintf(file, "%d;%s;%s;%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role);
 
         if (strcmp(db->pengguna[i].role, "pasien") == 0)
         {
             Pasien pasien = dp->pasien[idx_pasien];
-            fprintf(file, ";%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+            fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+                    pasien.riwayat_penyakit,
                     pasien.suhu_tubuh,
                     pasien.tekanan_darah_sistolik,
                     pasien.tekanan_darah_diastolik,
@@ -186,7 +187,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         }
         else
         {
-            fprintf(file, "; ; ; ; ; ; ; ; ; ; \n");
+            fprintf(file, ";;;;;;;;;;;;\n");
         }
     }
     printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
