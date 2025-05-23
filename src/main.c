@@ -45,6 +45,7 @@ int main(int argc, char *argv[])
     printObat(dob);
     printPenyakit(dpy);
     printMapObatPenyakit(&dbOP);
+
     welcomePage();
     perintahPage();
 
@@ -137,6 +138,10 @@ int main(int argc, char *argv[])
                 lihatDokter(&db);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+        }
+        else if (strcmp(perintah, "PRINT_INVENTORY") == 0)
+        {
+            printInventory(&db, &dp, &current_user, &status_login);
         }
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {

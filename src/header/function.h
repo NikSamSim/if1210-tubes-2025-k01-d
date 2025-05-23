@@ -60,8 +60,13 @@ void createList(List *l);
 void insertLast(List *l, const char *val);
 void deleteAt(List *l, int idx);
 void freeList(List *l);
+void printListObat(ListObat *lo);
+
+void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 void createStack(Stack *s);
+void copyStack(Stack *in, Stack *out);
+int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
