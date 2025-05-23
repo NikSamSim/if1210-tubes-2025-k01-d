@@ -7,6 +7,7 @@
 
 int main(int argc, char *argv[])
 {
+    // Input Folder Buka
     if (argc < 2)
     {
         printf("\nTidak ada nama folder yang diberikan!\n");
@@ -15,6 +16,7 @@ int main(int argc, char *argv[])
     }
 
     char *nama_folder_buka = argv[1];
+
     // Membuat Database
     DatabasePengguna db;
     DatabasePasien dp;
@@ -46,9 +48,11 @@ int main(int argc, char *argv[])
     // D03 - Load
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
     
+    // Welcome Page
     welcomePage();
     perintahPage();
 
+    // Masukan Perintah
     char perintah[20];
     printf(">>> ");
     scanf("%s", perintah);
