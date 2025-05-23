@@ -482,4 +482,5 @@ void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup){
             fprintf(fp, "%d;%d;%d\n", o->id, entry->id_penyakit, urutan);
         }
     }
+    fclose(fp) ;
 }
