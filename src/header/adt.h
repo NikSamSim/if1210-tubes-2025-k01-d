@@ -51,7 +51,6 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
-    char riwayat_penyakit[50];
 } Pengguna;
 
 typedef struct
@@ -83,6 +82,7 @@ typedef struct
 typedef struct
 {
     Pengguna *data;
+    char riwayat_penyakit[50];
     float suhu_tubuh;
     int tekanan_darah_sistolik;
     int tekanan_darah_diastolik;

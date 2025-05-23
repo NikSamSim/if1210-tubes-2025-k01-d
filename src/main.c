@@ -30,7 +30,6 @@ int main(int argc, char *argv[])
     strcpy(current_user.username, "");
     strcpy(current_user.password, "");
     strcpy(current_user.role, "");
-    strcpy(current_user.riwayat_penyakit, "");
 
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
@@ -58,6 +57,10 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
+        }
+        else if (strcmp(perintah, "LIHAT_PENGGUNA") == 0)
+        {
+            printDataPengguna(&db, &dp);
         }
         else if (strcmp(perintah, "LIHAT_AKUN") == 0)
         {
@@ -97,15 +100,15 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
-            cariUser(db, current_user);
+            cariUser(&db, &dp, &current_user);
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
-            cariPasien(dp, current_user);
+            cariPasien(&dp, &current_user);
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
-            cariDokter(dd, current_user);
+            cariDokter(&dd, &current_user);
         }
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
         {
@@ -121,19 +124,19 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
-            lihatUser(db);
+            lihatUser(&db, &dp);
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
             if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatPasien(db);
+                lihatPasien(&db, &dp);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
             if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatDokter(db);
+                lihatDokter(&db);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
