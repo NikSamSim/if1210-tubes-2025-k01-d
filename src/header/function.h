@@ -65,6 +65,30 @@ void push(Stack *s, const char *val);
 void *pop(Stack *s, char *val);
 char *peek(Stack *s);
 
+void createLinkedListInt (LinkedListInt **L, int info);
+boolean isLinkedListIntEmpty (LinkedListInt *L);
+void freeLinkedListInt (LinkedListInt *L);
+int indexofLinkedListInt (LinkedListInt *L, int value);
+int lengthLinkedListInt (LinkedListInt *L);
+int getElementAtLinkedListInt (LinkedListInt *L, int idx);
+void setElementAtLinkedListInt (LinkedListInt *L, int idx, int value);
+void insertFirstLinkedListInt (LinkedListInt **L, int value);
+void insertLastLinkedListInt (LinkedListInt **L, int value);
+void insertAtLinkedListInt (LinkedListInt **L, int value, int idx);
+void deleteFirstLinkedListInt (LinkedListInt **L, int *value);
+void deleteLastLinkedListInt (LinkedListInt **L, int *value);
+void deleteAtLinkedListInt (LinkedListInt **L, int idx, int *value);
+
+void createQueue(Queue *q);
+void freeQueue(Queue *q);
+int headQueue(Queue *q);
+int tailQueue(Queue *q);
+boolean isQueueEmpty(Queue *q);
+int sizeQueue(Queue *q);
+void enqueue(Queue *q, int value);
+int dequeue(Queue *q);
+int indexofQueue(Queue *q, int value);
+
 void lihatUser(DatabasePengguna db);
 void lihatPasien(DatabasePengguna db);
 void lihatDokter(DatabasePengguna db);

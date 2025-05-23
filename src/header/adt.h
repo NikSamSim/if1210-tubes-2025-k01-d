@@ -27,11 +27,15 @@ typedef struct
     int capacity;
 } List;
 
+typedef struct {
+    int infoint;                   
+    struct LinkedListInt *next; 
+} LinkedListInt;
+
 typedef struct
 {
-    int data[MAX_ANTRIAN];
-    int front;
-    int rear;
+    LinkedListInt *idxHead;
+    LinkedListInt *idxTail;
     int size;
 } Queue;
 
