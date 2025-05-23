@@ -146,6 +146,9 @@ int main(int argc, char *argv[])
         {
             pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
+        else if(strcmp(perintah, "NGOBATIN") == 0){
+            ngobatin(&current_user, &d, dd, dpy, &dp, dbOP);
+        }
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
             minumObat(&dp, &current_user, &status_login);
