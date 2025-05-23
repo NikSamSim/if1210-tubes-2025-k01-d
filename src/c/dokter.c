@@ -99,7 +99,7 @@ int ruanganDokter(DatabaseDokter *dd, int i)
 
 char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i)
 {
-    static char ruanganStr[10];
+    static char ruanganStr[20];
     int ruang = ruanganDokter(dd, i);
     if (ruang == -1)
     {
