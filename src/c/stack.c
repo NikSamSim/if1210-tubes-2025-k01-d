@@ -33,7 +33,7 @@ void push(Stack *s, const char *val)
     }
 }
 
-char *pop(Stack *s)
+void *pop(Stack *s, char *val)
 {
     if (!isStackEmpty(s))
     {
