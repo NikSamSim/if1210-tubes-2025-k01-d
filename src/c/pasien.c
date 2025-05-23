@@ -39,6 +39,15 @@ int searchPasien(DatabasePasien *dp, const char *username)
     return -1;
 }
 
+void deletePasien(DatabasePasien *dp, int idx)
+{
+    for (int i = idx; i < dp->jumlah - 1; i++)
+    {
+        dp->pasien[i] = dp->pasien[i + 1];
+    }
+    dp->jumlah--;
+}
+
 void freeDatabasePasien(DatabasePasien *dp)
 {
     free(dp->pasien);
@@ -46,60 +55,6 @@ void freeDatabasePasien(DatabasePasien *dp)
     dp->jumlah = 0;
     dp->kapasitas = 0;
 }
-
-void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
-{
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
-
-    int idx = searchPasien(dp, current_user->username);
-
-    if (idx == -1)
-    {
-        printf("Pasien tidak ditemukan.\n");
-        return;
-    }
-    Pasien *pasien = &dp->pasien[idx];
-    List *inventory = &pasien->inventory;
-    Stack *perut = &pasien->perut;
-
-    if (inventory->nEff == 0)
-    {
-        printf("Inventory kosong! Tidak ada obat untuk diminum.\n");
-        return;
-    }
-
-    printf("\n============ DAFTAR OBAT ============\n");
-    for (int i = 0; i < inventory->nEff; i++)
-    {
-        printf("%d. %s\n", i + 1, inventory->data[i]);
-    }
-
-    printf("Pilih obat untuk diminum: ");
-    int x;
-    scanf("%d", &x);
-    x--;
-    if (x >= 0 && x < inventory->nEff)
-    {
-        push(perut, inventory->data[x]);
-        printf("GLEKGLEKGLEK... %s berhasil diminum!!!\n", inventory->data[x]);
-        deleteAt(inventory, x);
-    }
-    else
-    {
-        printf("Pilihan nomor tidak tersedia!");
-    }
-}
-
 void printNyawa(int nyawa)
 {
     for (int i = 0; i < 3; i++)
@@ -117,50 +72,6 @@ void freeRiwayatPenyakit(Pasien *p)
     if (p == NULL)
         return;
     p->riwayat_penyakit[0] = '\0';
-}
-
-void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
-{
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
-
-    int idx = searchPasien(dp, current_user->username);
-
-    if (idx == -1)
-    {
-        printf("Pasien tidak ditemukan.\n");
-        return;
-    }
-    Pasien *pasien = &dp->pasien[idx];
-    List *inventory = &pasien->inventory;
-    Stack *perut = &pasien->perut;
-
-    if (isStackEmpty(perut))
-    {
-        printf("Perut kosong!! Belum ada obat yang dimakan\n");
-    }
-    else
-    {
-        char obat[MAX_STRING];
-        strcpy(obat, pop(perut));
-        insertLast(inventory, obat);
-        if (pasien->nyawa < 3)
-        {
-            pasien->nyawa++;
-        }
-        printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", obat);
-        printf("Sisa nyawa: ");
-        printNyawa(pasien->nyawa);
-    }
 }
 
 int cariIdPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit)
@@ -187,7 +98,7 @@ int cariIndeksPenyakitdiMap(MapObatPenyakit *m, int id)
     return IDX_UNDEFF;
 }
 
-boolean compareObat(Stack *perut, ListObat list_obat_dokter)
+boolean compareListObat(Stack *perut, ListObat list_obat_dokter)
 {
     if (perut->idx_top + 1 != list_obat_dokter.jumlah)
     {
@@ -252,6 +163,134 @@ void printListObat(ListObat *lo)
     }
 }
 
+void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int idx = searchPasien(dp, current_user->username);
+
+    if (idx == -1)
+    {
+        printf("Data pasien milik pengguna tidak ditemukan.\n");
+        return;
+    }
+    Pasien *current_pasien = &dp->pasien[idx];
+    List *inventory = &current_pasien->inventory;
+    Stack *perut = &current_pasien->perut;
+
+    if (strlen(current_pasien->riwayat_penyakit) == 0)
+    {
+        printf("\nAnda tidak terdiagnosis penyakit apapun!\n");
+        return;
+    }
+
+    if (inventory->nEff == 0)
+    {
+        printf("Inventory kosong! Tidak ada obat untuk diminum.\n");
+        return;
+    }
+
+    printf("\n============ DAFTAR OBAT ============\n");
+    for (int i = 0; i < inventory->nEff; i++)
+    {
+        printf("%d. %s\n", i + 1, inventory->data[i]);
+    }
+
+    printf("Pilih obat untuk diminum: ");
+    int x;
+    scanf("%d", &x);
+    x--;
+
+    int indeks_penyakit = cariIdPenyakit(dpy, current_pasien->riwayat_penyakit);
+    int indeks_penyakit_map = cariIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
+    ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
+
+    char nama_obat_diminum[MAX_STRING];
+    strcpy(nama_obat_diminum, inventory->data[x]);
+
+    if (x >= 0 && x < inventory->nEff)
+    {
+        push(perut, inventory->data[x]);
+        printf("GLEKGLEKGLEK... %s berhasil diminum!!!\n", inventory->data[x]);
+        deleteAt(inventory, x);
+
+        int idx_last = lengthStack(perut) - 1;
+        boolean cek = (strcmp(nama_obat_diminum, list_obat_dokter->data[idx_last].nama) == 0);
+        if (!cek)
+        {
+            printf("Gawat! Anda salah minum obat!\n");
+            current_pasien->nyawa--;
+        }
+        printNyawa(current_pasien->nyawa);
+        if (current_pasien->nyawa == 0)
+        {
+            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.");
+            deletePasien(dp, idx);
+            *status_login = FALSE;
+            strcpy(current_user->username, "");
+            strcpy(current_user->role, "");
+        }
+    }
+    else
+    {
+        printf("Pilihan nomor tidak tersedia!");
+    }
+}
+
+void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int idx = searchPasien(dp, current_user->username);
+
+    if (idx == -1)
+    {
+        printf("Pasien tidak ditemukan.\n");
+        return;
+    }
+    Pasien *pasien = &dp->pasien[idx];
+    List *inventory = &pasien->inventory;
+    Stack *perut = &pasien->perut;
+
+    if (isStackEmpty(perut))
+    {
+        printf("Perut kosong!! Belum ada obat yang dimakan\n");
+    }
+    else
+    {
+        char obat[MAX_STRING];
+        strcpy(obat, pop(perut));
+        insertLast(inventory, obat);
+        if (pasien->nyawa < 3)
+        {
+            pasien->nyawa++;
+        }
+        printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", obat);
+        printf("Sisa nyawa: ");
+        printNyawa(pasien->nyawa);
+    }
+}
+
 void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
@@ -269,13 +308,13 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
     int indeks_pasien = searchPasien(dp, current_user->username);
     if (indeks_pasien == IDX_UNDEFF)
     {
-        printf("Pasien tidak ditemukan!\n");
+        printf("Data pasien pengguna tidak ditemukan!\n");
         return;
     }
 
     Pasien *current_pasien = &dp->pasien[indeks_pasien];
 
-    if (strlen(current_pasien->riwayat_penyakit) == 0)
+    if ((strlen(current_pasien->riwayat_penyakit) == 0) || (lengthStack(&current_pasien->perut) == 0 && current_pasien->inventory.nEff == 0))
     {
         printf("\nKamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
         return;

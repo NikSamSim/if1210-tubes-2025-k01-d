@@ -149,7 +149,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
-            minumObat(&dp, &current_user, &status_login);
+            minumObat(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
         else if (strcmp(perintah, "PENAWAR") == 0)
         {
