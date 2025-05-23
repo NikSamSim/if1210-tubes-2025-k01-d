@@ -59,6 +59,7 @@ void logout(boolean *status_login, Pengguna *current_user);
 void createList(List *l);
 void insertLast(List *l, const char *val);
 void deleteAt(List *l, int idx);
+void freeList(List *l);
 
 void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
@@ -66,6 +67,7 @@ boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
 char *pop(Stack *s);
 char *peek(Stack *s);
+void freeStack(Stack *s);
 
 void createLinkedListInt(LinkedListInt **L, int info);
 boolean isLinkedListIntEmpty(LinkedListInt *L);
@@ -116,6 +118,8 @@ void printMapObatPenyakit(MapObatPenyakit *map);
 void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP);
 void initMapObatPenyakit(MapObatPenyakit *map);
 void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup);
+
+void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);

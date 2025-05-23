@@ -74,6 +74,10 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                             pas.data = malloc(sizeof(Pengguna));
                             *(pas.data) = p;
                             is_pasien = 1;
+
+                            createList(&pas.inventory);
+                            createStack(&pas.perut);
+                            pas.nyawa = 3;
                         }
                         if (substring == 5)
                             strcpy(pas.riwayat_penyakit, temp);
@@ -100,9 +104,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                         else if (substring == 16)
                         {
                             pas.trombosit = atoi(temp);
-                            createList(&pas.inventory);
-                            createStack(&pas.perut);
-                            pas.nyawa = 3;
                         }
                     }
                 }
