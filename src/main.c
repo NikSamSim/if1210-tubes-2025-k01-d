@@ -15,12 +15,15 @@ int main(int argc, char *argv[])
     }
 
     char *nama_folder_buka = argv[1];
+    // Membuat Database
     DatabasePengguna db;
     DatabasePasien dp;
     DatabaseDokter dd;
     DatabaseObat dob;
     DatabasePenyakit dpy;
     MapObatPenyakit dbOP;
+
+    // Inisialisasi Variabel Objek
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -32,6 +35,7 @@ int main(int argc, char *argv[])
     strcpy(current_user.password, "");
     strcpy(current_user.role, "");
 
+    // Inisialisasi Database Awal
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
     initMapObatPenyakit(&dbOP);
@@ -39,6 +43,7 @@ int main(int argc, char *argv[])
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
+    // D03 - Load
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
     
     welcomePage();
@@ -49,71 +54,42 @@ int main(int argc, char *argv[])
     scanf("%s", perintah);
 
     while (strcmp(perintah, "EXIT") != 0)
-    {
+    {   
+        // FO1 - Login
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
         }
-        else if (strcmp(perintah, "LIHAT_PENGGUNA") == 0)
-        {
-            printDataPengguna(&db, &dp);
-        }
-        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
-        {
-            lihatAkun(&current_user, &status_login);
-        }
+        // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)
         {
             registerPasien(&db, &status_login);
         }
+        // F03 - Logout
+        else if (strcmp(perintah, "LOGOUT") == 0)
+        {
+            logout(&status_login, &current_user);
+        }
+        // F04 - Lupa Password
+        else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
+        {
+            lupaPassword(&db, &status_login);
+        }
+        // F05 - Menu & Help
         else if (strcmp(perintah, "HELP") == 0)
         {
             help(&current_user, &manager, &dd, &dp);
         }
+        // F06 - Denah Rumah Sakit
         else if (strcmp(perintah, "LIHAT_DENAH") == 0)
         {
             lihatDenah(d, &status_login);
-        }
-        else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
-        {
-            lihatSeluruhAntrian(d, db, &current_user);
         }
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
             lihatDetailRuangan(d, db, &status_login);
         }
-        else if (strcmp(perintah, "LOGOUT") == 0)
-        {
-            logout(&status_login, &current_user);
-        }
-        else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
-        {
-            lupaPassword(&db, &status_login);
-        }
-        else if (strcmp(perintah, "SAVE") == 0)
-        {
-            saveFiles(&db, &dp, &dpy, &dob, &dbOP);
-        }
-        else if (strcmp(perintah, "CARI_USER") == 0)
-        {
-            cariUser(&db, &dp, &current_user);
-        }
-        else if (strcmp(perintah, "CARI_PASIEN") == 0)
-        {
-            cariPasien(&dp, &current_user);
-        }
-        else if (strcmp(perintah, "CARI_DOKTER") == 0)
-        {
-            cariDokter(&dd, &current_user);
-        }
-        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
-        {
-            tambahDokter(&db, &dd, &current_user, &status_login);
-        }
-        else if (strcmp(perintah, "ASSIGN_DOKTER") == 0)
-        {
-            assignDokter(&d, &dd, &current_user, &status_login);
-        }
+        // F07 - Lihat User
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
             lihatUser(&db, &dp);
@@ -126,20 +102,69 @@ int main(int argc, char *argv[])
         {
             lihatDokter(&db, current_user) ;
         }
+        // F08 - Cari User
+        else if (strcmp(perintah, "CARI_USER") == 0)
+        {
+            cariUser(&db, &dp, &current_user);
+        }
+        else if (strcmp(perintah, "CARI_PASIEN") == 0)
+        {
+            cariPasien(&dp, &current_user);
+        }
+        else if (strcmp(perintah, "CARI_DOKTER") == 0)
+        {
+            cariDokter(&dd, &current_user);
+        }
+        // F09 - Lihat Antrian
+        else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
+        {
+            lihatSeluruhAntrian(d, db, &current_user);
+        }
+        // F10 - Tambah Dokter
+        else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
+        {
+            tambahDokter(&db, &dd, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "ASSIGN_DOKTER") == 0)
+        {
+            assignDokter(&d, &dd, &current_user, &status_login);
+        }
+        // F11 - Diagnosis (Belum Ada)
+        // F12 - Ngobatin
+        else if(strcmp(perintah, "NGOBATIN") == 0)
+        {
+            ngobatin(&current_user, &d, dd, dpy, &dp, dbOP);
+        }
+        // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
             pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
-        else if(strcmp(perintah, "NGOBATIN") == 0){
-            ngobatin(&current_user, &d, dd, dpy, &dp, dbOP);
-        }
+        // F14 - Daftar Check-Up 
+        // F15 - Antrian Saya!
+        // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
             minumObat(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
+        // F17 - Minum Penawar
         else if (strcmp(perintah, "PENAWAR") == 0)
         {
             minumPenawar(&dp, &current_user, &status_login);
+        }
+        // D04 - Save
+        else if (strcmp(perintah, "SAVE") == 0)
+        {
+            saveFiles(&db, &dp, &dpy, &dob, &dbOP);
+        }
+        // Auxiliary Procedure
+        else if (strcmp(perintah, "LIHAT_PENGGUNA") == 0)
+        {
+            printDataPengguna(&db, &dp);
+        }
+        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
+        {
+            lihatAkun(&current_user, &status_login);
         }
         else
         {
@@ -150,7 +175,10 @@ int main(int argc, char *argv[])
         scanf("%s", perintah);
     }
 
+    // F18 - Exit
     keluarProgram(&db, &dp, &dpy, &dob, &dbOP, &status_login);
+
+    // freeDatabase
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);
