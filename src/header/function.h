@@ -107,6 +107,7 @@ void initDatabaseObat(DatabaseObat *db);
 void initDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabasePenyakit(DatabasePenyakit *db);
 void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup);
+void diagnosisPasien(Queue *antrianPasien, DatabasePasien *dbPasien, DatabasePengguna *dbPengguna, DatabasePenyakit *dbPenyakit);
 
 void minumObat(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);

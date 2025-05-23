@@ -24,6 +24,7 @@ int main(int argc, char *argv[])
     Manager manager;
     Pengguna current_user;
     Denah d;
+    Queue q;
     boolean status_login = FALSE;
 
     // Inisialisasi Pengguna Aktif
@@ -146,6 +147,11 @@ int main(int argc, char *argv[])
         {
             minumPenawar(&dp, &current_user, &status_login);
         }
+        else if (strcmp(perintah, "DIAGNOSIS") == 0)
+        {
+            diagnosisPasien(&q, &dp, &db, &dpy);
+        }
+        
         else if (strcmp(perintah, "PRINT") == 0)
         {
             for (int i = 0; i < db.jumlah; i++)
