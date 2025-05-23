@@ -119,4 +119,5 @@ void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup);
 
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
+void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit dbP, DatabasePasien *dp, MapObatPenyakit dbOP);
 #endif
