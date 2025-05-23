@@ -142,7 +142,7 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
                temp[i].role);
         if (strcmp(temp[i].role, "pasien") != 0)
         {
-            printf(" - \n");
+            printf("- \n");
         }
         else
         {
