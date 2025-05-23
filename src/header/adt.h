@@ -172,9 +172,11 @@ typedef struct adt
 typedef struct
 {
     Pengguna *dokter;
-    int id_pasien[MAX_CAPACITY];
+    //int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
+    int jumlah_antrian;
     Queue antrian;
+    Queue pasien;
 } Ruangan;
 
 typedef struct
@@ -182,6 +184,7 @@ typedef struct
     int baris;
     int kolom;
     int kapasitas_ruangan;
+    int kapasitas_antrian;
     Ruangan **grid;
 } Denah;
 #endif

@@ -38,6 +38,11 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
     fgets(line, sizeof(line), fp);
     idx = 0;
     d->kapasitas_ruangan = ambilAngka(line, &idx);
+    d->kapasitas_antrian = ambilAngka(line, &idx);
+
+    // printf("Denah Ruangan: %d x %d\n", d->baris, d->kolom);
+    // printf("Kapasitas Ruangan: %d\n", d->kapasitas_ruangan);
+    // printf("Kapasitas Antrian: %d\n", d->kapasitas_antrian);
 
     int total = d->baris * d->kolom;
 
@@ -52,6 +57,9 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
 
         d->grid[x][y].dokter = NULL;
         d->grid[x][y].jumlah_pasien = 0;
+
+        createQueue(&d->grid[x][y].antrian);
+        createQueue(&d->grid[x][y].pasien);
 
         if (fgets(line, sizeof(line), fp) == NULL) {
             printf("Baris data untuk ruangan ke-%d hilang!\n", i + 1);
@@ -71,13 +79,25 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
             }
         }
 
+        //ambil dalam ruangan
         int count = 0;
         while (count < d->kapasitas_ruangan && line[idx] != '\0') {
             int pasienId = ambilAngka(line, &idx);
             if (pasienId == 0) break;
-            d->grid[x][y].id_pasien[count++] = pasienId;
+            enqueue(&d->grid[x][y].pasien, pasienId);
+            count++;
         }
         d->grid[x][y].jumlah_pasien = count;
+
+        //ambil antrian
+        count = 0;
+        while (count < d->kapasitas_antrian && line[idx] != '\0') {
+            int antrianId = ambilAngka(line, &idx);
+            if (antrianId == 0) break;
+            enqueue(&d->grid[x][y].antrian, antrianId);
+            count++;
+        }
+        d->grid[x][y].jumlah_antrian = count;
     }
 
     fclose(fp);
@@ -153,24 +173,38 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
         }
 
         printf("Pasien di dalam ruangan:\n");
-        if (r.jumlah_pasien == 0 || r.id_pasien[0] == 0)
+        if (r.jumlah_pasien == 0 || r.pasien.idxHead->infoint == 0)
         {
             printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
         }
         else
         {
-            for (int i = 0; i < r.jumlah_pasien; i++)
-            {
-                int id = r.id_pasien[i];
-                for (int j = 0; j < db.jumlah; j++)
-                {
-                    if (db.pengguna[j].id == id)
-                    {
-                        printf("  %d. %s\n", i + 1, db.pengguna[j].username);
+            // Menampilkan pasien yang ada di dalam ruangan
+            LinkedListInt *curr = r.pasien.idxHead;
+            int nomor = 1;
+            while (curr != NULL && curr->infoint != 0) {
+                int id = curr->infoint;
+                for (int j = 0; j < db.jumlah; j++) {
+                    if (db.pengguna[j].id == id) {
+                        printf("  %d. %s\n", nomor, db.pengguna[j].username);
                         break;
                     }
                 }
+                curr = curr->next;
+                nomor++;
             }
+            // for (int i = 0; i < r.jumlah_pasien; i++)
+            // {
+            //     int id = r.id_pasien[i];
+            //     for (int j = 0; j < db.jumlah; j++)
+            //     {
+            //         if (db.pengguna[j].id == id)
+            //         {
+            //             printf("  %d. %s\n", i + 1, db.pengguna[j].username);
+            //             break;
+            //         }
+            //     }
+            // }
         }
     }
     printf("------------------------------------------------------------\n");
