@@ -78,6 +78,10 @@ int main(int argc, char *argv[])
         {
             lihatDenah(d, &status_login);
         }
+        else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
+        {
+            lihatSeluruhAntrian(d, db, &current_user);
+        }
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
             char kode[10] = "";

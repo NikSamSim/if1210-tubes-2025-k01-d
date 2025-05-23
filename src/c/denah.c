@@ -40,10 +40,6 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
     d->kapasitas_ruangan = ambilAngka(line, &idx);
     d->kapasitas_antrian = ambilAngka(line, &idx);
 
-    // printf("Denah Ruangan: %d x %d\n", d->baris, d->kolom);
-    // printf("Kapasitas Ruangan: %d\n", d->kapasitas_ruangan);
-    // printf("Kapasitas Antrian: %d\n", d->kapasitas_antrian);
-
     int total = d->baris * d->kolom;
 
     d->grid = malloc(sizeof(Ruangan *) * d->baris);
@@ -193,19 +189,98 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean 
                 curr = curr->next;
                 nomor++;
             }
-            // for (int i = 0; i < r.jumlah_pasien; i++)
-            // {
-            //     int id = r.id_pasien[i];
-            //     for (int j = 0; j < db.jumlah; j++)
-            //     {
-            //         if (db.pengguna[j].id == id)
-            //         {
-            //             printf("  %d. %s\n", i + 1, db.pengguna[j].username);
-            //             break;
-            //         }
-            //     }
-            // }
         }
+    }
+    printf("------------------------------------------------------------\n");
+}
+
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user)
+{
+    if (strcmp(current_user->role, "manager") != 0)
+    {
+        printf("\n--------------------- LIHAT SELURUH ANTRIAN ---------------------\n");
+        printf("---------------------- ANDA BUKAN MANAGER! ----------------------\n");
+    }
+    else
+    {
+        printf("\n-------------------- LIHAT SELURUH ANTRIAN --------------------\n");
+        printf("\n     ");
+        for (int j = 0; j < d.kolom; j++)
+        {
+            printf(" %d    ", j + 1);
+        }
+        printf("\n");
+        printf("   +");
+        for (int j = 0; j < d.kolom; j++)
+            printf("-----+");
+        for (int i = 0; i < d.baris; i++)
+        {
+            printf("\n %c |", 'A' + i);
+            for (int j = 0; j < d.kolom; j++)
+            {
+                printf(" %c%d  |", 'A' + i, j + 1);
+            }
+            printf("\n   +");
+            for (int j = 0; j < d.kolom; j++)
+                printf("-----+");
+        }
+        printf("\n");
+
+        for (int i = 0; i < d.baris; i++) {
+            for (int j = 0; j < d.kolom; j++) {
+                Ruangan *r = &d.grid[i][j];
+                if (r->dokter != NULL) {
+                    // Label ruangan, misalnya A1
+                    printf("\n============ %c%d ============\n", 'A' + i, j + 1);
+                    printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
+                    printf("Dokter     : %s\n", r->dokter->username);
+
+                    // Pasien di dalam ruangan
+                    printf("Pasien di dalam ruangan:\n");
+                    if (r->jumlah_pasien == 0) {
+                        printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
+                    }
+                    else {
+                        LinkedListInt *curr = r->pasien.idxHead;
+                        int nomor = 1;
+                        while (curr != NULL && curr->infoint != 0) {
+                            int id = curr->infoint;
+                            for (int j = 0; j < db.jumlah; j++) {
+                                if (db.pengguna[j].id == id) {
+                                    printf("  %d. %s\n", nomor, db.pengguna[j].username);
+                                    break;
+                                }
+                            }
+                            curr = curr->next;
+                            nomor++;
+                        }
+                    }
+
+                    // Antrian pasien
+                    printf("Pasien di antrian:\n");
+                    if (r->jumlah_antrian == 0) {
+                        printf("  Tidak ada pasien di antrian saat ini.\n");
+                    }
+                    else {
+                        LinkedListInt *curr = r->antrian.idxHead;
+                        int nomor = 1;
+                        while (curr != NULL && curr->infoint != 0) {
+                            int id = curr->infoint;
+                            for (int j = 0; j < db.jumlah; j++) {
+                                if (db.pengguna[j].id == id) {
+                                    printf("  %d. %s\n", nomor, db.pengguna[j].username);
+                                    break;
+                                }
+                            }
+                            curr = curr->next;
+                            nomor++;
+                        }
+                    }
+                }
+            }
+        }
+        
+        
     }
     printf("------------------------------------------------------------\n");
 }
