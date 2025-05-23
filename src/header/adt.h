@@ -27,7 +27,7 @@ typedef struct
     int capacity;
 } List;
 
-typedef struct {
+typedef struct LinkedListInt {
     int infoint;                   
     struct LinkedListInt *next; 
 } LinkedListInt;
