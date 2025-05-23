@@ -20,7 +20,7 @@ int main(int argc, char *argv[])
     DatabaseDokter dd;
     DatabaseObat dob;
     DatabasePenyakit dpy;
-    MapObatPenyakit dbOP ;
+    MapObatPenyakit dbOP;
     Manager manager;
     Pengguna current_user;
     Denah d;
@@ -34,17 +34,13 @@ int main(int argc, char *argv[])
 
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
-    initMapObatPenyakit(&dbOP) ;
+    initMapObatPenyakit(&dbOP);
 
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
-    loadUser(nama_folder_buka, &db, &dp, &dd, &manager);
-    loadPenyakit(nama_folder_buka, &dpy);
-    loadObat(nama_folder_buka, &dob);
-    loadObatPenyakit(nama_folder_buka, &dob, &dbOP) ;
-    muatDenahDariConfig(nama_folder_buka, &d, &dd, &db);
+    loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
 
     printObat(dob);
     printPenyakit(dpy);

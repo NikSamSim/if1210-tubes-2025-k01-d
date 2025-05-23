@@ -34,7 +34,6 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void lihatAkun(Pengguna *current_user, boolean *status_login);
 void registerPasien(DatabasePengguna *db, boolean *status_login);
-void muatDokterDariUser(DatabasePengguna *dbUser, DatabaseDokter *dbDok);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
@@ -118,5 +117,6 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
 void initMapObatPenyakit(MapObatPenyakit *map);
 void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup);
 
+void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
 #endif

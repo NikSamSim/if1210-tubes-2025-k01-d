@@ -25,12 +25,6 @@ void makeFolder(const char *nama_folder)
 
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
 {
-    if (!doesFolderExist(nama_folder_buka))
-    {
-        printf("Folder '%s' tidak ditemukan.\n", nama_folder_buka);
-        return;
-    }
-
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_buka);
     FILE *file = fopen(path, "r");
