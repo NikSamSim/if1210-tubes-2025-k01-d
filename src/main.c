@@ -120,17 +120,11 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
-            if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatPasien(&db, &dp);
-            else
-                printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+            lihatPasien(&db, &dp, current_user);
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
-            if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatDokter(&db);
-            else
-                printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+            lihatDokter(&db, current_user) ;
         }
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
