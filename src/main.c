@@ -157,15 +157,6 @@ int main(int argc, char *argv[])
         {
             saveFiles(&db, &dp, &dpy, &dob, &dbOP);
         }
-        // Auxiliary Procedure
-        else if (strcmp(perintah, "LIHAT_PENGGUNA") == 0)
-        {
-            printDataPengguna(&db, &dp);
-        }
-        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
-        {
-            lihatAkun(&current_user, &status_login);
-        }
         else
         {
             printf("Perintah tidak dikenali.\n");
