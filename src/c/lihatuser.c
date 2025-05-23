@@ -115,7 +115,7 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
     int order;
     int i;
 
-    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
 
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
@@ -147,34 +147,29 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
         else
         {
             int found = searchPasien(dp, temp[i].username);
-            printf(" %s \n", dp->pasien[found].riwayat_penyakit);
+            printf("%s \n", dp->pasien[found].riwayat_penyakit);
         }
     }
 }
 
-/*
-void lihatPasien(DatabasePengguna db)
+void lihatPasien(DatabasePengguna *db, DatabasePasien *dp)
 {
     int mode;
     int order;
     int i;
     int count = 0;
 
-    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
 
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
     Pengguna temp[MAX_USER];
-
-    for (i = 0; i < db.jumlah; i++)
+    for (i = 0; i < db->jumlah; i++)
     {
-        if (strcmp(db.pengguna[i].role, "pasien") == 0)
-        {
-            temp[count] = db.pengguna[i];
-            count++;
-        }
+        if (strcmp(db->pengguna[i].role, "pasien") == 0)
+            temp[count++] = db->pengguna[i];
     }
 
     sort(temp, count, mode, order == 1);
@@ -185,35 +180,32 @@ void lihatPasien(DatabasePengguna db)
 
     for (i = 0; i < count; i++)
     {
-        printf("%-3d | %-10s | %s\n",
+        printf("%-3d | %-10s | ",
                temp[i].id,
-               temp[i].username,
-               strlen(temp[i].riwayat_penyakit) > 0 ? temp[i].riwayat_penyakit : "-");
+               temp[i].username);
+        int found = searchPasien(dp, temp[i].username);
+        printf("%s \n", dp->pasien[found].riwayat_penyakit);
     }
 }
 
-void lihatDokter(DatabasePengguna db)
+void lihatDokter(DatabasePengguna *db)
 {
     int mode;
     int order;
     int i;
     int count = 0;
 
-    printf("sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     scanf("%d", &mode);
 
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
     Pengguna temp[MAX_USER];
-
-    for (i = 0; i < db.jumlah; i++)
+    for (i = 0; i < db->jumlah; i++)
     {
-        if (strcmp(db.pengguna[i].role, "dokter") == 0)
-        {
-            temp[count] = db.pengguna[i];
-            count++;
-        }
+        if (strcmp(db->pengguna[i].role, "dokter") == 0)
+            temp[count++] = db->pengguna[i];
     }
 
     sort(temp, count, mode, order == 1);
@@ -227,4 +219,3 @@ void lihatDokter(DatabasePengguna db)
         printf("%-3d | %-10s\n", temp[i].id, temp[i].username);
     }
 }
-*/

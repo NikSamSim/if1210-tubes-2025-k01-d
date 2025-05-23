@@ -69,14 +69,13 @@ char *pop(Stack *s, char *val);
 char *peek(Stack *s);
 
 void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
-
-void lihatPasien(DatabasePengguna db);
-void lihatDokter(DatabasePengguna db);
+void lihatPasien(DatabasePengguna *db, DatabasePasien *dp);
+void lihatDokter(DatabasePengguna *db);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
-void cariPasien(DatabasePasien dp, Pengguna current_user);
-void cariUser(DatabasePengguna db, Pengguna currentUser);
-void cariDokter(DatabaseDokter dd, Pengguna currentUser);
+void cariPasien(DatabasePasien *dp, Pengguna *current_user);
+void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser);
+void cariDokter(DatabaseDokter *dd, Pengguna *currentUser);
 void loadObat(const char *folder_name, DatabaseObat *db);
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db);
 void printObat(DatabaseObat db);

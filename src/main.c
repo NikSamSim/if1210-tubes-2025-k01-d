@@ -98,20 +98,18 @@ int main(int argc, char *argv[])
             // savePenyakit("lan", &dbP); (ganti argumen "lan" dengan nama_file_tutup)
             // saveObat("lan", &dbO); (ganti argumen "lan" dengan nama_file_tutup)
         }
-        /*
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
-            cariUser(db, current_user);
+            cariUser(&db, &dp, &current_user);
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
-            cariPasien(dp, current_user);
+            cariPasien(&dp, &current_user);
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
-            cariDokter(dd, current_user);
+            cariDokter(&dd, &current_user);
         }
-        */
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
         {
             tambahDokter(&db, &dd, &current_user, &status_login);
@@ -128,22 +126,20 @@ int main(int argc, char *argv[])
         {
             lihatUser(&db, &dp);
         }
-        /*
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
             if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatPasien(db);
+                lihatPasien(&db, &dp);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
             if (status_login && strcmp(current_user.role, "manager") == 0)
-                lihatDokter(db);
+                lihatDokter(&db);
             else
                 printf("Fitur ini hanya dapat diakses oleh Manager.\n");
         }
-        */
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
             minumObat(&dp, &current_user, &status_login);
