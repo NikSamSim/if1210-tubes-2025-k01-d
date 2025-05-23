@@ -124,11 +124,11 @@ int main(int argc, char *argv[])
         {
             printDokter(&dd);
         }
-        /*
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
-            lihatUser(db);
+            lihatUser(&db, &dp);
         }
+        /*
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
             if (status_login && strcmp(current_user.role, "manager") == 0)

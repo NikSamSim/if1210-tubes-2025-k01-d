@@ -47,6 +47,8 @@ int hitungManager(Manager *mgr);
 int hitungDokter(DatabaseDokter *dd);
 int hitungPasien(DatabasePasien *dp);
 
+int searchPasien(DatabasePasien *dp, const char *username);
+
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, boolean *status);
 void freeDatabasePengguna(DatabasePengguna *db);
@@ -63,10 +65,11 @@ void createStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, const char *val);
-char *pop(Stack *s);
+char *pop(Stack *s, char *val);
 char *peek(Stack *s);
 
-void lihatUser(DatabasePengguna db);
+void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
+
 void lihatPasien(DatabasePengguna db);
 void lihatDokter(DatabasePengguna db);
 
