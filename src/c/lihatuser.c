@@ -147,7 +147,14 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
         else
         {
             int found = searchPasien(dp, temp[i].username);
-            printf("%s \n", dp->pasien[found].riwayat_penyakit);
+            if (strlen(dp->pasien[found].riwayat_penyakit) == 0)
+            {
+                printf("-\n");
+            }
+            else
+            {
+                printf("%s\n", dp->pasien[found].riwayat_penyakit);
+            }
         }
     }
 }
@@ -184,7 +191,14 @@ void lihatPasien(DatabasePengguna *db, DatabasePasien *dp)
                temp[i].id,
                temp[i].username);
         int found = searchPasien(dp, temp[i].username);
-        printf("%s \n", dp->pasien[found].riwayat_penyakit);
+        if (strlen(dp->pasien[found].riwayat_penyakit) == 0)
+        {
+            printf("-\n");
+        }
+        else
+        {
+            printf("%s\n", dp->pasien[found].riwayat_penyakit);
+        }
     }
 }
 
