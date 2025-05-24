@@ -145,7 +145,11 @@ int main(int argc, char *argv[])
             pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
         // F14 - Daftar Check-Up (Belum Ada)
-        // F15 - Antrian Saya! (Belum Ada)
+        // F15 - Antrian Saya!
+        else if (strcmp(perintah, "ANTRIAN_SAYA") == 0) 
+        {
+            antrianSaya(&d, &current_user);
+        }
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
