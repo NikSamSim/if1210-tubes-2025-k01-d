@@ -21,6 +21,7 @@ void fiturDokter();
 void fiturManager();
 
 void createDatabaseUser(DatabasePengguna *db);
+boolean isDatabaseUserEmpty(DatabasePengguna *db);
 void addNewUser(DatabasePengguna *db, Pengguna p);
 int searchUser(DatabasePengguna *db, const char *username);
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);

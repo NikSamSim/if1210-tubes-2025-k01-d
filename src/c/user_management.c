@@ -4,6 +4,26 @@
 #include "adt.h"
 #include "function.h"
 
+int lastIdxUser(DatabasePengguna *db)
+{
+    if (isDatabaseUserEmpty(db))
+    {
+        return -1;
+    }
+    else
+    {
+        int max = db->pengguna[0].id;
+        for (int i = 1; i < db->jumlah; i++)
+        {
+            if (max < db->pengguna[i].id)
+            {
+                max = db->pengguna[i].id;
+            }
+        }
+        return max;
+    }
+}
+
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user)
 {
     if (*status_login == FALSE)
@@ -70,7 +90,7 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
         else
         {
             Pengguna pengguna_baru;
-            pengguna_baru.id = db->jumlah + 1;
+            pengguna_baru.id = lastIdxUser(db) + 1;
             strcpy(pengguna_baru.username, username);
             strcpy(pengguna_baru.password, password);
             strcpy(pengguna_baru.role, "pasien");

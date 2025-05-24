@@ -206,7 +206,7 @@ int main(int argc, char *argv[])
             printf("Perintah tidak dikenali.\n");
         }
 
-        if (first_time && strcmp(perintah, "HELP") != 0)
+        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") == 0)
         {
             clearInputBuffer();
             first_time = FALSE;

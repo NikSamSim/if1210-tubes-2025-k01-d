@@ -28,6 +28,11 @@ void addNewUser(DatabasePengguna *db, Pengguna pengguna_baru)
     db->pengguna[db->jumlah++] = pengguna_baru;
 }
 
+boolean isDatabaseUserEmpty(DatabasePengguna *db)
+{
+    return db->jumlah == 0;
+}
+
 void lihatAkun(Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
