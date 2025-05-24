@@ -97,6 +97,7 @@ typedef struct
     Stack perut;
     List inventory;
     int nyawa;
+    int status_checkup;
 } Pasien;
 
 typedef struct
