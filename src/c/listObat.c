@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "adt.h"
+#include "boolean.h"
+#include "function.h"
+
+void createListObat(ListObat *l)
+{
+    l->data = (char **)malloc(MAX_LIST * sizeof(char *));
+    l->jumlah = 0;
+    l->kapasitas = MAX_LIST;
+}
+
+boolean isIdxListObatValid(ListObat *l, int idx)
+{
+    return (idx >= 0 && idx < l->jumlah);
+}
+
+void insertLastListObat(ListObat *l, Obat *val)
+{
+    if (l->jumlah == l->kapasitas)
+    {
+        l->kapasitas *= 2;
+        l->data = (char **)realloc(l->data, l->kapasitas * sizeof(char *));
+    }
+    l->data[l->jumlah++] = *val;
+}
+
+void deleteAtListObat(ListObat *l, Obat *val, int idx)
+{
+    if (isIdxValid(l, idx))
+    {
+        *val = l->data[idx];
+        for (int i = idx; i < l->jumlah - 1; i++)
+        {
+            l->data[i] = l->data[i + 1];
+        }
+        l->jumlah--;
+    }
+}
+
+void freeListObat(ListObat *l)
+{
+    free(l->data);
+    l->data = NULL;
+    l->jumlah = 0;
+    l->kapasitas = 0;
+}

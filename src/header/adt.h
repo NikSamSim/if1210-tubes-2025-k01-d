@@ -69,8 +69,9 @@ typedef struct
 
 typedef struct
 {
-    Obat data[MAX_LIST];
+    Obat *data;
     int jumlah;
+    int kapasitas;
 } ListObat;
 
 typedef struct
