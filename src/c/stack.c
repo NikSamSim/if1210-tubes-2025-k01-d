@@ -28,35 +28,42 @@ boolean isStackFull(Stack *s)
     return IDX_TOP(*s) == MAX_STACK - 1;
 }
 
-void push(Stack *s, const char *val)
+void push(Stack *s, Obat *val)
 {
     if (!isStackFull(s))
     {
-        IDX_TOP(*s)
-        ++;
-        DATA_TOP(*s) = strdup(val);
+        Obat *newObat = (Obat *)malloc(sizeof(Obat));
+        if (newObat != NULL)
+        {
+            *newObat = *val;
+            s->idx_top++;
+            s->data[s->idx_top] = newObat;
+        }
     }
 }
 
-char *pop(Stack *s)
+Obat pop(Stack *s)
 {
+    Obat kosong = {0, ""};
     if (!isStackEmpty(s))
     {
-        char *val = DATA_TOP(*s);
-        IDX_TOP(*s)
-        --;
+        Obat val = *(s->data[s->idx_top]);
+        free(s->data[s->idx_top]);
+        s->data[s->idx_top] = NULL;
+        s->idx_top--;
         return val;
     }
-    return NULL;
+    return kosong;
 }
 
-char *peek(Stack *s)
+Obat peek(Stack *s)
 {
-    if (isStackEmpty(s))
+    Obat kosong = {0, ""};
+    if (!isStackEmpty(s))
     {
-        return NULL;
+        return *(s->data[s->idx_top]);
     }
-    return DATA_TOP(*s);
+    return kosong;
 }
 
 void copyStack(Stack *in, Stack *out)

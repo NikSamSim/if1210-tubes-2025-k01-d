@@ -22,6 +22,19 @@ typedef int address;
 
 typedef struct
 {
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} ListObat;
+
+typedef struct
+{
     char **data;
     int nEff;
     int capacity;
@@ -42,7 +55,7 @@ typedef struct
 
 typedef struct
 {
-    char *data[MAX_STACK];
+    Obat *data[MAX_STACK];
     int idx_top;
 } Stack;
 
@@ -60,19 +73,6 @@ typedef struct
     int jumlah;
     int kapasitas;
 } DatabasePengguna;
-
-typedef struct
-{
-    int id;
-    char nama[100];
-} Obat;
-
-typedef struct
-{
-    Obat *data;
-    int jumlah;
-    int kapasitas;
-} ListObat;
 
 typedef struct
 {

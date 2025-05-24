@@ -333,58 +333,69 @@ void printDokter(Denah *d, DatabaseDokter *dd)
     printf("+----------------------+----------+\n");
 }
 
+void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP)
+{
+    if (strcmp(current_user->role, "dokter") == 0)
+    {
 
-void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP) {
-    if (strcmp(current_user->role, "dokter") == 0){
-
-        if (strcmp(current_user->role, "dokter") != 0) {
+        if (strcmp(current_user->role, "dokter") != 0)
+        {
             printf("Akses ditolak: Anda bukan dokter.\n");
             printf("Kembali ke menu utama\n");
             return;
         }
 
-        //1. Cek dokter
+        // 1. Cek dokter
         int doctorRoomRow = -1;
         int doctorRoomCol = -1;
 
         Dokter *dokterInfo = NULL;
-        for (int i = 0; i < dd->jumlah; i++) {
-            if (dd->dokter[i].data->id == current_user->id) {
+        for (int i = 0; i < dd->jumlah; i++)
+        {
+            if (dd->dokter[i].data->id == current_user->id)
+            {
                 dokterInfo = &dd->dokter[i];
                 break;
             }
         }
 
-        if (dokterInfo == NULL) {
+        if (dokterInfo == NULL)
+        {
             printf("Error: Data dokter tidak ditemukan.\n");
             printf("Kembali ke menu utama\n");
             return;
         }
 
         int foundRoom = 0;
-        for (int r = 0; r < denahRumahSakit->baris; r++) {
-            for (int c = 0; c < denahRumahSakit->kolom; c++) {
-                if (denahRumahSakit->grid[r][c].dokter != NULL && 
-                    denahRumahSakit->grid[r][c].dokter->id ==   current_user->id) { 
+        for (int r = 0; r < denahRumahSakit->baris; r++)
+        {
+            for (int c = 0; c < denahRumahSakit->kolom; c++)
+            {
+                if (denahRumahSakit->grid[r][c].dokter != NULL &&
+                    denahRumahSakit->grid[r][c].dokter->id == current_user->id)
+                {
                     doctorRoomRow = r;
                     doctorRoomCol = c;
                     foundRoom = 1;
                     break;
                 }
             }
-            if (foundRoom) break;
+            if (foundRoom)
+                break;
         }
 
-        if (!foundRoom) {
+        if (!foundRoom)
+        {
             printf("Dokter tidak berada di ruangan manapun.\n");
             printf("Kembali ke menu utama\n");
             return;
         }
 
-        //2. Cek Pasien
+        // 2. Cek Pasien
         Ruangan *currentRoom = &denahRumahSakit->grid[doctorRoomRow][doctorRoomCol];
 
-        if (isQueueEmpty(&currentRoom->pasien)) {
+        if (isQueueEmpty(&currentRoom->pasien))
+        {
             printf("Tidak ada pasien yang sedang diobati di ruangan ini.\n");
             printf("Kembali ke menu utama\n");
             return;
@@ -393,16 +404,19 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
         int patientId = currentRoom->pasien.idxHead->infoint;
         Pasien *patientdata;
 
-        if(patientId != IDX_UNDEFF){
-            for(int i = 0 ; i < dp->jumlah ; i++){
-                if(dp->pasien[i].data->id == patientId){
-                    patientdata = &dp->pasien[i] ;
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username) ;
+        if (patientId != IDX_UNDEFF)
+        {
+            for (int i = 0; i < dp->jumlah; i++)
+            {
+                if (dp->pasien[i].data->id == patientId)
+                {
+                    patientdata = &dp->pasien[i];
+                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
                 }
             }
         }
 
-        //3. Memulai diagnosis
+        // 3. Memulai diagnosis
         Pasien *pasien = patientdata;
         Pengguna *penggunaPasien = pasien->data;
         printf("Memulai proses diagnosis untuk pasien: %s (ID: %d)\n", penggunaPasien->username, penggunaPasien->id);
@@ -419,41 +433,53 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
         printf("--------------------------------------------------\n");
 
         boolean terdiagnosis = FALSE;
-        for (int i = 0; i < dbP->jumlah; i++) {
+        for (int i = 0; i < dbP->jumlah; i++)
+        {
             Penyakit penyakit = dbP->data[i];
-            boolean kondisiCocok = TRUE; 
+            boolean kondisiCocok = TRUE;
 
-            if (!(pasien->suhu_tubuh >= penyakit.suhu_tubuh_min && pasien->suhu_tubuh <= penyakit.suhu_tubuh_max)) {
+            if (!(pasien->suhu_tubuh >= penyakit.suhu_tubuh_min && pasien->suhu_tubuh <= penyakit.suhu_tubuh_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->tekanan_darah_sistolik >= penyakit.tekanan_darah_sistolik_min && pasien->tekanan_darah_sistolik <= penyakit.tekanan_darah_sistolik_max)) {
+            if (kondisiCocok && !(pasien->tekanan_darah_sistolik >= penyakit.tekanan_darah_sistolik_min && pasien->tekanan_darah_sistolik <= penyakit.tekanan_darah_sistolik_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->tekanan_darah_diastolik >= penyakit.tekanan_darah_diastolik_min && pasien->tekanan_darah_diastolik <= penyakit.tekanan_darah_diastolik_max)) {
+            if (kondisiCocok && !(pasien->tekanan_darah_diastolik >= penyakit.tekanan_darah_diastolik_min && pasien->tekanan_darah_diastolik <= penyakit.tekanan_darah_diastolik_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->detak_jantung >= penyakit.detak_jantung_min && pasien->detak_jantung <= penyakit.detak_jantung_max)) {
+            if (kondisiCocok && !(pasien->detak_jantung >= penyakit.detak_jantung_min && pasien->detak_jantung <= penyakit.detak_jantung_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->saturasi_oksigen >= penyakit.saturasi_oksigen_min && pasien->saturasi_oksigen <= penyakit.saturasi_oksigen_max)) {
+            if (kondisiCocok && !(pasien->saturasi_oksigen >= penyakit.saturasi_oksigen_min && pasien->saturasi_oksigen <= penyakit.saturasi_oksigen_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !((float)pasien->kadar_gula_darah >= penyakit.kadar_gula_darah_min && (float)pasien->kadar_gula_darah <= penyakit.kadar_gula_darah_max)) {
+            if (kondisiCocok && !((float)pasien->kadar_gula_darah >= penyakit.kadar_gula_darah_min && (float)pasien->kadar_gula_darah <= penyakit.kadar_gula_darah_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->berat_badan >= penyakit.berat_badan_min && pasien->berat_badan <= penyakit.berat_badan_max)) {
+            if (kondisiCocok && !(pasien->berat_badan >= penyakit.berat_badan_min && pasien->berat_badan <= penyakit.berat_badan_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->tinggi_badan >= penyakit.tinggi_badan_min && pasien->tinggi_badan <= penyakit.tinggi_badan_max)) {
+            if (kondisiCocok && !(pasien->tinggi_badan >= penyakit.tinggi_badan_min && pasien->tinggi_badan <= penyakit.tinggi_badan_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->kadar_kolesterol >= penyakit.kadar_kolesterol_min && pasien->kadar_kolesterol <= penyakit.kadar_kolesterol_max)) {
+            if (kondisiCocok && !(pasien->kadar_kolesterol >= penyakit.kadar_kolesterol_min && pasien->kadar_kolesterol <= penyakit.kadar_kolesterol_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok && !(pasien->trombosit >= penyakit.trombosit_min && pasien->trombosit <= penyakit.trombosit_max)) {
+            if (kondisiCocok && !(pasien->trombosit >= penyakit.trombosit_min && pasien->trombosit <= penyakit.trombosit_max))
+            {
                 kondisiCocok = FALSE;
             }
-            if (kondisiCocok) {
+            if (kondisiCocok)
+            {
                 strncpy(pasien->riwayat_penyakit, penyakit.nama_penyakit, sizeof(pasien->riwayat_penyakit) - 1);
                 pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
 
@@ -462,10 +488,11 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
                 break;
             }
         }
-        if (!terdiagnosis) {
+        if (!terdiagnosis)
+        {
             printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", penggunaPasien->username, penggunaPasien->id);
             strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
-        } 
+        }
     }
 }

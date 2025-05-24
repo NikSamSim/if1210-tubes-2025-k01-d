@@ -70,9 +70,9 @@ void copyStack(Stack *in, Stack *out);
 int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
-void push(Stack *s, const char *val);
-char *pop(Stack *s);
-char *peek(Stack *s);
+void push(Stack *s, Obat *val);
+Obat pop(Stack *s);
+Obat peek(Stack *s);
 void freeStack(Stack *s);
 
 void createLinkedListInt(LinkedListInt **L, int info);
@@ -141,5 +141,4 @@ void deleteAtListObat(ListObat *l, Obat *val, int idx);
 void freeListObat(ListObat *l);
 
 void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP);
-
 #endif
