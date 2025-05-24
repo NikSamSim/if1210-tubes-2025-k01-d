@@ -140,4 +140,6 @@ void insertLastListObat(ListObat *l, Obat *val);
 void deleteAtListObat(ListObat *l, Obat *val, int idx);
 void freeListObat(ListObat *l);
 
+void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP);
+
 #endif

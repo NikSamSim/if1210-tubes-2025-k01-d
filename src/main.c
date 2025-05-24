@@ -134,7 +134,11 @@ int main(int argc, char *argv[])
         {
             assignDokter(&d, &dd, &current_user, &status_login);
         }
-        // F11 - Diagnosis (Belum Ada)
+        // F11 - Diagnosis
+        else if (strcmp(perintah, "DIAGNOSIS") == 0)
+        {
+            diagnosisPasien(&current_user, &d, &dd, &dp, &dpy);
+        }
         // F12 - Ngobatin
         /*
         else if (strcmp(perintah, "NGOBATIN") == 0)
