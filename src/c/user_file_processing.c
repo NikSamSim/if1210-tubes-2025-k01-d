@@ -25,12 +25,6 @@ void makeFolder(const char *nama_folder)
 
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
 {
-    if (!doesFolderExist(nama_folder_buka))
-    {
-        printf("Folder '%s' tidak ditemukan.\n", nama_folder_buka);
-        return;
-    }
-
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_buka);
     FILE *file = fopen(path, "r");
@@ -40,10 +34,8 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         return;
     }
 
-    printf("Loading...\n");
-
     char buffer[1024];
-    fgets(buffer, sizeof(buffer), file);
+    fgets(buffer, sizeof(buffer), file); // skip header
 
     while (fgets(buffer, sizeof(buffer), file))
     {
@@ -58,7 +50,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         for (int k = 0;; k++)
         {
             char c = buffer[k];
-            if (c == ',' || c == '\n' || c == '\0')
+            if (c == ';' || c == '\n' || c == '\0') // <-- PEMISAH DIPERBARUI
             {
                 temp[j] = '\0';
 
@@ -70,8 +62,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                     strcpy(p.password, temp);
                 else if (substring == 4)
                     strcpy(p.role, temp);
-                else if (substring == 5)
-                    strcpy(p.riwayat_penyakit, temp);
                 else
                 {
                     if (strcmp(p.role, "pasien") == 0)
@@ -82,8 +72,14 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                             pas.data = malloc(sizeof(Pengguna));
                             *(pas.data) = p;
                             is_pasien = 1;
+
+                            createListObat(&pas.inventory);
+                            createStack(&pas.perut);
+                            pas.nyawa = 3;
                         }
-                        if (substring == 6)
+                        if (substring == 5)
+                            strcpy(pas.riwayat_penyakit, temp);
+                        else if (substring == 6)
                             pas.suhu_tubuh = atof(temp);
                         else if (substring == 7)
                             pas.tekanan_darah_sistolik = atoi(temp);
@@ -104,9 +100,12 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                         else if (substring == 15)
                             pas.kadar_kolesterol_ldl = atoi(temp);
                         else if (substring == 16)
+                        {
                             pas.trombosit = atoi(temp);
+                        }
                     }
                 }
+
                 substring++;
                 j = 0;
 
@@ -141,20 +140,8 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     fclose(file);
 }
 
-void saveUser(DatabasePengguna *db, DatabasePasien *dp)
+void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup)
 {
-    char nama_folder_tutup[MAX_CAPACITY];
-    printf("Masukkan nama folder: ");
-    scanf("%s", nama_folder_tutup);
-
-    printf("Saving...");
-
-    if (!doesFolderExist(nama_folder_tutup))
-    {
-        printf("Membuat folder data %s...\n", nama_folder_tutup);
-        makeFolder(nama_folder_tutup);
-    }
-
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_tutup);
     FILE *file = fopen(path, "w");
@@ -164,19 +151,19 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
         return;
     }
 
-    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
+    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;trombosit\n");
 
     int idx_pasien = 0;
-    int idx_doktor = 0;
 
     for (int i = 0; i < db->jumlah; i++)
     {
-        fprintf(file, "%d,%s,%s,%s,%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role, db->pengguna[i].riwayat_penyakit);
+        fprintf(file, "%d;%s;%s;%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role);
 
         if (strcmp(db->pengguna[i].role, "pasien") == 0)
         {
             Pasien pasien = dp->pasien[idx_pasien];
-            fprintf(file, ",%f,%d,%d,%d,%f,%d,%f,%d,%d,%d\n",
+            fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+                    pasien.riwayat_penyakit,
                     pasien.suhu_tubuh,
                     pasien.tekanan_darah_sistolik,
                     pasien.tekanan_darah_diastolik,
@@ -192,10 +179,10 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp)
         }
         else
         {
-            fprintf(file, ", , , , , , , , , , \n");
+            fprintf(file, ";;;;;;;;;;;;\n");
         }
     }
-    printf("Berhasil menyimpan data di folder data %s!", nama_folder_tutup);
+    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
 
     fclose(file);
 }

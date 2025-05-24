@@ -1,44 +1,63 @@
-
 #ifndef ADT_H
 #define ADT_H
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_USER 100
+#define IDX_UNDEFF -1
+
 #define MAX_CAPACITY 100
+#define MAX_STRING 50
+#define MAX_USER 100
 #define MAX_SIZE 51
+#define MAX_ANTRIAN 100
+#define MAX_STACK 100
+#define MAX_MAP 100
+#define MAX_LIST 100
 
-typedef enum
-{
-    L,
-    REGISTER,
-    LOGOUT,
-    LOGIN,
-    HELP,
-    LIHAT_DENAH,
-    LIHAT_USER,
-    CARI_USER,
-    CARI_PASIEN,
-    LIHAT_SEMUA_ANTRIAN,
-    TAMBAH_DOKTER,
-    ASSIGN_DOKTER,
-    DIAGNOSIS,
-    NGOBATIN,
-    PULANGDOK,
-    DAFTAR_CHECKUP,
-    ANTRIAN,
-    MINUM_OBAT,
-    PENAWAR,
-    EXIT
-} perintah;
+#define IdxTop(s) (s).idx_top
+#define DataTop(s) (s).data[(s).idx_top]
 
-typedef enum
+typedef int address;
+
+typedef struct
 {
-    MANAGER,
-    DOKTER,
-    PASIEN
-} role;
+    int id;
+    char nama[100];
+} Obat;
+
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} ListObat;
+
+typedef struct
+{
+    char **data;
+    int nEff;
+    int capacity;
+} List;
+
+typedef struct LinkedListInt
+{
+    int infoint;
+    struct LinkedListInt *next;
+} LinkedListInt;
+
+typedef struct
+{
+    LinkedListInt *idxHead;
+    LinkedListInt *idxTail;
+    int size;
+} Queue;
+
+typedef struct
+{
+    Obat *data[MAX_STACK];
+    int idx_top;
+} Stack;
 
 typedef struct
 {
@@ -46,7 +65,6 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
-    char riwayat_penyakit[50];
 } Pengguna;
 
 typedef struct
@@ -58,7 +76,15 @@ typedef struct
 
 typedef struct
 {
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
+
+typedef struct
+{
     Pengguna *data;
+    char riwayat_penyakit[50];
     float suhu_tubuh;
     int tekanan_darah_sistolik;
     int tekanan_darah_diastolik;
@@ -70,7 +96,55 @@ typedef struct
     int kadar_kolesterol;
     int kadar_kolesterol_ldl;
     int trombosit;
+    Stack perut;
+    ListObat inventory;
+    int nyawa;
 } Pasien;
+
+typedef struct
+{
+    int id_penyakit;
+    char nama_penyakit[50];
+    float suhu_tubuh_min;
+    float suhu_tubuh_max;
+    int tekanan_darah_sistolik_min;
+    int tekanan_darah_sistolik_max;
+    int tekanan_darah_diastolik_min;
+    int tekanan_darah_diastolik_max;
+    int detak_jantung_min;
+    int detak_jantung_max;
+    float saturasi_oksigen_min;
+    float saturasi_oksigen_max;
+    float kadar_gula_darah_min;
+    float kadar_gula_darah_max;
+    float berat_badan_min;
+    float berat_badan_max;
+    int tinggi_badan_min;
+    int tinggi_badan_max;
+    int kadar_kolesterol_min;
+    int kadar_kolesterol_max;
+    int trombosit_min;
+    int trombosit_max;
+} Penyakit;
+
+typedef struct
+{
+    Penyakit *data;
+    int jumlah;
+    int kapasitas;
+} DatabasePenyakit;
+
+typedef struct
+{
+    int id_penyakit;
+    ListObat list_obat;
+} MapEntry;
+
+typedef struct
+{
+    MapEntry data[MAX_MAP];
+    int nEff;
+} MapObatPenyakit;
 
 typedef struct
 {
@@ -100,8 +174,11 @@ typedef struct adt
 typedef struct
 {
     Pengguna *dokter;
-    int id_pasien[MAX_CAPACITY];
+    // int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
+    int jumlah_antrian;
+    Queue antrian;
+    Queue pasien;
 } Ruangan;
 
 typedef struct
@@ -109,7 +186,7 @@ typedef struct
     int baris;
     int kolom;
     int kapasitas_ruangan;
+    int kapasitas_antrian;
     Ruangan **grid;
 } Denah;
-
 #endif
