@@ -5,6 +5,13 @@
 #include "header/adt.h"
 #include "header/boolean.h"
 
+void clearInputBuffer()
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+        ;
+}
+
 int main(int argc, char *argv[])
 {
     // Input Folder Buka
@@ -48,18 +55,35 @@ int main(int argc, char *argv[])
 
     // D03 - Load
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
+    printf("\n");
 
-    // Welcome Page
-    welcomePage();
-    perintahPage();
+    boolean first_time = TRUE;
 
     // Masukan Perintah
     char perintah[20];
-    printf(">>> ");
-    scanf("%s", perintah);
 
-    while (strcmp(perintah, "EXIT") != 0)
+    while (1)
     {
+        clearScreen();
+        if (first_time)
+            nimonsHi();
+
+        nimonsHospital();
+
+        if (!status_login)
+            fiturBelumLogin();
+        else if (strcmp(current_user.role, "pasien") == 0)
+            fiturPasien();
+        else if (strcmp(current_user.role, "dokter") == 0)
+            fiturDokter();
+        else if (strcmp(current_user.role, "manager") == 0)
+            fiturManager();
+
+        perintahPage();
+        printf(">>> ");
+        fgets(perintah, sizeof(perintah), stdin);
+        perintah[strcspn(perintah, "\n")] = 0;
+
         // FO1 - Login
         if (strcmp(perintah, "LOGIN") == 0)
         {
@@ -150,7 +174,13 @@ int main(int argc, char *argv[])
             pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
         }
         // F14 - Daftar Check-Up (Belum Ada)
+        else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
+        {
+        }
         // F15 - Antrian Saya! (Belum Ada)
+        else if (strcmp(perintah, "ANTRIAN") == 0)
+        {
+        }
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
@@ -166,23 +196,43 @@ int main(int argc, char *argv[])
         {
             saveFiles(&db, &dp, &dpy, &dob, &dbOP);
         }
+        // F18 - Exit
+        else if (strcmp(perintah, "EXIT") == 0)
+        {
+            break;
+        }
         else
         {
             printf("Perintah tidak dikenali.\n");
         }
 
-        printf("\n>>> ");
-        scanf("%s", perintah);
+        if (first_time && strcmp(perintah, "HELP") != 0)
+        {
+            clearInputBuffer();
+            first_time = FALSE;
+        }
+
+        printf("\nTekan ENTER untuk melanjutkan...");
+        while (getchar() != '\n')
+            ;
     }
 
-    // F18 - Exit
+    clearScreen();
+    nimonsHospital();
     keluarProgram(&db, &dp, &dpy, &dob, &dbOP, &status_login);
+    clearScreen();
+    thankYou();
+    nimonsBye();
 
-    // freeDatabase
+    freeDatabaseDokter(&dd);
+    freeDatabasePasien(&dp);
+    freeDatabasePengguna(&db);
+
     freeDatabasePengguna(&db);
     freeDatabasePasien(&dp);
     freeDatabaseDokter(&dd);
     freeDatabaseObat(&dob);
     freeDatabasePenyakit(&dpy);
+
     return 0;
 }
