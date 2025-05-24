@@ -46,7 +46,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
 
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void lihatAkun(Pengguna *current_user, boolean *status_login);
-void registerPasien(DatabasePengguna *db, boolean *status_login);
+void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login);
@@ -61,6 +61,7 @@ int hitungDokter(DatabaseDokter *dd);
 int hitungPasien(DatabasePasien *dp);
 
 int searchPasien(DatabasePasien *dp, const char *username);
+void printPasien(DatabasePasien *dp);
 
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
 void keluarProgram(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, MapObatPenyakit *dbOP, boolean *status);

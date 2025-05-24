@@ -71,7 +71,7 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
     }
 }
 
-void registerPasien(DatabasePengguna *db, boolean *status_login)
+void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login)
 {
     if (*status_login == FALSE)
     {
@@ -96,7 +96,15 @@ void registerPasien(DatabasePengguna *db, boolean *status_login)
             strcpy(pengguna_baru.role, "pasien");
 
             addNewUser(db, pengguna_baru);
-            printf("Pasien %s berhasil ditambahkan!\n", username);
+
+            Pengguna *pengguna_ptr = &db->pengguna[db->jumlah - 1];
+            Pasien pasien_baru;
+            pasien_baru.data = pengguna_ptr;
+            createStack(&pasien_baru.perut);
+            createListObat(&pasien_baru.inventory);
+            strcpy(pasien_baru.riwayat_penyakit, "");
+
+            addNewPasien(dp, pasien_baru);
         }
     }
     else

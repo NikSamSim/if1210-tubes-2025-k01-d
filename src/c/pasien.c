@@ -39,6 +39,14 @@ int searchPasien(DatabasePasien *dp, const char *username)
     return -1;
 }
 
+void printPasien(DatabasePasien *dp)
+{
+    for (int i = 0; i < dp->jumlah; i++)
+    {
+        printf("%s\n", dp->pasien[i].data->username);
+    }
+}
+
 void deletePasien(DatabasePasien *dp, int idx)
 {
     for (int i = idx; i < dp->jumlah - 1; i++)
@@ -183,7 +191,7 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
     if (idx == -1)
     {
-        printf("Data pasien milik pengguna tidak ditemukan.\n");
+        printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
     }
     Pasien *current_pasien = &dp->pasien[idx];
@@ -192,7 +200,7 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
     if (strlen(current_pasien->riwayat_penyakit) == 0)
     {
-        printf("\nAnda tidak terdiagnosis penyakit apapun!\n");
+        printf("\nAnda belum terdiagnosis penyakit apapun!\n");
         return;
     }
 

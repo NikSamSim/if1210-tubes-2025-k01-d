@@ -94,7 +94,7 @@ int main(int argc, char *argv[])
         // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)
         {
-            registerPasien(&db, &status_login);
+            registerPasien(&db, &dp, &status_login);
         }
         // F03 - Logout
         else if (strcmp(perintah, "LOGOUT") == 0)
