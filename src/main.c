@@ -140,12 +140,10 @@ int main(int argc, char *argv[])
             diagnosisPasien(&current_user, &d, &dd, &dp, &dpy);
         }
         // F12 - Ngobatin
-        /*
         else if (strcmp(perintah, "NGOBATIN") == 0)
         {
             ngobatin(&current_user, &d, dd, &dpy, &dp, &dbOP);
         }
-            */
         // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
