@@ -27,9 +27,10 @@ typedef struct
     int capacity;
 } List;
 
-typedef struct LinkedListInt {
-    int infoint;                   
-    struct LinkedListInt *next; 
+typedef struct LinkedListInt
+{
+    int infoint;
+    struct LinkedListInt *next;
 } LinkedListInt;
 
 typedef struct
@@ -95,7 +96,7 @@ typedef struct
     int kadar_kolesterol_ldl;
     int trombosit;
     Stack perut;
-    List inventory;
+    ListObat inventory;
     int nyawa;
 } Pasien;
 
@@ -172,7 +173,7 @@ typedef struct adt
 typedef struct
 {
     Pengguna *dokter;
-    //int id_pasien[MAX_CAPACITY];
+    // int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
     int jumlah_antrian;
     Queue antrian;
