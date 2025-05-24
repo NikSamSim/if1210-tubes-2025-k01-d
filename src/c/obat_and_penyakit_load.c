@@ -268,7 +268,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
     {
         if (isHeader)
         {
-            isHeader = 0; // skip baris header
+            isHeader = 0;
             continue;
         }
 
@@ -285,12 +285,16 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
             }
             else if (line[i] == ';')
             {
-                fields[fieldIndex++] = currentNumber;
+                if (fieldIndex < 3)
+                {
+                    fields[fieldIndex++] = currentNumber;
+                }
                 currentNumber = 0;
             }
             i++;
         }
-        fields[fieldIndex] = currentNumber; // angka terakhir
+        if (fieldIndex < 3)
+            fields[fieldIndex] = currentNumber;
 
         int obat_id = fields[0];
         int penyakit_id = fields[1];
@@ -302,22 +306,31 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
         if (idx == -1)
         {
             idx = dbOP->nEff;
+            if (idx >= MAX_MAP)
+            {
+                printf("MapObatPenyakit penuh!\n");
+                break;
+            }
             dbOP->data[idx].id_penyakit = penyakit_id;
-            dbOP->data[idx].list_obat.jumlah = 0;
+            createListObat(&dbOP->data[idx].list_obat);
             dbOP->nEff++;
         }
 
         ListObat *list = &dbOP->data[idx].list_obat;
-        int insertIdx = list->jumlah;
 
-        // Sisipkan berdasarkan urutan_minum agar list terurut
-        while (insertIdx > 0 && urutan_minum < insertIdx + 1)
+        if (list->jumlah == 0)
         {
-            list->data[insertIdx] = list->data[insertIdx - 1];
-            insertIdx--;
+            insertLastListObat(list, &obat);
         }
-        list->data[insertIdx] = obat;
-        list->jumlah++;
+        else
+        {
+            int insertPos = urutan_minum - 1;
+
+            if (insertPos > list->jumlah)
+                insertPos = list->jumlah;
+
+            insertAtListObat(list, &obat, insertPos);
+        }
     }
 
     fclose(fp);
@@ -386,10 +399,16 @@ void initDatabasePenyakit(DatabasePenyakit *db)
     db->kapasitas = MAX_CAPACITY;
 }
 
-void initMapObatPenyakit(MapObatPenyakit *map)
+void initMapObatPenyakit(MapObatPenyakit *m)
 {
-    map->nEff = 0;
-    // Optional: memset(map->data, 0, sizeof(map->data));
+    m->nEff = 0;
+    for (int i = 0; i < MAX_MAP; i++)
+    {
+        m->data[i].id_penyakit = IDX_UNDEFF;
+        m->data[i].list_obat.data = (Obat *)malloc(sizeof(Obat) * MAX_LIST);
+        m->data[i].list_obat.jumlah = 0;
+        m->data[i].list_obat.kapasitas = MAX_LIST;
+    }
 }
 
 void freeDatabaseObat(DatabaseObat *db)

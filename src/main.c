@@ -40,14 +40,15 @@ int main(int argc, char *argv[])
     // Inisialisasi Database Awal
     initDatabaseObat(&dob);
     initDatabasePenyakit(&dpy);
-    initMapObatPenyakit(&dbOP);
+
+    // initMapObatPenyakit(&dbOP);
     createDatabaseUser(&db);
     createDatabasePasien(&dp);
     createDatabaseDokter(&dd);
 
     // D03 - Load
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
-    
+
     // Welcome Page
     welcomePage();
     perintahPage();
@@ -58,7 +59,7 @@ int main(int argc, char *argv[])
     scanf("%s", perintah);
 
     while (strcmp(perintah, "EXIT") != 0)
-    {   
+    {
         // FO1 - Login
         if (strcmp(perintah, "LOGIN") == 0)
         {
@@ -104,7 +105,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
-            lihatDokter(&db, current_user) ;
+            lihatDokter(&db, current_user);
         }
         // F08 - Cari User
         else if (strcmp(perintah, "CARI_USER") == 0)
@@ -135,10 +136,12 @@ int main(int argc, char *argv[])
         }
         // F11 - Diagnosis (Belum Ada)
         // F12 - Ngobatin
-        else if(strcmp(perintah, "NGOBATIN") == 0)
+        /*
+        else if (strcmp(perintah, "NGOBATIN") == 0)
         {
-            ngobatin(&current_user, &d, dd, dpy, &dp, dbOP);
+            ngobatin(&current_user, &d, dd, &dpy, &dp, &dbOP);
         }
+            */
         // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {

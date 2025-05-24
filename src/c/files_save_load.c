@@ -12,12 +12,14 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabaseP
         printf("Folder '%s' tidak ditemukan.\n", nama_folder_buka);
         return;
     }
-
+    printf("Loading...\n");
     loadUser(nama_folder_buka, db, dp, dd, manager);
     loadObat(nama_folder_buka, dob);
     loadPenyakit(nama_folder_buka, dpy);
     loadObatPenyakit(nama_folder_buka, dob, m);
     muatDenahDariConfig(nama_folder_buka, d, dd, db);
+
+    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
 }
 
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP)

@@ -22,7 +22,7 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
-void printDokter(DatabaseDokter *dd);
+void printDokter(Denah *d, DatabaseDokter *dd);
 
 int doesFolderExist(const char *nama_folder);
 void makeFolder(const char *nama_folder);
@@ -111,6 +111,8 @@ void loadObat(const char *folder_name, DatabaseObat *db);
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db);
 void printObat(DatabaseObat db);
 void printPenyakit(DatabasePenyakit db);
+int searchIndeksPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit);
+int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int id);
 void initDatabaseObat(DatabaseObat *db);
 void initDatabasePenyakit(DatabasePenyakit *db);
 void freeDatabasePenyakit(DatabasePenyakit *db);
@@ -129,5 +131,13 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
-void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit dbP, DatabasePasien *dp, MapObatPenyakit dbOP);
+void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m);
+
+void createListObat(ListObat *l);
+boolean isIdxListObatValid(ListObat *l, int idx);
+void insertAtListObat(ListObat *l, Obat *val, int idx);
+void insertLastListObat(ListObat *l, Obat *val);
+void deleteAtListObat(ListObat *l, Obat *val, int idx);
+void freeListObat(ListObat *l);
+
 #endif

@@ -198,12 +198,15 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
     }
 }
 
-void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit dbP, DatabasePasien *dp, MapObatPenyakit dbOP){
-    if(strcmp(current_user->role, "dokter") == 0){
+void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m)
+{
+    if (strcmp(current_user->role, "dokter") == 0)
+    {
         printf("Dokter sedang mengobati pasien!\n");
 
         // 1. Check if the current user is a doctor
-        if (strcmp(current_user->role, "dokter") != 0) {
+        if (strcmp(current_user->role, "dokter") != 0)
+        {
             printf("Akses ditolak: Anda bukan dokter.\n");
             printf("Kembali ke menu utama\n");
             return;
@@ -215,14 +218,17 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 
         // Find the doctor's specific 'Dokter' struct to get their room ID
         Dokter *dokterInfo = NULL;
-        for (int i = 0; i < dd.jumlah; i++) {
-            if (dd.dokter[i].data->id == current_user->id) {
+        for (int i = 0; i < dd.jumlah; i++)
+        {
+            if (dd.dokter[i].data->id == current_user->id)
+            {
                 dokterInfo = &dd.dokter[i];
                 break;
             }
         }
 
-        if (dokterInfo == NULL) {
+        if (dokterInfo == NULL)
+        {
             printf("Error: Data dokter tidak ditemukan.\n");
             printf("Kembali ke menu utama\n");
             return;
@@ -230,21 +236,26 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 
         // Now find the room in the denah grid using the room ID from  dokterInfo
         int foundRoom = 0;
-        for (int r = 0; r < denahRumahSakit->baris; r++) {
-            for (int c = 0; c < denahRumahSakit->kolom; c++) {
+        for (int r = 0; r < denahRumahSakit->baris; r++)
+        {
+            for (int c = 0; c < denahRumahSakit->kolom; c++)
+            {
                 // Check if this room has a doctor assigned and if it's the current doctor
-                if (denahRumahSakit->grid[r][c].dokter != NULL && 
-                    denahRumahSakit->grid[r][c].dokter->id ==   current_user->id) { 
+                if (denahRumahSakit->grid[r][c].dokter != NULL &&
+                    denahRumahSakit->grid[r][c].dokter->id == current_user->id)
+                {
                     doctorRoomRow = r;
                     doctorRoomCol = c;
                     foundRoom = 1;
                     break;
                 }
             }
-            if (foundRoom) break;
+            if (foundRoom)
+                break;
         }
 
-        if (!foundRoom) {
+        if (!foundRoom)
+        {
             printf("Dokter tidak berada di ruangan manapun.\n");
             printf("Kembali ke menu utama\n");
             return;
@@ -253,7 +264,8 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         Ruangan *currentRoom = &denahRumahSakit->grid[doctorRoomRow][doctorRoomCol];
 
         // 3. Treat patients in the 'pasien' queue
-        if (isQueueEmpty(&currentRoom->pasien)) {
+        if (isQueueEmpty(&currentRoom->pasien))
+        {
             printf("Tidak ada pasien yang sedang diobati di ruangan ini.\n");
             printf("Kembali ke menu utama\n");
             return;
@@ -261,42 +273,45 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 
         // Get the patient at the front of the 'pasien' queue
         int patientId = currentRoom->pasien.idxHead->infoint;
-        Pasien *patientdata ;
+        Pasien *patientdata;
 
-
-        if(patientId != IDX_UNDEFF){
-            for(int i = 0 ; i < dp->jumlah ; i++){
-                if(dp->pasien[i].data->id == patientId){
-                    patientdata = &dp->pasien[i] ;
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username) ;
+        if (patientId != IDX_UNDEFF)
+        {
+            for (int i = 0; i < dp->jumlah; i++)
+            {
+                if (dp->pasien[i].data->id == patientId)
+                {
+                    patientdata = &dp->pasien[i];
+                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
                 }
             }
         }
-        int id_penyakit = 0 ; char namaPenyakit[100] ;
-        for(int i = 0 ; i < dbP.jumlah ; i++){
-            if(strcmp(dbP.data[i].nama_penyakit,patientdata->riwayat_penyakit) ==0){
-                id_penyakit = dbP.data[i].id_penyakit ;
-                strcpy(namaPenyakit, dbP.data[i].nama_penyakit) ;
-                break;
-            }
-        }
-        for(int i = 0 ; i < dbOP.nEff ; i++){
-            if(dbOP.data[i].id_penyakit == id_penyakit){
-                printf("Pasien memiliki penyakit %s\n", namaPenyakit) ;
-                printf("Obat yang harus diberikan:\n") ;
-                for(int j = 0 ; j <dbOP.data[i].list_obat.jumlah ; j++){
-                    printf("%d. %s\n", j+1, dbOP.data[i].list_obat.data[j].nama) ;
-                }
-                break ;
-            }
-        }
 
-    } else{
-        printf("Anda tidak memiliki akses terhadap fitur ini!\n") ;
+        int indeks_penyakit = searchIndeksPenyakit(dpy, patientdata->riwayat_penyakit);
+        if (indeks_penyakit != IDX_UNDEFF)
+        {
+            char namaPenyakit[100];
+            strcpy(namaPenyakit, dpy->data[indeks_penyakit].nama_penyakit);
+            int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
+            if (indeks_penyakit_map != IDX_UNDEFF)
+            {
+                printf("Pasien memiliki penyakit %s\n", namaPenyakit);
+                printf("Obat yang harus diberikan:\n");
+                for (int j = 0; j < m->data[indeks_penyakit_map].list_obat.jumlah; j++)
+                {
+                    printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
+                }
+                patientdata->inventory = m->data[indeks_penyakit_map].list_obat;
+            }
+        }
+    }
+    else
+    {
+        printf("Anda tidak memiliki akses terhadap fitur ini!\n");
     }
 }
 
-void printDokter(DatabaseDokter *dd)
+void printDokter(Denah *d, DatabaseDokter *dd)
 {
     printf("+----------------------+----------+\n");
     printf("| %-20s | %-8s |\n", "Username", "Ruangan");
@@ -311,7 +326,7 @@ void printDokter(DatabaseDokter *dd)
         }
         else
         {
-            printf("| %-20s | %-8d |\n", dd->dokter[i].data->username, ruang);
+            printf("| %-20s | %s |\n", dd->dokter[i].data->username, ruanganDokterStr(d, dd, i));
         }
     }
 

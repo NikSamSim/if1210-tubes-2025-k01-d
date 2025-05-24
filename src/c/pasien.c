@@ -74,7 +74,7 @@ void freeRiwayatPenyakit(Pasien *p)
     p->riwayat_penyakit[0] = '\0';
 }
 
-int cariIdPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit)
+int searchIndeksPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit)
 {
     for (int i = 0; i < dpy->jumlah; i++)
     {
@@ -86,11 +86,11 @@ int cariIdPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit)
     return IDX_UNDEFF;
 }
 
-int cariIndeksPenyakitdiMap(MapObatPenyakit *m, int id)
+int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int idx)
 {
     for (int i = 0; i < m->nEff; i++)
     {
-        if (m->data[i].id_penyakit == id)
+        if (m->data[i].id_penyakit == idx)
         {
             return i;
         }
@@ -139,14 +139,14 @@ void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_
 
     Pasien *pasien = &dp->pasien[found];
 
-    if (pasien->inventory.nEff == 0)
+    if (pasien->inventory.jumlah == 0)
     {
         printf("Inventory kosong!\n");
         return;
     }
 
     printf("Isi inventory:\n");
-    for (int i = 0; i < pasien->inventory.nEff; i++)
+    for (int i = 0; i < pasien->inventory.jumlah; i++)
     {
         if (i > 0)
             printf(" -> ");
@@ -211,8 +211,8 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
     scanf("%d", &x);
     x--;
 
-    int indeks_penyakit = cariIdPenyakit(dpy, current_pasien->riwayat_penyakit);
-    int indeks_penyakit_map = cariIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
+    int indeks_penyakit = searchIndeksPenyakit(dpy, current_pasien->riwayat_penyakit);
+    int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
     ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
 
     char nama_obat_diminum[MAX_STRING];
@@ -314,7 +314,7 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
     Pasien *current_pasien = &dp->pasien[indeks_pasien];
 
-    if ((strlen(current_pasien->riwayat_penyakit) == 0) || (lengthStack(&current_pasien->perut) == 0 && current_pasien->inventory.nEff == 0))
+    if ((strlen(current_pasien->riwayat_penyakit) == 0) || (lengthStack(&current_pasien->perut) == 0 && current_pasien->inventory.jumlah == 0))
     {
         printf("\nKamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
         return;
@@ -322,14 +322,14 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
     printf("\nDokter sedang memeriksa keadaanmu... \n\n");
 
-    if (current_pasien->inventory.nEff > 0)
+    if (current_pasien->inventory.jumlah > 0)
     {
         printf("Masih ada obat yang belum kamu habiskan, minum semuanya dulu yukk!\n");
         return;
     }
 
-    int indeks_penyakit = cariIdPenyakit(dpy, current_pasien->riwayat_penyakit);
-    int indeks_penyakit_map = cariIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
+    int indeks_penyakit = searchIndeksPenyakit(dpy, current_pasien->riwayat_penyakit);
+    int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
 
     ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
     int length = lengthStack(&current_pasien->perut);

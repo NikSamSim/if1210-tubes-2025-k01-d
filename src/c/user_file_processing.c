@@ -34,8 +34,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         return;
     }
 
-    printf("Loading...\n");
-
     char buffer[1024];
     fgets(buffer, sizeof(buffer), file); // skip header
 
@@ -75,7 +73,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                             *(pas.data) = p;
                             is_pasien = 1;
 
-                            createList(&pas.inventory);
+                            createListObat(&pas.inventory);
                             createStack(&pas.perut);
                             pas.nyawa = 3;
                         }
@@ -139,7 +137,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         }
     }
 
-    printf("Selamat datang kembali di Rumah Sakit Nimons!");
     fclose(file);
 }
 
