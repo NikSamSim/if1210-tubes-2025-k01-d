@@ -36,7 +36,8 @@ void lihatAkun(Pengguna *current_user, boolean *status_login);
 void registerPasien(DatabasePengguna *db, boolean *status_login);
 void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
 void lihatDenah(Denah, boolean *status_login);
-void lihatDetailRuangan(Denah d, DatabasePengguna db, const char *kode, boolean *status_pengguna);
+void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login);
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user);
 
 void help(Pengguna *current_user,
           Manager *mgr,
@@ -99,8 +100,8 @@ int dequeue(Queue *q);
 int indexofQueue(Queue *q, int value);
 
 void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
-void lihatPasien(DatabasePengguna *db, DatabasePasien *dp);
-void lihatDokter(DatabasePengguna *db);
+void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user);
+void lihatDokter(DatabasePengguna *db, Pengguna current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void cariPasien(DatabasePasien *dp, Pengguna *current_user);
@@ -128,4 +129,5 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
+void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit dbP, DatabasePasien *dp, MapObatPenyakit dbOP);
 #endif

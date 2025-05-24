@@ -99,7 +99,7 @@ int ruanganDokter(DatabaseDokter *dd, int i)
 
 char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i)
 {
-    static char ruanganStr[10];
+    static char ruanganStr[20];
     int ruang = ruanganDokter(dd, i);
     if (ruang == -1)
     {
@@ -195,6 +195,104 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
                 }
             }
         }
+    }
+}
+
+void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit dbP, DatabasePasien *dp, MapObatPenyakit dbOP){
+    if(strcmp(current_user->role, "dokter") == 0){
+        printf("Dokter sedang mengobati pasien!\n");
+
+        // 1. Check if the current user is a doctor
+        if (strcmp(current_user->role, "dokter") != 0) {
+            printf("Akses ditolak: Anda bukan dokter.\n");
+            printf("Kembali ke menu utama\n");
+            return;
+        }
+
+        // 2. Find the room where the doctor is located
+        int doctorRoomRow = -1;
+        int doctorRoomCol = -1;
+
+        // Find the doctor's specific 'Dokter' struct to get their room ID
+        Dokter *dokterInfo = NULL;
+        for (int i = 0; i < dd.jumlah; i++) {
+            if (dd.dokter[i].data->id == current_user->id) {
+                dokterInfo = &dd.dokter[i];
+                break;
+            }
+        }
+
+        if (dokterInfo == NULL) {
+            printf("Error: Data dokter tidak ditemukan.\n");
+            printf("Kembali ke menu utama\n");
+            return;
+        }
+
+        // Now find the room in the denah grid using the room ID from  dokterInfo
+        int foundRoom = 0;
+        for (int r = 0; r < denahRumahSakit->baris; r++) {
+            for (int c = 0; c < denahRumahSakit->kolom; c++) {
+                // Check if this room has a doctor assigned and if it's the current doctor
+                if (denahRumahSakit->grid[r][c].dokter != NULL && 
+                    denahRumahSakit->grid[r][c].dokter->id ==   current_user->id) { 
+                    doctorRoomRow = r;
+                    doctorRoomCol = c;
+                    foundRoom = 1;
+                    break;
+                }
+            }
+            if (foundRoom) break;
+        }
+
+        if (!foundRoom) {
+            printf("Dokter tidak berada di ruangan manapun.\n");
+            printf("Kembali ke menu utama\n");
+            return;
+        }
+
+        Ruangan *currentRoom = &denahRumahSakit->grid[doctorRoomRow][doctorRoomCol];
+
+        // 3. Treat patients in the 'pasien' queue
+        if (isQueueEmpty(&currentRoom->pasien)) {
+            printf("Tidak ada pasien yang sedang diobati di ruangan ini.\n");
+            printf("Kembali ke menu utama\n");
+            return;
+        }
+
+        // Get the patient at the front of the 'pasien' queue
+        int patientId = currentRoom->pasien.idxHead->infoint;
+        Pasien *patientdata ;
+
+
+        if(patientId != IDX_UNDEFF){
+            for(int i = 0 ; i < dp->jumlah ; i++){
+                if(dp->pasien[i].data->id == patientId){
+                    patientdata = &dp->pasien[i] ;
+                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username) ;
+                }
+            }
+        }
+        int id_penyakit = 0 ; char namaPenyakit[100] ;
+        for(int i = 0 ; i < dbP.jumlah ; i++){
+            if(strcmp(dbP.data[i].nama_penyakit,patientdata->riwayat_penyakit) ==0){
+                id_penyakit = dbP.data[i].id_penyakit ;
+                strcpy(namaPenyakit, dbP.data[i].nama_penyakit) ;
+                break;
+            }
+        }
+        for(int i = 0 ; i < dbOP.nEff ; i++){
+            if(dbOP.data[i].id_penyakit == id_penyakit){
+                printf("Pasien memiliki penyakit %s\n", namaPenyakit) ;
+                printf("Obat yang harus diberikan:\n") ;
+                for(int j = 0 ; j <dbOP.data[i].list_obat.jumlah ; j++){
+                    printf("%d. %s\n", j+1, dbOP.data[i].list_obat.data[j].nama) ;
+                }
+                break ;
+            }
+        }
+
+    } else{
+        printf("Anda tidak memiliki akses terhadap fitur ini!\n") ;
     }
 }
 

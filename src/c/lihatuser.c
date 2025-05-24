@@ -159,8 +159,12 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
     }
 }
 
-void lihatPasien(DatabasePengguna *db, DatabasePasien *dp)
+void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user)
 {
+    if(strcmp(current_user.role, "manager") != 0){
+        printf("Fitur ini hanya dapat diakses oleh Manager.\n") ;
+        return ;
+    }
     int mode;
     int order;
     int i;
@@ -202,8 +206,12 @@ void lihatPasien(DatabasePengguna *db, DatabasePasien *dp)
     }
 }
 
-void lihatDokter(DatabasePengguna *db)
+void lihatDokter(DatabasePengguna *db, Pengguna current_user)
 {
+    if(strcmp(current_user.role, "manager") != 0){
+        printf("Fitur ini hanya dapat diakses oleh Manager.\n") ;
+        return ;
+    }
     int mode;
     int order;
     int i;
