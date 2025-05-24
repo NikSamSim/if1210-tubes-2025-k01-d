@@ -8,8 +8,17 @@
 
 #define MAX_PENYAKIT 100
 
-void welcomePage();
+// INTERFACE
+void clearScreen();
+void nimonsHi();
+void nimonsHospital();
 void perintahPage();
+void nimonsBye();
+void thankYou();
+void fiturBelumLogin();
+void fiturPasien();
+void fiturDokter();
+void fiturManager();
 
 void createDatabaseUser(DatabasePengguna *db);
 void addNewUser(DatabasePengguna *db, Pengguna p);
