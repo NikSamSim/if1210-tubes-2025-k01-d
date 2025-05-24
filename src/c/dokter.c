@@ -260,22 +260,15 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         }
 
         // Get the patient at the front of the 'pasien' queue
-        int patientId = dequeue(&currentRoom->pasien);
-        currentRoom->jumlah_pasien--;
+        int patientId = currentRoom->pasien.idxHead->infoint;
         Pasien *patientdata ;
-        if(!(isQueueEmpty(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian))){
-            enqueue(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien, denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian.idxHead->infoint);
-            dequeue(&denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian) ;
-            denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].pasien.size++;
-            denahRumahSakit->grid[doctorRoomRow][doctorRoomCol].antrian.size-- ;
-        }
 
 
         if(patientId != IDX_UNDEFF){
             for(int i = 0 ; i < dp->jumlah ; i++){
                 if(dp->pasien[i].data->id == patientId){
                     patientdata = &dp->pasien[i] ;
-                    printf("nama : %s\n", dp->pasien[i].data->username) ;
+                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username) ;
                 }
             }
         }
