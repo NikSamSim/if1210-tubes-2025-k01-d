@@ -64,9 +64,11 @@ int main(int argc, char *argv[])
 
     while (1)
     {
-        clearScreen();
         if (first_time)
+        {
             nimonsHi();
+            first_time = FALSE;
+        }
 
         nimonsHospital();
 
@@ -209,12 +211,12 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") == 0)
         {
             clearInputBuffer();
-            first_time = FALSE;
         }
 
         printf("\nTekan ENTER untuk melanjutkan...");
         while (getchar() != '\n')
             ;
+        clearScreen();
     }
 
     clearScreen();

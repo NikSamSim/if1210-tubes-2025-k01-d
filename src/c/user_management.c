@@ -238,7 +238,7 @@ void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp)
 
             if (p != NULL)
             {
-                printf("%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+                printf("%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d\n",
                        user.id, user.username, user.password, user.role,
                        p->riwayat_penyakit,
                        p->suhu_tubuh,
@@ -250,7 +250,6 @@ void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp)
                        p->berat_badan,
                        p->tinggi_badan,
                        p->kadar_kolesterol,
-                       p->kadar_kolesterol_ldl,
                        p->trombosit);
             }
         }

@@ -13,6 +13,7 @@ void clearScreen();
 void nimonsHi();
 void nimonsHospital();
 void perintahPage();
+void nimonsLove();
 void nimonsBye();
 void thankYou();
 void fiturBelumLogin();

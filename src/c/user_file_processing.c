@@ -98,8 +98,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
                         else if (substring == 14)
                             pas.kadar_kolesterol = atoi(temp);
                         else if (substring == 15)
-                            pas.kadar_kolesterol_ldl = atoi(temp);
-                        else if (substring == 16)
                         {
                             pas.trombosit = atoi(temp);
                         }
@@ -151,7 +149,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         return;
     }
 
-    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;trombosit\n");
+    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit\n");
 
     int idx_pasien = 0;
 
@@ -162,7 +160,7 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
         if (strcmp(db->pengguna[i].role, "pasien") == 0)
         {
             Pasien pasien = dp->pasien[idx_pasien];
-            fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d\n",
+            fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d\n",
                     pasien.riwayat_penyakit,
                     pasien.suhu_tubuh,
                     pasien.tekanan_darah_sistolik,
@@ -173,7 +171,6 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
                     pasien.berat_badan,
                     pasien.tinggi_badan,
                     pasien.kadar_kolesterol,
-                    pasien.kadar_kolesterol_ldl,
                     pasien.trombosit);
             idx_pasien++;
         }
