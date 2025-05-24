@@ -34,10 +34,14 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void lihatAkun(Pengguna *current_user, boolean *status_login);
 void registerPasien(DatabasePengguna *db, boolean *status_login);
-void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
+//void muatDenahDariConfig(const char *filename, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser);
+void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien);
 void lihatDenah(Denah, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login);
 void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user);
+
+
+void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 void help(Pengguna *current_user,
           Manager *mgr,

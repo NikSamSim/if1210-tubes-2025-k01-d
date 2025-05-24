@@ -17,7 +17,7 @@ int ambilAngka(const char *str, int *index) {
     return result;
 }
 
-void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser) {
+void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien) {
     char config_file_name[150];
     sprintf(config_file_name, "%s/config.txt", folderPath); 
 
@@ -81,6 +81,12 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
             int pasienId = ambilAngka(line, &idx);
             if (pasienId == 0) break;
             enqueue(&d->grid[x][y].pasien, pasienId);
+            for (int k = 0; k < dbPasien->jumlah; k++) {
+                if (dbPasien->pasien[k].data->id == pasienId) {
+                    dbPasien->pasien[k].status_checkup = 1;
+                    break;
+                }
+            }   
             count++;
         }
         d->grid[x][y].jumlah_pasien = count;
@@ -91,6 +97,12 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
             int antrianId = ambilAngka(line, &idx);
             if (antrianId == 0) break;
             enqueue(&d->grid[x][y].antrian, antrianId);
+            for (int k = 0; k < dbPasien->jumlah; k++) {
+                if (dbPasien->pasien[k].data->id == antrianId) {
+                    dbPasien->pasien[k].status_checkup = 1;
+                    break;
+                }
+            }
             count++;
         }
         d->grid[x][y].jumlah_antrian = count;
