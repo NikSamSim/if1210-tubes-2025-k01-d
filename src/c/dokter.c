@@ -12,9 +12,8 @@ void createDatabaseDokter(DatabaseDokter *dd)
     dd->kapasitas = MAX_CAPACITY;
 }
 
-void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru)
+void addNewDokter(DatabaseDokter *dd, Pengguna p)
 {
-    dokter_baru.ruang = -1;
     if (dd->jumlah >= dd->kapasitas)
     {
         dd->kapasitas *= 2;
@@ -26,6 +25,20 @@ void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru)
         }
         dd->dokter = slot_baru;
     }
+
+    Dokter dokter_baru;
+    dokter_baru.data = malloc(sizeof(Pengguna));
+    if (dokter_baru.data == NULL)
+    {
+        fprintf(stderr, "Gagal malloc untuk dokter_baru.data\n");
+        exit(EXIT_FAILURE);
+    }
+    *(dokter_baru.data) = p;
+
+    dokter_baru.isMaxDiagnosis = FALSE;
+    dokter_baru.isMaxNgobatin = FALSE;
+    dokter_baru.ruang = -1;
+
     dd->dokter[dd->jumlah++] = dokter_baru;
 }
 
@@ -83,10 +96,7 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
             strcpy(p.role, "dokter");
             addNewUser(db, p);
 
-            Dokter dok;
-            dok.data = malloc(sizeof(Pengguna));
-            *(dok.data) = p;
-            addNewDokter(dd, dok);
+            addNewDokter(dd, p);
             printf("\nDokter %s berhasil ditambahkan!\n", username);
         }
     }
@@ -261,6 +271,12 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
             return;
         }
 
+        if (!dokterInfo->isMaxNgobatin)
+        {
+            printf("Anda sudah mencapai batas jumlah diagnosis yang dapat dilakukan!");
+            return;
+        }
+
         Ruangan *currentRoom = &denahRumahSakit->grid[doctorRoomRow][doctorRoomCol];
 
         // 3. Treat patients in the 'pasien' queue
@@ -302,6 +318,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
                     printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
                 }
                 patientdata->inventory = m->data[indeks_penyakit_map].list_obat;
+                dokterInfo->isMaxDiagnosis = TRUE;
             }
         }
     }
@@ -363,6 +380,12 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
         {
             printf("Error: Data dokter tidak ditemukan.\n");
             printf("Kembali ke menu utama\n");
+            return;
+        }
+
+        if (!dokterInfo->isMaxDiagnosis)
+        {
+            printf("Anda sudah mencapai batas jumlah diagnosis yang dapat dilakukan!");
             return;
         }
 
@@ -494,5 +517,6 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
             strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
         }
+        dokterInfo->isMaxDiagnosis = TRUE;
     }
 }

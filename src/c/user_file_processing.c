@@ -124,10 +124,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
-            Dokter dok;
-            dok.data = malloc(sizeof(Pengguna));
-            *(dok.data) = p;
-            addNewDokter(dd, dok);
+            addNewDokter(dd, p);
         }
         else if (strcmp(p.role, "manager") == 0)
         {

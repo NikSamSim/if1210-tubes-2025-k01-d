@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "boolean.h"
 
 #define IDX_UNDEFF -1
 
@@ -155,6 +156,8 @@ typedef struct
 typedef struct
 {
     Pengguna *data;
+    boolean isMaxDiagnosis;
+    boolean isMaxNgobatin;
     int ruang;
 } Dokter;
 

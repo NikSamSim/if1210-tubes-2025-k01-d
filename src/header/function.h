@@ -33,7 +33,7 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void freeDatabasePasien(DatabasePasien *dp);
 
 void createDatabaseDokter(DatabaseDokter *dd);
-void addNewDokter(DatabaseDokter *dd, Dokter dokter_baru);
+void addNewDokter(DatabaseDokter *dd, Pengguna p);
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void printDokter(Denah *d, DatabaseDokter *dd);
 

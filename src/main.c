@@ -132,6 +132,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
             lihatDokter(&db, current_user);
+            clearInputBuffer();
         }
         // F08 - Cari User
         else if (strcmp(perintah, "CARI_USER") == 0)
@@ -208,7 +209,7 @@ int main(int argc, char *argv[])
             printf("Perintah tidak dikenali.\n");
         }
 
-        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") == 0)
+        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_DENAH") == 0 || strcmp(perintah, "LIHAT_RUANGAN") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") == 0)
         {
             clearInputBuffer();
         }
