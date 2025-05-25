@@ -147,6 +147,46 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
         }
     }
 
+    // Memproses jumlah pasien yang sudah sempat memakan obatnya dan obatnya berada di perut pasien
+    int jumlahPasienStack = 0 ;
+    if(fgets(line, sizeof(line), fp)){
+        idx = 0;
+        jumlahPasienStack = ambilAngka(line, &idx) ;
+        
+    }
+
+    // Memproses tiap stack perut pasien
+    for(int i = 0 ; i < jumlahPasienStack ; i++){
+        if(fgets(line, sizeof(line), fp)){
+            idx = 0 ; 
+            int id_pasien = ambilAngka(line, &idx) ; 
+            int index_pasien ; int count = 0;
+
+            for(int j = 0 ; j < dbPasien->jumlah ; j++){
+                if(dbPasien->pasien[j].data->id == id_pasien){
+                    index_pasien = j ;
+
+                    while(line[idx] != '\0' && count < MAX_CAPACITY){
+                        int obatId = ambilAngka(line, &idx) ; Obat ob ;
+                        if(obatId == 0) break ;
+                        ob.id = obatId ;
+
+                        for(int k = 0 ; k < dbObat->jumlah ; k++){
+                            if(dbObat->data[k].id == obatId){
+                                strcpy(ob.nama, dbObat->data[k].nama) ;
+                            }
+                        }
+                        push(&dbPasien->pasien[index_pasien].perut, &ob);
+
+                        count++ ;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+
     fclose(fp);
 }
 
