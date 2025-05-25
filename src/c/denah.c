@@ -20,7 +20,7 @@ int ambilAngka(const char *str, int *index)
     return result;
 }
 
-void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser)
+void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat)
 {
     char config_file_name[150];
     sprintf(config_file_name, "%s/config.txt", folderPath);
@@ -109,6 +109,42 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
             count++;
         }
         d->grid[x][y].jumlah_antrian = count;
+    }
+    
+    // Memproses pasien yang punya obat
+    int jumlahPasien = 0 ;
+    if(fgets(line, sizeof(line), fp)){
+        idx = 0;
+        jumlahPasien = ambilAngka(line, &idx) ;
+    }
+
+    // Memproses inventory pasien
+    for(int i = 0 ; i < jumlahPasien ; i++){
+        if(fgets(line, sizeof(line), fp)){
+            idx = 0 ; 
+            int id_pasien = ambilAngka(line, &idx) ; 
+            int index_pasien ; int count = 0;
+            for(int j = 0 ; j < dbPasien->jumlah ; j++){
+                if(dbPasien->pasien[j].data->id == id_pasien){
+                    index_pasien = j ;
+
+                    while(line[idx] != '0' && count < MAX_CAPACITY){
+                        int obatID = ambilAngka(line, &idx) ;
+                        if (obatID == 0) break;
+                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID ;
+
+                        for(int k = 0 ; k < dbObat->jumlah ; k++){
+                            if(dbObat->data[k].id == obatID){
+                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama) ;
+                            }
+                        }
+                        count++;
+                        dbPasien->pasien[index_pasien].inventory.jumlah++ ;
+                    }
+                    break;
+                }
+            }
+        }
     }
 
     fclose(fp);

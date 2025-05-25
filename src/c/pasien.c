@@ -9,6 +9,12 @@ void createDatabasePasien(DatabasePasien *dp)
     dp->pasien = (Pasien *)malloc(sizeof(Pasien) * MAX_CAPACITY);
     dp->jumlah = 0;
     dp->kapasitas = MAX_CAPACITY;
+    dp->pasien->inventory.data = (Obat *) malloc (sizeof(Obat) * MAX_CAPACITY );
+    
+    for(int i = 0 ; i < MAX_CAPACITY ; i++){
+        dp->pasien[i].inventory.jumlah = 0 ;
+        dp->pasien[i].inventory.kapasitas = MAX_CAPACITY ;
+    }
 }
 
 void addNewPasien(DatabasePasien *dp, Pasien pasien_baru)
