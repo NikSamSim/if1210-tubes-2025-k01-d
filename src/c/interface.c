@@ -74,7 +74,7 @@ void fiturBelumLogin()
 {
     printf("\t\t\t\t\t+---------------------------+          +---------------------------+\n");
     printf("\t\t\t\t\t|                           |          |                           |\n");
-    printf("\t\t\t\t\t|           LOGIN           |          |      REGISTER PASIEN      |\n");
+    printf("\t\t\t\t\t|           LOGIN           |          |          REGISTER         |\n");
     printf("\t\t\t\t\t|                           |          |                           |\n");
     printf("\t\t\t\t\t+---------------------------+          +---------------------------+\n");
 
@@ -91,25 +91,25 @@ void fiturPasien()
     printf("\n");
     printf("\t\t\t              +---------------------------+  +---------------------------+\n");
     printf("\t\t\t              |                           |  |                           |\n");
-    printf("\t\t\t              |        LIHAT DENAH        |  |      LIHAT RUANGAN        |\n");
+    printf("\t\t\t              |        LIHAT_DENAH        |  |      LIHAT_RUANGAN        |\n");
     printf("\t\t\t              |                           |  |                           |\n");
     printf("\t\t\t              +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t              +---------------------------+  +---------------------------+\n");
     printf("\t\t\t              |                           |  |                           |\n");
-    printf("\t\t\t              |      DAFTAR CHECK-UP      |  |        ANTRIAN SAYA       |\n");
+    printf("\t\t\t              |       DAFTAR_CHECKUP      |  |          ANTRIAN          |\n");
     printf("\t\t\t              |                           |  |                           |\n");
     printf("\t\t\t              +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t|        MINUM OBAT         |  |     STATUS KEPULANGAN     |  |      MINUM PENAWAR        |\n");
+    printf("\t\t\t|        MINUM_OBAT         |  |     STATUS KEPULANGAN     |  |          PENAWAR          |\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t|      LUPA PASSWORD        |  |           HELP            |  |           EXIT            |\n");
+    printf("\t\t\t|      LUPA_PASSWORD        |  |           HELP            |  |           EXIT            |\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\n");
@@ -120,13 +120,13 @@ void fiturDokter()
     printf("\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t|         LIHAT DENAH       |  |       LIHAT RUANGAN       |  |         DIAGNOSIS         |\n");
+    printf("\t\t\t|         LIHAT_DENAH       |  |       LIHAT_RUANGAN       |  |         DIAGNOSIS         |\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t|          NGOBATIN         |  |      LUPA PASSWORD        |  |           HELP            |\n");
+    printf("\t\t\t|          NGOBATIN         |  |      LUPA_PASSWORD        |  |           HELP            |\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
@@ -144,19 +144,19 @@ void fiturManager()
 
     printf("\t+---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t|                           |  |                           |  |                           |  |                           |  |                           |\n");
-    printf("\t|        LIHAT DENAH        |  |      LIHAT RUANGAN        |  |        LIHAT USER         |  |       LIHAT PASIEN        |  |       LIHAT DOKTER        |\n");
+    printf("\t|        LIHAT_DENAH        |  |      LIHAT_RUANGAN        |  |        LIHAT_USER         |  |       LIHAT_PASIEN        |  |       LIHAT_DOKTER        |\n");
     printf("\t|                           |  |                           |  |                           |  |                           |  |                           |\n");
     printf("\t+---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t+---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t|                           |  |                           |  |                           |  |                           |  |                           |\n");
-    printf("\t|        CARI USER          |  |       CARI PASIEN         |  |       CARI DOKTER         |  |       TAMBAH DOKTER       |  |       ASSIGN DOKTER       |\n");
+    printf("\t|        CARI_USER          |  |       CARI_PASIEN         |  |       CARI_DOKTER         |  |       TAMBAH_DOKTER       |  |       ASSIGN_DOKTER       |\n");
     printf("\t|                           |  |                           |  |                           |  |                           |  |                           |\n");
     printf("\t+---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t       +---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t       |                           |  |                           |  |                           |\n");
-    printf("\t\t\t       |      LUPA PASSWORD        |  |           HELP            |  |           EXIT            |\n");
+    printf("\t\t\t       |      LUPA_PASSWORD        |  |           HELP            |  |           EXIT            |\n");
     printf("\t\t\t       |                           |  |                           |  |                           |\n");
     printf("\t\t\t       +---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\n");
