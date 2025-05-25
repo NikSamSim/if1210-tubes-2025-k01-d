@@ -173,7 +173,7 @@ int main(int argc, char *argv[])
         // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
-            pulangDok(&dbOP, &dpy, &dp, &current_user, &status_login);
+            pulangDok(&d, &dbOP, &dpy, &dp, &current_user, &status_login);
         }
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)

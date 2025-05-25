@@ -165,6 +165,26 @@ void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_
 }
 */
 
+int idxRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
+{
+    for (int i = 0; i < denah_rs->baris; i++)
+    {
+        for (int j = 0; j < denah_rs->kolom; j++)
+        {
+            Ruangan *ruangan_pasien = &denah_rs->grid[i][j];
+            if (ruangan_pasien != NULL && ruangan_pasien->pasien.idxHead != NULL)
+            {
+                int id_pasien_terdepan = ruangan_pasien->pasien.idxHead->infoint;
+                if (id_pasien_terdepan == current_pasien->data->id)
+                {
+                    return i * denah_rs->kolom + j;
+                }
+            }
+        }
+    }
+    return IDX_UNDEFF;
+}
+
 void printListObat(ListObat *lo)
 {
     for (int i = 0; i < lo->jumlah; i++)
@@ -246,6 +266,12 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
         if (current_pasien->nyawa == 0)
         {
             printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.");
+            /*
+            int idx_ruangan_pasien = idxRuanganPasien(denah_rs, current_pasien);
+            int row = idx_ruangan_pasien / denah_rs->kolom;
+            int col = idx_ruangan_pasien % denah_rs->kolom;
+            deleteAtLinkedListInt(denah_rs->grid[row][col].);
+            */
             deletePasien(dp, idx);
             *status_login = FALSE;
             strcpy(current_user->username, "");
@@ -301,7 +327,7 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
     }
 }
 
-void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
     {
@@ -323,6 +349,13 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
     }
 
     Pasien *current_pasien = &dp->pasien[indeks_pasien];
+
+    int idx_ruangan_pasien = idxRuanganPasien(d, current_pasien);
+    if (idx_ruangan_pasien == IDX_UNDEFF)
+    {
+        printf("Anda bukan pasien terdepan dalam antrian! Anda tidak memiliki akses pada fitur ini.\n");
+        return;
+    }
 
     if ((strlen(current_pasien->riwayat_penyakit) == 0) || (lengthStack(&current_pasien->perut) == 0 && current_pasien->inventory.jumlah == 0))
     {
@@ -368,6 +401,9 @@ void pulangDok(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
 
     if (cocok && length > 0)
     {
+        int row = idx_ruangan_pasien / d->kolom;
+        int col = idx_ruangan_pasien % d->kolom;
+        dequeue(&d->grid[row][col].pasien);
         printf("\nSelamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;
