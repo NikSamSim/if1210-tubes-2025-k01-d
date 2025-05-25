@@ -22,7 +22,7 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabaseP
     printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
 }
 
-void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP)
+void saveFiles(Denah *d ,DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP)
 {
     char nama_folder_tutup[MAX_CAPACITY];
     printf("Masukkan nama folder: ");
@@ -40,4 +40,5 @@ void saveFiles(DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, 
     savePenyakit(dpy, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
     savePenyakitObat(dbOP, nama_folder_tutup);
+    saveConfig(d, dp, nama_folder_tutup) ;
 }

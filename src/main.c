@@ -197,7 +197,7 @@ int main(int argc, char *argv[])
         // D04 - Save
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            saveFiles(&db, &dp, &dpy, &dob, &dbOP);
+            saveFiles(&d, &db, &dp, &dpy, &dob, &dbOP);
         }
         // F18 - Exit
         else if (strcmp(perintah, "EXIT") == 0)
@@ -222,7 +222,7 @@ int main(int argc, char *argv[])
 
     clearScreen();
     nimonsHospital();
-    keluarProgram(&db, &dp, &dpy, &dob, &dbOP, &status_login);
+    keluarProgram(&d, &db, &dp, &dpy, &dob, &dbOP, &status_login);
     clearScreen();
     thankYou();
     nimonsBye();
