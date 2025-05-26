@@ -9,12 +9,13 @@ void createDatabasePasien(DatabasePasien *dp)
     dp->pasien = (Pasien *)malloc(sizeof(Pasien) * MAX_CAPACITY);
     dp->jumlah = 0;
     dp->kapasitas = MAX_CAPACITY;
-    
-    for(int i = 0 ; i < MAX_CAPACITY ; i++){
-        dp->pasien[i].inventory.data = (Obat *) malloc (sizeof(Obat) * MAX_CAPACITY );
-        dp->pasien[i].inventory.jumlah = 0 ;
-        dp->pasien[i].inventory.kapasitas = MAX_CAPACITY ;
-        createStack(&dp->pasien[i].perut) ;
+
+    for (int i = 0; i < MAX_CAPACITY; i++)
+    {
+        dp->pasien[i].inventory.data = (Obat *)malloc(sizeof(Obat) * MAX_CAPACITY);
+        dp->pasien[i].inventory.jumlah = 0;
+        dp->pasien[i].inventory.kapasitas = MAX_CAPACITY;
+        createStack(&dp->pasien[i].perut);
     }
 }
 
@@ -410,6 +411,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     {
         int row = idx_ruangan_pasien / d->kolom;
         int col = idx_ruangan_pasien % d->kolom;
+        d->grid[row][col].dokter->aura++;
         dequeue(&d->grid[row][col].pasien);
         printf("\nSelamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();

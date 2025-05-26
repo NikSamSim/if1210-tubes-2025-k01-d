@@ -132,7 +132,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
-            lihatDokter(&db, current_user);
+            lihatDokter(&dd, current_user);
             clearInputBuffer();
         }
         // F08 - Cari User

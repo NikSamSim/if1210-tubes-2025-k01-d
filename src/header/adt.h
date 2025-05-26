@@ -156,9 +156,8 @@ typedef struct
 typedef struct
 {
     Pengguna *data;
-    boolean isMaxDiagnosis;
-    boolean isMaxNgobatin;
     int ruang;
+    int aura;
 } Dokter;
 
 typedef struct
@@ -175,7 +174,7 @@ typedef struct adt
 
 typedef struct
 {
-    Pengguna *dokter;
+    Dokter *dokter;
     // int id_pasien[MAX_CAPACITY];
     int jumlah_pasien;
     int jumlah_antrian;

@@ -34,10 +34,8 @@ void addNewDokter(DatabaseDokter *dd, Pengguna p)
         exit(EXIT_FAILURE);
     }
     *(dokter_baru.data) = p;
-
-    dokter_baru.isMaxDiagnosis = FALSE;
-    dokter_baru.isMaxNgobatin = FALSE;
     dokter_baru.ruang = -1;
+    dokter_baru.aura = 0;
 
     dd->dokter[dd->jumlah++] = dokter_baru;
 }
@@ -126,7 +124,7 @@ char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i)
 
 char *dokterDiRuangan(Denah *d, int row, int col)
 {
-    return d->grid[row][col].dokter->username;
+    return d->grid[row][col].dokter->data->username;
 }
 
 boolean isRuanganKosong(Denah *d, int row, int col)
@@ -140,7 +138,7 @@ boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *use
     {
         return FALSE;
     }
-    return (strcmp(d->grid[row][col].dokter->username, username) != 0);
+    return (strcmp(d->grid[row][col].dokter->data->username, username) != 0);
 }
 
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login)
@@ -199,7 +197,7 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
                 }
                 else
                 {
-                    d->grid[row][col].dokter = dd->dokter[found].data;
+                    d->grid[row][col].dokter = &dd->dokter[found];
                     dd->dokter[found].ruang = row * d->kolom + col;
                     printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, ruanganStr);
                 }
@@ -252,7 +250,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
             {
                 // Check if this room has a doctor assigned and if it's the current doctor
                 if (denahRumahSakit->grid[r][c].dokter != NULL &&
-                    denahRumahSakit->grid[r][c].dokter->id == current_user->id)
+                    denahRumahSakit->grid[r][c].dokter->data->id == current_user->id)
                 {
                     doctorRoomRow = r;
                     doctorRoomCol = c;
@@ -268,12 +266,6 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         {
             printf("Dokter tidak berada di ruangan manapun.\n");
             printf("Kembali ke menu utama\n");
-            return;
-        }
-
-        if (!dokterInfo->isMaxNgobatin)
-        {
-            printf("Anda sudah mencapai batas jumlah diagnosis yang dapat dilakukan!");
             return;
         }
 
@@ -318,7 +310,6 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
                     printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
                 }
                 patientdata->inventory = m->data[indeks_penyakit_map].list_obat;
-                dokterInfo->isMaxDiagnosis = TRUE;
             }
         }
     }
@@ -383,19 +374,13 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
             return;
         }
 
-        if (!dokterInfo->isMaxDiagnosis)
-        {
-            printf("Anda sudah mencapai batas jumlah diagnosis yang dapat dilakukan!");
-            return;
-        }
-
         int foundRoom = 0;
         for (int r = 0; r < denahRumahSakit->baris; r++)
         {
             for (int c = 0; c < denahRumahSakit->kolom; c++)
             {
                 if (denahRumahSakit->grid[r][c].dokter != NULL &&
-                    denahRumahSakit->grid[r][c].dokter->id == current_user->id)
+                    denahRumahSakit->grid[r][c].dokter->data->id == current_user->id)
                 {
                     doctorRoomRow = r;
                     doctorRoomCol = c;
@@ -517,6 +502,5 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
             strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
         }
-        dokterInfo->isMaxDiagnosis = TRUE;
     }
 }

@@ -115,7 +115,7 @@ int indexofQueue(Queue *q, int value);
 
 void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
 void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user);
-void lihatDokter(DatabasePengguna *db, Pengguna current_user);
+void lihatDokter(DatabaseDokter *dd, Pengguna current_user);
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void cariPasien(DatabasePasien *dp, Pengguna *current_user);

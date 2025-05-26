@@ -59,6 +59,14 @@ void swap(Pengguna *a, Pengguna *b)
     *b = temp;
 }
 
+void swapDokter(Dokter *a, Dokter *b)
+{
+    Dokter temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
 void sort(Pengguna arr[], int n, int mode, int ascending)
 {
     int i;
@@ -81,6 +89,33 @@ void sort(Pengguna arr[], int n, int mode, int ascending)
             if ((ascending && hasil > 0) || (!ascending && hasil < 0))
             {
                 swap(&arr[j], &arr[j + 1]);
+            }
+        }
+    }
+}
+
+void sortDokter(Dokter arr[], int n, int mode, int ascending)
+{
+    int i;
+    int j;
+    int hasil;
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = 0; j < n - i - 1; j++)
+        {
+            if (mode == 1)
+            {
+                hasil = arr[j].data->id - arr[j + 1].data->id;
+            }
+            else
+            {
+                hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
+            }
+
+            if ((ascending && hasil > 0) || (!ascending && hasil < 0))
+            {
+                swapDokter(&arr[j], &arr[j + 1]);
             }
         }
     }
@@ -161,9 +196,10 @@ void lihatUser(DatabasePengguna *db, DatabasePasien *dp)
 
 void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user)
 {
-    if(strcmp(current_user.role, "manager") != 0){
-        printf("Fitur ini hanya dapat diakses oleh Manager.\n") ;
-        return ;
+    if (strcmp(current_user.role, "manager") != 0)
+    {
+        printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+        return;
     }
     int mode;
     int order;
@@ -206,11 +242,12 @@ void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user
     }
 }
 
-void lihatDokter(DatabasePengguna *db, Pengguna current_user)
+void lihatDokter(DatabaseDokter *dd, Pengguna current_user)
 {
-    if(strcmp(current_user.role, "manager") != 0){
-        printf("Fitur ini hanya dapat diakses oleh Manager.\n") ;
-        return ;
+    if (strcmp(current_user.role, "manager") != 0)
+    {
+        printf("Fitur ini hanya dapat diakses oleh Manager.\n");
+        return;
     }
     int mode;
     int order;
@@ -223,21 +260,20 @@ void lihatDokter(DatabasePengguna *db, Pengguna current_user)
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     scanf("%d", &order);
 
-    Pengguna temp[MAX_USER];
-    for (i = 0; i < db->jumlah; i++)
+    Dokter temp[MAX_USER];
+    for (i = 0; i < dd->jumlah; i++)
     {
-        if (strcmp(db->pengguna[i].role, "dokter") == 0)
-            temp[count++] = db->pengguna[i];
+        temp[count++] = dd->dokter[i];
     }
 
-    sort(temp, count, mode, order == 1);
+    sortDokter(temp, count, mode, order == 1);
     deskripsiSort(mode, order, "dokter");
 
-    printf("ID  | Nama\n");
-    printf("----------------\n");
+    printf("ID  | Nama     | Aura\n");
+    printf("------------------------\n");
 
     for (i = 0; i < count; i++)
     {
-        printf("%-3d | %-10s\n", temp[i].id, temp[i].username);
+        printf("%-3d | %-8s | %-4d\n", temp[i].data->id, temp[i].data->username, temp[i].aura);
     }
 }

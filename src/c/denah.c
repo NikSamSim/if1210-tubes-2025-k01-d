@@ -79,7 +79,7 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
             {
                 if (dbDok->dokter[j].data->id == dokterId)
                 {
-                    d->grid[x][y].dokter = dbDok->dokter[j].data;
+                    d->grid[x][y].dokter = &dbDok->dokter[j];
                     dbDok->dokter[j].ruang = i;
                     break;
                 }
@@ -269,9 +269,9 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
         Ruangan r = d.grid[row][col];
         printf("\n-------------------- DETAIL RUANGAN %s --------------------\n", kode);
         printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-        if (r.dokter != NULL && r.dokter->id != 0)
+        if (r.dokter != NULL && r.dokter->data->id != 0)
         {
-            printf("Dokter     : Dr. %s\n", r.dokter->username);
+            printf("Dokter     : Dr. %s\n", r.dokter->data->username);
         }
         else
         {
@@ -349,7 +349,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user)
                     // Label ruangan, misalnya A1
                     printf("\n============ %c%d ============\n", 'A' + i, j + 1);
                     printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-                    printf("Dokter     : %s\n", r->dokter->username);
+                    printf("Dokter     : %s\n", r->dokter->data->username);
 
                     // Pasien di dalam ruangan
                     printf("Pasien di dalam ruangan:\n");

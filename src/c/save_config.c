@@ -24,7 +24,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
         {
             if (d->grid[i][j].dokter != NULL)
             {
-                fprintf(fp, "%d ", d->grid[i][j].dokter->id);
+                fprintf(fp, "%d ", d->grid[i][j].dokter->data->id);
                 if (isQueueEmpty(&d->grid[i][j].pasien) && isQueueEmpty(&d->grid[i][j].antrian))
                 {
                     fprintf(fp, "0");
