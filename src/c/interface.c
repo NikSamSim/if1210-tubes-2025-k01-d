@@ -103,7 +103,7 @@ void fiturPasien()
 
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t|        MINUM_OBAT         |  |     STATUS KEPULANGAN     |  |          PENAWAR          |\n");
+    printf("\t\t\t|        MINUM_OBAT         |  |         PULANGDOK         |  |          PENAWAR          |\n");
     printf("\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 

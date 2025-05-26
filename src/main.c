@@ -87,7 +87,6 @@ int main(int argc, char *argv[])
         printf(">>> ");
         fgets(perintah, sizeof(perintah), stdin);
         perintah[strcspn(perintah, "\n")] = 0;
-
         // FO1 - Login
         if (strcmp(perintah, "LOGIN") == 0)
         {
