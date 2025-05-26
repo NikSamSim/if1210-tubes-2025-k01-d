@@ -54,7 +54,9 @@ int main(int argc, char *argv[])
     createDatabaseDokter(&dd);
 
     // D03 - Load
+    printf("Loading...\n");
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
+    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
     printf("\n");
 
     boolean first_time = TRUE;
@@ -197,7 +199,7 @@ int main(int argc, char *argv[])
         // D04 - Save
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            saveFiles(&d, &db, &dp, &dpy, &dob, &dbOP);
+            saveFiles(&d, &db, &dp, &dd, &dpy, &dob, &dbOP, &manager);
         }
         // F18 - Exit
         else if (strcmp(perintah, "EXIT") == 0)
@@ -209,7 +211,7 @@ int main(int argc, char *argv[])
             printf("Perintah tidak dikenali.\n");
         }
 
-        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_DENAH") == 0 || strcmp(perintah, "LIHAT_RUANGAN") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") == 0)
+        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_DENAH") == 0 || strcmp(perintah, "LIHAT_RUANGAN") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") || strcmp(perintah, "SAVE") == 0)
         {
             clearInputBuffer();
         }
@@ -222,7 +224,7 @@ int main(int argc, char *argv[])
 
     clearScreen();
     nimonsHospital();
-    keluarProgram(&d, &db, &dp, &dpy, &dob, &dbOP, &status_login);
+    keluarProgram(&d, &db, &dp, &dd, &dpy, &dob, &dbOP, &manager, &status_login);
     clearScreen();
     thankYou();
     nimonsBye();

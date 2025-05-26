@@ -64,7 +64,7 @@ int searchPasien(DatabasePasien *dp, const char *username);
 void printPasien(DatabasePasien *dp);
 
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
-void keluarProgram(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpP, DatabaseObat *dbO, MapObatPenyakit *dbOP, boolean *status);
+void keluarProgram(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager, boolean *status);
 void freeDatabasePengguna(DatabasePengguna *db);
 void freeDatabasePasien(DatabasePasien *dp);
 void freeDatabaseDokter(DatabaseDokter *dd);
@@ -144,16 +144,18 @@ void savePenyakitObat(MapObatPenyakit *dbOP, const char *nama_folder_tutup);
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
-void saveFiles(Denah *d ,DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP);
+void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager);
 void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m);
 
 void createListObat(ListObat *l);
+boolean isListObatEmpty(ListObat *l);
 boolean isIdxListObatValid(ListObat *l, int idx);
+void insertFirstListObat(ListObat *l, Obat *val);
 void insertAtListObat(ListObat *l, Obat *val, int idx);
 void insertLastListObat(ListObat *l, Obat *val);
 void deleteAtListObat(ListObat *l, Obat *val, int idx);
 void freeListObat(ListObat *l);
 
 void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP);
-void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup) ;
+void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup);
 #endif

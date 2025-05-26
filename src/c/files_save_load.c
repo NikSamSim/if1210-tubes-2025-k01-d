@@ -12,17 +12,15 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabaseP
         printf("Folder '%s' tidak ditemukan.\n", nama_folder_buka);
         return;
     }
-    printf("Loading...\n");
+
     loadUser(nama_folder_buka, db, dp, dd, manager);
     loadObat(nama_folder_buka, dob);
     loadPenyakit(nama_folder_buka, dpy);
     loadObatPenyakit(nama_folder_buka, dob, m);
     muatDenahDariConfig(nama_folder_buka, d, dd, db, dp, dob);
-
-    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
 }
 
-void saveFiles(Denah *d ,DatabasePengguna *db, DatabasePasien *dp, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP)
+void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager)
 {
     char nama_folder_tutup[MAX_CAPACITY];
     printf("Masukkan nama folder: ");
@@ -40,5 +38,7 @@ void saveFiles(Denah *d ,DatabasePengguna *db, DatabasePasien *dp, DatabasePenya
     savePenyakit(dpy, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
     savePenyakitObat(dbOP, nama_folder_tutup);
-    saveConfig(d, dp, nama_folder_tutup) ;
+    saveConfig(d, dp, nama_folder_tutup);
+
+    loadFiles(nama_folder_tutup, d, db, dp, dd, dob, dpy, dbOP, manager);
 }

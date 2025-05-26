@@ -110,36 +110,46 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
         }
         d->grid[x][y].jumlah_antrian = count;
     }
-    
+
     // Memproses pasien yang punya obat
-    int jumlahPasien = 0 ;
-    if(fgets(line, sizeof(line), fp)){
+    int jumlahPasien = 0;
+    if (fgets(line, sizeof(line), fp))
+    {
         idx = 0;
-        jumlahPasien = ambilAngka(line, &idx) ;
+        jumlahPasien = ambilAngka(line, &idx);
     }
 
     // Memproses inventory pasien
-    for(int i = 0 ; i < jumlahPasien ; i++){
-        if(fgets(line, sizeof(line), fp)){
-            idx = 0 ; 
-            int id_pasien = ambilAngka(line, &idx) ; 
-            int index_pasien ; int count = 0;
-            for(int j = 0 ; j < dbPasien->jumlah ; j++){
-                if(dbPasien->pasien[j].data->id == id_pasien){
-                    index_pasien = j ;
+    for (int i = 0; i < jumlahPasien; i++)
+    {
+        if (fgets(line, sizeof(line), fp))
+        {
+            idx = 0;
+            int id_pasien = ambilAngka(line, &idx);
+            int index_pasien;
+            int count = 0;
+            for (int j = 0; j < dbPasien->jumlah; j++)
+            {
+                if (dbPasien->pasien[j].data->id == id_pasien)
+                {
+                    index_pasien = j;
 
-                    while(line[idx] != '0' && count < MAX_CAPACITY){
-                        int obatID = ambilAngka(line, &idx) ;
-                        if (obatID == 0) break;
-                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID ;
+                    while (line[idx] != '0' && count < MAX_CAPACITY)
+                    {
+                        int obatID = ambilAngka(line, &idx);
+                        if (obatID == 0)
+                            break;
+                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID;
 
-                        for(int k = 0 ; k < dbObat->jumlah ; k++){
-                            if(dbObat->data[k].id == obatID){
-                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama) ;
+                        for (int k = 0; k < dbObat->jumlah; k++)
+                        {
+                            if (dbObat->data[k].id == obatID)
+                            {
+                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama);
                             }
                         }
                         count++;
-                        dbPasien->pasien[index_pasien].inventory.jumlah++ ;
+                        dbPasien->pasien[index_pasien].inventory.jumlah++;
                     }
                     break;
                 }
@@ -148,44 +158,52 @@ void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok
     }
 
     // Memproses jumlah pasien yang sudah sempat memakan obatnya dan obatnya berada di perut pasien
-    int jumlahPasienStack = 0 ;
-    if(fgets(line, sizeof(line), fp)){
+    int jumlahPasienStack = 0;
+    if (fgets(line, sizeof(line), fp))
+    {
         idx = 0;
-        jumlahPasienStack = ambilAngka(line, &idx) ;
-        
+        jumlahPasienStack = ambilAngka(line, &idx);
     }
 
     // Memproses tiap stack perut pasien
-    for(int i = 0 ; i < jumlahPasienStack ; i++){
-        if(fgets(line, sizeof(line), fp)){
-            idx = 0 ; 
-            int id_pasien = ambilAngka(line, &idx) ; 
-            int index_pasien ; int count = 0;
+    for (int i = 0; i < jumlahPasienStack; i++)
+    {
+        if (fgets(line, sizeof(line), fp))
+        {
+            idx = 0;
+            int id_pasien = ambilAngka(line, &idx);
+            int index_pasien;
+            int count = 0;
 
-            for(int j = 0 ; j < dbPasien->jumlah ; j++){
-                if(dbPasien->pasien[j].data->id == id_pasien){
-                    index_pasien = j ;
+            for (int j = 0; j < dbPasien->jumlah; j++)
+            {
+                if (dbPasien->pasien[j].data->id == id_pasien)
+                {
 
-                    while(line[idx] != '\0' && count < MAX_CAPACITY){
-                        int obatId = ambilAngka(line, &idx) ; Obat ob ;
-                        if(obatId == 0) break ;
-                        ob.id = obatId ;
+                    index_pasien = j;
 
-                        for(int k = 0 ; k < dbObat->jumlah ; k++){
-                            if(dbObat->data[k].id == obatId){
-                                strcpy(ob.nama, dbObat->data[k].nama) ;
+                    while (line[idx] != '\0' && count < MAX_CAPACITY)
+                    {
+                        int obatId = ambilAngka(line, &idx);
+                        if (obatId == 0)
+                            break;
+
+                        for (int k = 0; k < dbObat->jumlah; k++)
+                        {
+                            if (dbObat->data[k].id == obatId)
+                            {
+                                Obat obat_diminum = dbObat->data[k];
+                                push(&dbPasien->pasien[index_pasien].perut, &obat_diminum);
                             }
                         }
-                        push(&dbPasien->pasien[index_pasien].perut, &ob);
 
-                        count++ ;
+                        count++;
                     }
                     break;
                 }
             }
         }
     }
-
 
     fclose(fp);
 }
