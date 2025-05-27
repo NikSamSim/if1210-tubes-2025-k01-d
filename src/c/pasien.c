@@ -314,18 +314,27 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, Datab
     {
         push(perut, &inventory->data[x]);
         printf("GLEKGLEKGLEK... ");
-        printf("Nama obat: %s\n", inventory->data[x].nama);
+        printf("Obat %s\n", inventory->data[x].nama);
         printf("berhasil diminum!!!\n");
         Obat o;
         deleteAtListObat(inventory, &o, x);
 
         int idx_last = lengthStack(perut) - 1;
-        boolean cek = (strcmp(nama_obat_diminum, list_obat_dokter->data[idx_last].nama) == 0);
-        if (!cek)
+        if (x > list_obat_dokter->jumlah - 1)
         {
             printf("\nGawat! Anda salah minum obat!\n");
             current_pasien->nyawa--;
         }
+        else
+        {
+            boolean cek = (strcmp(nama_obat_diminum, list_obat_dokter->data[idx_last].nama) == 0);
+            if (!cek)
+            {
+                printf("\nGawat! Anda salah minum obat!\n");
+                current_pasien->nyawa--;
+            }
+        }
+
         printNyawa(current_pasien->nyawa);
         if (current_pasien->nyawa == 0)
         {
@@ -394,9 +403,9 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
     {
         Obat obat;
         pop(perut, &obat);
-        printf("Uwekkk!!!\n");
-        printf("Nama obat: %s\n", obat.nama);
-        printf("Obat keluar dan kembali ke inventory\n");
+        printf("Uwekkk!!! ");
+        printf("Obat %s\n", obat.nama);
+        printf("keluar dan kembali ke inventory\n");
         insertLastListObat(inventory, &obat);
         if (pasien->nyawa < 3)
         {
