@@ -207,6 +207,20 @@ int main(int argc, char *argv[])
         {
             break;
         }
+        // B06 - Mainin Antrian
+        else if (strcmp(perintah, "SKIP_ANTRIAN") == 0)
+        {
+            skipAntrian(&d, &db, &dp, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "CANCEL_ANTRIAN") == 0)
+        {
+            cancelAntrian(&d, &db, &dp, &current_user, &status_login);
+        }
+        // BXX - Kreativitas
+        else if (strcmp(perintah, "LIHAT_AKUN") == 0)
+        {
+            lihatAkun(&current_user, &status_login);
+        }
         else
         {
             printf("Perintah tidak dikenali.\n");

@@ -132,3 +132,27 @@ void copyQueue(Queue *qIn, Queue *qOut)
         curr = curr->next;
     }
 }
+
+void moveFirst(Queue *Q, int value)
+{
+    LinkedListInt *prev = NULL;
+    LinkedListInt *curr = Q->idxHead;
+
+    while (curr != NULL && curr->infoint != value)
+    {
+        prev = curr;
+        curr = curr->next;
+    }
+
+    if (prev != NULL)
+    {
+        prev->next = curr->next;
+        if (curr == Q->idxTail)
+        {
+            Q->idxTail = prev;
+        }
+    }
+
+    curr->next = Q->idxHead;
+    Q->idxHead = curr;
+}

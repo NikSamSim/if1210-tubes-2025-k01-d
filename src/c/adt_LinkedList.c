@@ -5,111 +5,140 @@
 #include "boolean.h"
 #include "function.h"
 
-void createLinkedListInt (LinkedListInt **L, int info) {
-    *L = (LinkedListInt *) malloc(sizeof(LinkedListInt));
+void createLinkedListInt(LinkedListInt **L, int info)
+{
+    *L = (LinkedListInt *)malloc(sizeof(LinkedListInt));
     (*L)->infoint = info;
     (*L)->next = NULL;
 }
 
-boolean isLinkedListIntEmpty (LinkedListInt *L) {
+boolean isLinkedListIntEmpty(LinkedListInt *L)
+{
     return L == NULL;
 }
 
-void freeLinkedListInt (LinkedListInt *L) {
+void freeLinkedListInt(LinkedListInt *L)
+{
     LinkedListInt *temp;
-    while (L != NULL) {
+    while (L != NULL)
+    {
         temp = L;
         L = L->next;
         free(temp);
     }
 }
 
-int indexofLinkedListInt (LinkedListInt *L, int value) {
+int indexofLinkedListInt(LinkedListInt *L, int value)
+{
     int idx = 0;
-    while (L != NULL && L->infoint != value) {
+    while (L != NULL && L->infoint != value)
+    {
         L = L->next;
         idx++;
     }
-    if (L != NULL) {
+    if (L != NULL)
+    {
         return idx;
     }
-    else {
+    else
+    {
         return -1;
     }
 }
 
-int lengthLinkedListInt (LinkedListInt *L) {
+int lengthLinkedListInt(LinkedListInt *L)
+{
     int length = 0;
-    while (L != NULL) {
+    while (L != NULL)
+    {
         L = L->next;
         length++;
     }
     return length;
 }
 
-int getElementAtLinkedListInt (LinkedListInt *L, int idx) {
-    while (L != NULL && idx--) {
+int getElementAtLinkedListInt(LinkedListInt *L, int idx)
+{
+    while (L != NULL && idx--)
+    {
         L = L->next;
     }
-    if (L == NULL) {
+    if (L == NULL)
+    {
         return 0;
     }
-    else {
+    else
+    {
         return L->infoint;
     }
 }
 
-void setElementAtLinkedListInt (LinkedListInt *L, int idx, int value) {
-    while (L != NULL && idx--) {
+void setElementAtLinkedListInt(LinkedListInt *L, int idx, int value)
+{
+    while (L != NULL && idx--)
+    {
         L = L->next;
     }
-    if (L != NULL) {
+    if (L != NULL)
+    {
         L->infoint = value;
     }
 }
 
-void insertFirstLinkedListInt (LinkedListInt **L, int value) {
+void insertFirstLinkedListInt(LinkedListInt **L, int value)
+{
     LinkedListInt *newNode;
     createLinkedListInt(&newNode, value);
     newNode->next = *L;
     *L = newNode;
 }
 
-void insertLastLinkedListInt (LinkedListInt **L, int value) {
+void insertLastLinkedListInt(LinkedListInt **L, int value)
+{
     LinkedListInt *newNode;
     createLinkedListInt(&newNode, value);
-    if (isLinkedListIntEmpty(*L)) {
+    if (isLinkedListIntEmpty(*L))
+    {
         *L = newNode;
     }
-    else {
+    else
+    {
         LinkedListInt *temp = *L;
-        while (temp->next != NULL) {
+        while (temp->next != NULL)
+        {
             temp = temp->next;
         }
         temp->next = newNode;
     }
 }
 
-void insertAtLinkedListInt (LinkedListInt **L, int value, int idx) {
-    if (idx == 0) {
+void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
+{
+    if (idx == 0)
+    {
         insertFirstLinkedListInt(L, value);
     }
-    else {
+    else
+    {
         LinkedListInt *newNode;
         createLinkedListInt(&newNode, value);
         LinkedListInt *temp = *L;
-        for (int i = 0; i < idx - 1 && temp != NULL; i++) {
+        for (int i = 0; i < idx - 1 && temp != NULL; i++)
+        {
             temp = temp->next;
         }
-        if (temp != NULL) {
+        if (temp != NULL)
+        {
             newNode->next = temp->next;
             temp->next = newNode;
         }
     }
 }
 
-void deleteFirstLinkedListInt (LinkedListInt **L, int *value) {
-    if (!isLinkedListIntEmpty(*L)) {
+void deleteFirstLinkedListInt(LinkedListInt **L, int *value)
+{
+    if (!isLinkedListIntEmpty(*L))
+    {
         LinkedListInt *temp = *L;
         *value = temp->infoint;
         *L = (*L)->next;
@@ -117,16 +146,21 @@ void deleteFirstLinkedListInt (LinkedListInt **L, int *value) {
     }
 }
 
-void deleteLastLinkedListInt (LinkedListInt **L, int *value) {
-    if (!isLinkedListIntEmpty(*L)) {
+void deleteLastLinkedListInt(LinkedListInt **L, int *value)
+{
+    if (!isLinkedListIntEmpty(*L))
+    {
         LinkedListInt *temp = *L;
-        if (temp->next == NULL) {
+        if (temp->next == NULL)
+        {
             *value = temp->infoint;
             free(temp);
             *L = NULL;
         }
-        else {
-            while (temp->next != NULL) {
+        else
+        {
+            while (temp->next != NULL)
+            {
                 temp = temp->next;
             }
             *value = temp->infoint;
@@ -135,21 +169,39 @@ void deleteLastLinkedListInt (LinkedListInt **L, int *value) {
         }
     }
 }
+void deleteAtLinkedListInt(LinkedListInt **L, int idx, int *value)
+{
+    if (L == NULL || *L == NULL)
+    {
+        // Linked list kosong, tidak bisa hapus
+        return;
+    }
 
-void deleteAtLinkedListInt (LinkedListInt **L, int idx, int *value) {
-    if (idx == 0) {
+    if (idx == 0)
+    {
         deleteFirstLinkedListInt(L, value);
     }
-    else {
+    else
+    {
         LinkedListInt *temp = *L;
-        for (int i = 0; i < idx - 1 && temp != NULL; i++) {
+        // Cari node sebelum idx
+        for (int i = 0; i < idx - 1 && temp != NULL; i++)
+        {
             temp = temp->next;
         }
-        if (temp != NULL && temp->next != NULL) {
-            LinkedListInt *toDelete = temp->next;
-            *value = toDelete->infoint;
-            temp->next = toDelete->next;
-            free(toDelete);
+
+        if (temp == NULL || temp->next == NULL)
+        {
+            // Index out of bound
+            return;
         }
+
+        LinkedListInt *toDelete = temp->next;
+        if (value != NULL)
+        {
+            *value = toDelete->infoint;
+        }
+        temp->next = toDelete->next;
+        free(toDelete);
     }
-}   
+}

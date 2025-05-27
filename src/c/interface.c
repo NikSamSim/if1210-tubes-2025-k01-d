@@ -96,21 +96,27 @@ void fiturPasien()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|       DAFTAR_CHECKUP      |  |          ANTRIAN          |  |        MINUM_OBAT         |\n");
+    printf("\t\t\t\t\t|       DAFTAR_CHECKUP      |  |         ANTRIAN           |  |       SKIP_ANTRIAN        |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|         PULANGDOK         |  |          PENAWAR          |  |      LUPA_PASSWORD        |\n");
+    printf("\t\t\t\t\t|     CANCEL_ANTRIAN        |  |        MINUM_OBAT         |  |         PULANGDOK         |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|           HELP            |  |           EXIT            |  |                           |\n");
+    printf("\t\t\t\t\t|          PENAWAR          |  |      LUPA_PASSWORD        |  |           HELP            |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+
+    printf("\t\t\t\t\t\t\t\t\t+---------------------------+\n");
+    printf("\t\t\t\t\t\t\t\t\t|                           |\n");
+    printf("\t\t\t\t\t\t\t\t\t|           EXIT            |\n");
+    printf("\t\t\t\t\t\t\t\t\t|                           |\n");
+    printf("\t\t\t\t\t\t\t\t\t+---------------------------+\n\n");
 }
 
 void fiturDokter()

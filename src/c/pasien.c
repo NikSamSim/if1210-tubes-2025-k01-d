@@ -736,3 +736,100 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
         printf("Posisi antrian Anda: %d\n", posisi_total);
     }
 }
+
+void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int idx = searchPasien(db_pasien, current_user->username);
+
+    if (idx == -1)
+    {
+        printf("Data pasien milik Anda tidak ditemukan.\n");
+        return;
+    }
+
+    Pasien *current_pasien = &db_pasien->pasien[idx];
+    int ruangan_antrian_pasien;
+    int posisi_pasien;
+    searchPasienInAntrian(*denah_rs, db_pasien, current_pasien, &ruangan_antrian_pasien, &posisi_pasien);
+
+    if (ruangan_antrian_pasien == IDX_UNDEFF)
+    {
+        printf("Skip antrian gagal! Anda tidak sedang terdaftar dalam antrian manapun!\n");
+    }
+    else
+    {
+        if (posisi_pasien == 1)
+        {
+            printf("Anda sudah berada di posisi paling depan antrian! Tidak bisa skip lagi.\n");
+        }
+        else
+        {
+            int row = ruangan_antrian_pasien / denah_rs->kolom;
+            int col = ruangan_antrian_pasien % denah_rs->kolom;
+            moveFirst(&denah_rs->grid[row][col].antrian, current_pasien->data->id);
+            int posisi_pasien_afterskip;
+            searchPasienInAntrian(*denah_rs, db_pasien, current_pasien, &ruangan_antrian_pasien, &posisi_pasien_afterskip);
+
+            char ruanganStr[10];
+            printf("Anda berhasil maju ke depan antrian %s di ruangan %s! \n", denah_rs->grid[row][col].dokter->data->username, ruanganStr);
+            printf("Posisi antrian Anda sekarang: %d\n", posisi_pasien_afterskip);
+        }
+    }
+}
+
+void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int idx = searchPasien(db_pasien, current_user->username);
+
+    if (idx == -1)
+    {
+        printf("Data pasien milik Anda tidak ditemukan.\n");
+        return;
+    }
+
+    Pasien *current_pasien = &db_pasien->pasien[idx];
+    int ruangan_antrian_pasien;
+    int posisi_pasien;
+    searchPasienInAntrian(*denah_rs, db_pasien, current_pasien, &ruangan_antrian_pasien, &posisi_pasien);
+
+    if (ruangan_antrian_pasien == IDX_UNDEFF)
+    {
+        printf("Pembatalan antrian gagal! Anda tidak sedang terdaftar dalam antrian manapun!\n");
+    }
+    else
+    {
+        int row = ruangan_antrian_pasien / denah_rs->kolom;
+        int col = ruangan_antrian_pasien % denah_rs->kolom;
+        int indeks_pasien_dilist = posisi_pasien - 1;
+        int id_pasien_dihapus;
+        deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_dilist, &id_pasien_dihapus);
+        printf("%d\n", id_pasien_dihapus);
+
+        char ruanganStr[10];
+        printf("Anda berhasil keluar dari antrian %s di ruangan %s! \n", denah_rs->grid[row][col].dokter->data->username, ruanganStr);
+    }
+}

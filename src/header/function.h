@@ -65,6 +65,8 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 
 /***** DOKTER : DATABASE *****/
 void createDatabaseDokter(DatabaseDokter *dd);
@@ -152,6 +154,7 @@ void enqueue(Queue *q, int value);
 int dequeue(Queue *q);
 int indexofQueue(Queue *q, int value);
 void copyQueue(Queue *qIn, Queue *qOut);
+void moveFirst(Queue *Q, int value);
 
 /***** ADT MAP : FUNGSI PRIMITIF *****/
 void createMapObatPenyakit(MapObatPenyakit *map);
