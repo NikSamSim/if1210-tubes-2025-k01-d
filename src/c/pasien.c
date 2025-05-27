@@ -680,7 +680,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
             Ruangan *r = &d->grid[i][j];
             if (r->dokter != NULL)
             {
-                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang)\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->jumlah_pasien + r->jumlah_antrian);
+                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->jumlah_pasien + r->jumlah_antrian, r->dokter->aura);
                 ruangan_tersedia[count][0] = i;
                 ruangan_tersedia[count][1] = j;
                 count++;
