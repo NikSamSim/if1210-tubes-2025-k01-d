@@ -10,7 +10,7 @@ void clearInputBuffer()
         ;
 }
 
-void validasiAkses(Pengguna *current_user, boolean *status_login, const char role)
+void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
 {
     if (!status_login)
     {
