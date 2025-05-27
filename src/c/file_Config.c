@@ -308,7 +308,8 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 int banyak_obat = lengthStack(&dbPasien->pasien[i].perut);
                 for (int j = 0; j < banyak_obat; j++)
                 {
-                    Obat o = pop(&dbPasien->pasien[i].perut);
+                    Obat o;
+                    pop(&dbPasien->pasien[i].perut, &o);
                     insertFirstListObat(&list_obat_pasien, &o);
                 }
 

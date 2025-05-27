@@ -22,15 +22,10 @@ void fiturDokter();
 void fiturManager();
 
 /***** UTILS *****/
-void help(Pengguna *current_user,
-          Manager *manager,
-          DatabaseDokter *db_dokter,
-          DatabasePasien *db_pasien);
-int hitungManager(Manager *manager);
-int hitungDokter(DatabaseDokter *db_dokter);
-int hitungPasien(DatabasePasien *db_pasien);
+void clearInputBuffer();
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
+int lastIdxUser(DatabasePengguna *db);
 
 /***** PENGGUNA : DATABASE *****/
 void createDatabaseUser(DatabasePengguna *db);
@@ -41,6 +36,13 @@ int searchUser(DatabasePengguna *db, const char *username);
 void freeDatabasePengguna(DatabasePengguna *db);
 
 /***** PENGGUNA : FITUR *****/
+void help(Pengguna *current_user,
+          Manager *manager,
+          DatabaseDokter *db_dokter,
+          DatabasePasien *db_pasien);
+int hitungManager(Manager *manager);
+int hitungDokter(DatabaseDokter *db_dokter);
+int hitungPasien(DatabasePasien *db_pasien);
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login);
 void lihatAkun(Pengguna *current_user, boolean *status_login);
@@ -139,7 +141,7 @@ int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, Obat *val);
-Obat pop(Stack *s);
+void pop(Stack *s, Obat *o);
 Obat peek(Stack *s);
 void freeStack(Stack *s);
 

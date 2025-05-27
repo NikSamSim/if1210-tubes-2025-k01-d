@@ -100,7 +100,7 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
         {
             Pengguna p;
             memset(&p, 0, sizeof(Pengguna));
-            p.id = db->jumlah + 1;
+            p.id = lastIdxUser(db) + 1;
             strcpy(p.username, username);
             strcpy(p.password, password);
             strcpy(p.role, "dokter");
@@ -167,11 +167,10 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
     {
         char username[MAX_CAPACITY];
         char ruanganStr[10];
-        while (getchar() != '\n')
-            ;
+
         printf("Username: ");
         scanf("%s", username);
-        printf("Ruangan: ");
+        printf("Ruangan : ");
         scanf("%s", ruanganStr);
 
         printf("\n");

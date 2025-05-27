@@ -5,13 +5,6 @@
 #include "header/adt.h"
 #include "header/boolean.h"
 
-void clearInputBuffer()
-{
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF)
-        ;
-}
-
 int main(int argc, char *argv[])
 {
     // Input Folder Buka
@@ -56,22 +49,21 @@ int main(int argc, char *argv[])
     // D03 - Load
     printf("Loading...\n");
     loadFiles(nama_folder_buka, &d, &db, &dp, &dd, &dob, &dpy, &dbOP, &manager);
-    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
     printf("\n");
 
-    boolean first_time = TRUE;
+    nimonsHi();
+    nimonsHospital();
+    printf("Selamat datang kembali di Rumah Sakit Nimons!\n");
+    printf("Tekan ENTER untuk melanjutkan...");
+    while (getchar() != '\n')
+        ;
+    clearScreen();
 
     // Masukan Perintah
     char perintah[20];
 
     while (1)
     {
-        if (first_time)
-        {
-            nimonsHi();
-            first_time = FALSE;
-        }
-
         nimonsHospital();
 
         if (!status_login)
@@ -83,19 +75,23 @@ int main(int argc, char *argv[])
         else if (strcmp(current_user.role, "manager") == 0)
             fiturManager();
 
+        printf("\n");
         perintahPage();
         printf(">>> ");
         fgets(perintah, sizeof(perintah), stdin);
         perintah[strcspn(perintah, "\n")] = 0;
+
         // FO1 - Login
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
+            clearInputBuffer();
         }
         // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)
         {
             registerPasien(&db, &dp, &status_login);
+            clearInputBuffer();
         }
         // F03 - Logout
         else if (strcmp(perintah, "LOGOUT") == 0)
@@ -106,6 +102,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
             lupaPassword(&db, &status_login);
+            clearInputBuffer();
         }
         // F05 - Menu & Help
         else if (strcmp(perintah, "HELP") == 0)
@@ -120,15 +117,18 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
             lihatDetailRuangan(d, db, &status_login);
+            clearInputBuffer();
         }
         // F07 - Lihat User
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
             lihatUser(&db, &dp);
+            clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
             lihatPasien(&db, &dp, current_user);
+            clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
@@ -139,19 +139,23 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
             cariUser(&db, &dp, &current_user);
+            clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
             cariPasien(&dp, &current_user);
+            clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
             cariDokter(&dd, &current_user);
+            clearInputBuffer();
         }
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
         {
             lihatSeluruhAntrian(d, db, dp, &current_user);
+            clearInputBuffer();
         }
         // F10 - Tambah Dokter
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
@@ -161,6 +165,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "ASSIGN_DOKTER") == 0)
         {
             assignDokter(&d, &dd, &current_user, &status_login);
+            clearInputBuffer();
         }
         // F11 - Diagnosis
         else if (strcmp(perintah, "DIAGNOSIS") == 0)
@@ -181,6 +186,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
         {
             daftarCheckup(&d, &db, &dp, &current_user, &status_login);
+            clearInputBuffer();
         }
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)
@@ -205,6 +211,11 @@ int main(int argc, char *argv[])
         // F18 - Exit
         else if (strcmp(perintah, "EXIT") == 0)
         {
+            keluarProgram(&d, &db, &dp, &dd, &dpy, &dob, &dbOP, &manager, &status_login);
+            clearInputBuffer();
+            printf("\nTekan ENTER untuk melanjutkan...");
+            while (getchar() != '\n')
+                ;
             break;
         }
         // B06 - Mainin Antrian
@@ -226,20 +237,12 @@ int main(int argc, char *argv[])
             printf("Perintah tidak dikenali.\n");
         }
 
-        if (strcmp(perintah, "LOGIN") == 0 || strcmp(perintah, "REGISTER") == 0 || strcmp(perintah, "LIHAT_DENAH") == 0 || strcmp(perintah, "LIHAT_RUANGAN") == 0 || strcmp(perintah, "LIHAT_USER") == 0 || strcmp(perintah, "LIHAT_PASIEN") == 0 || strcmp(perintah, "LIHAT_DOKTER") == 0 || strcmp(perintah, "CARI_USER") == 0 || strcmp(perintah, "CARI_PASIEN") == 0 || strcmp(perintah, "CARI_DOKTER") || strcmp(perintah, "SAVE") == 0)
-        {
-            clearInputBuffer();
-        }
-
         printf("\nTekan ENTER untuk melanjutkan...");
         while (getchar() != '\n')
             ;
         clearScreen();
     }
 
-    clearScreen();
-    nimonsHospital();
-    keluarProgram(&d, &db, &dp, &dd, &dpy, &dob, &dbOP, &manager, &status_login);
     clearScreen();
     thankYou();
     nimonsBye();
