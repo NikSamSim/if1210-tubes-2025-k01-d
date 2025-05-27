@@ -1,0 +1,325 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "adt.h"
+#include "function.h"
+
+int ambilAngka(const char *str, int *index)
+{
+    int result = 0;
+    while (str[*index] == ' ' || str[*index] == '\n')
+        (*index)++;
+
+    while (str[*index] >= '0' && str[*index] <= '9')
+    {
+        result = result * 10 + (str[*index] - '0');
+        (*index)++;
+    }
+
+    return result;
+}
+
+void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat)
+{
+    char config_file_name[150];
+    sprintf(config_file_name, "%s/config.txt", folderPath);
+
+    FILE *fp = fopen(config_file_name, "r");
+    if (!fp)
+    {
+        printf("Gagal membuka file konfigurasi.\n");
+        exit(1);
+    }
+
+    char line[256];
+    int idx;
+
+    fgets(line, sizeof(line), fp);
+    idx = 0;
+    d->baris = ambilAngka(line, &idx);
+    d->kolom = ambilAngka(line, &idx);
+
+    fgets(line, sizeof(line), fp);
+    idx = 0;
+    d->kapasitas_ruangan = ambilAngka(line, &idx);
+    d->kapasitas_antrian = ambilAngka(line, &idx);
+
+    int total = d->baris * d->kolom;
+
+    d->grid = malloc(sizeof(Ruangan *) * d->baris);
+    for (int i = 0; i < d->baris; i++)
+    {
+        d->grid[i] = malloc(sizeof(Ruangan) * d->kolom);
+    }
+
+    for (int i = 0; i < total; i++)
+    {
+        int x = i / d->kolom;
+        int y = i % d->kolom;
+
+        d->grid[x][y].dokter = NULL;
+        d->grid[x][y].jumlah_pasien = 0;
+
+        createQueue(&d->grid[x][y].antrian);
+        createQueue(&d->grid[x][y].pasien);
+
+        if (fgets(line, sizeof(line), fp) == NULL)
+        {
+            printf("Baris data untuk ruangan ke-%d hilang!\n", i + 1);
+            break;
+        }
+
+        idx = 0;
+        int dokterId = ambilAngka(line, &idx);
+
+        if (dokterId != 0)
+        {
+            for (int j = 0; j < dbDok->jumlah; j++)
+            {
+                if (dbDok->dokter[j].data->id == dokterId)
+                {
+                    d->grid[x][y].dokter = &dbDok->dokter[j];
+                    dbDok->dokter[j].ruang = i;
+                    break;
+                }
+            }
+        }
+
+        // ambil dalam ruangan
+        int count = 0;
+        while (count < d->kapasitas_ruangan && line[idx] != '\0')
+        {
+            int pasienId = ambilAngka(line, &idx);
+            if (pasienId == 0)
+                break;
+            enqueue(&d->grid[x][y].pasien, pasienId);
+            count++;
+        }
+        d->grid[x][y].jumlah_pasien = count;
+
+        // ambil antrian
+        count = 0;
+        while (count < d->kapasitas_antrian && line[idx] != '\0')
+        {
+            int antrianId = ambilAngka(line, &idx);
+            if (antrianId == 0)
+                break;
+            enqueue(&d->grid[x][y].antrian, antrianId);
+            count++;
+        }
+        d->grid[x][y].jumlah_antrian = count;
+    }
+
+    // Memproses pasien yang punya obat
+    int jumlahPasien = 0;
+    if (fgets(line, sizeof(line), fp))
+    {
+        idx = 0;
+        jumlahPasien = ambilAngka(line, &idx);
+    }
+
+    // Memproses inventory pasien
+    for (int i = 0; i < jumlahPasien; i++)
+    {
+        if (fgets(line, sizeof(line), fp))
+        {
+            idx = 0;
+            int id_pasien = ambilAngka(line, &idx);
+            int index_pasien;
+            int count = 0;
+            for (int j = 0; j < dbPasien->jumlah; j++)
+            {
+                if (dbPasien->pasien[j].data->id == id_pasien)
+                {
+                    index_pasien = j;
+
+                    while (line[idx] != '0' && count < MAX_CAPACITY)
+                    {
+                        int obatID = ambilAngka(line, &idx);
+                        if (obatID == 0)
+                            break;
+                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID;
+
+                        for (int k = 0; k < dbObat->jumlah; k++)
+                        {
+                            if (dbObat->data[k].id == obatID)
+                            {
+                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama);
+                            }
+                        }
+                        count++;
+                        dbPasien->pasien[index_pasien].inventory.jumlah++;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    // Memproses jumlah pasien yang sudah sempat memakan obatnya dan obatnya berada di perut pasien
+    int jumlahPasienStack = 0;
+    if (fgets(line, sizeof(line), fp))
+    {
+        idx = 0;
+        jumlahPasienStack = ambilAngka(line, &idx);
+    }
+
+    // Memproses tiap stack perut pasien
+    for (int i = 0; i < jumlahPasienStack; i++)
+    {
+        if (fgets(line, sizeof(line), fp))
+        {
+            idx = 0;
+            int id_pasien = ambilAngka(line, &idx);
+            int index_pasien;
+            int count = 0;
+
+            for (int j = 0; j < dbPasien->jumlah; j++)
+            {
+                if (dbPasien->pasien[j].data->id == id_pasien)
+                {
+
+                    index_pasien = j;
+
+                    while (line[idx] != '\0' && count < MAX_CAPACITY)
+                    {
+                        int obatId = ambilAngka(line, &idx);
+                        if (obatId == 0)
+                            break;
+
+                        for (int k = 0; k < dbObat->jumlah; k++)
+                        {
+                            if (dbObat->data[k].id == obatId)
+                            {
+                                Obat obat_diminum = dbObat->data[k];
+                                push(&dbPasien->pasien[index_pasien].perut, &obat_diminum);
+                            }
+                        }
+
+                        count++;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    fclose(fp);
+}
+
+void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
+{
+    char filename[100];
+    snprintf(filename, sizeof(filename), "%s/config.txt", nama_folder_tutup);
+    FILE *fp = fopen(filename, "w");
+    if (!fp)
+    {
+        printf("Gagal membuka file %s untuk ditulis.\n", filename);
+        return;
+    }
+
+    fprintf(fp, "%d %d\n", d->baris, d->kolom);
+    fprintf(fp, "%d %d\n", d->kapasitas_ruangan, d->kapasitas_antrian);
+
+    for (int i = 0; i < d->baris; i++)
+    {
+        for (int j = 0; j < d->kolom; j++)
+        {
+            if (d->grid[i][j].dokter != NULL)
+            {
+                fprintf(fp, "%d ", d->grid[i][j].dokter->data->id);
+                if (isQueueEmpty(&d->grid[i][j].pasien) && isQueueEmpty(&d->grid[i][j].antrian))
+                {
+                    fprintf(fp, "0");
+                }
+                else
+                {
+                    if (!isQueueEmpty(&d->grid[i][j].pasien))
+                    {
+                        for (int k = 0; k < d->grid[i][j].jumlah_pasien; k++)
+                        {
+                            int id_pasien = dequeue(&d->grid[i][j].pasien);
+                            fprintf(fp, "%d ", id_pasien);
+                        }
+                    }
+                    if (!isQueueEmpty(&d->grid[i][j].antrian))
+                    {
+                        for (int k = 0; k < d->grid[i][j].jumlah_antrian; k++)
+                        {
+                            int id_pasien = dequeue(&d->grid[i][j].antrian);
+                            fprintf(fp, "%d ", id_pasien);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                fprintf(fp, "0 ");
+            }
+
+            fprintf(fp, "\n");
+        }
+    }
+
+    int count_inventory_terisi = 0;
+    int count_minum_obat = 0;
+    for (int i = 0; i < dbPasien->jumlah; i++)
+    {
+        if (!isListObatEmpty(&dbPasien->pasien[i].inventory))
+        {
+            count_inventory_terisi++;
+        }
+
+        if (!isStackEmpty(&dbPasien->pasien[i].perut))
+        {
+            count_minum_obat++;
+        }
+    }
+
+    fprintf(fp, "%d\n", count_inventory_terisi);
+    if (count_inventory_terisi > 0)
+    {
+        for (int i = 0; i < dbPasien->jumlah; i++)
+        {
+            if (!isListObatEmpty(&dbPasien->pasien[i].inventory))
+            {
+                fprintf(fp, "%d ", dbPasien->pasien[i].data->id);
+                for (int j = 0; j < dbPasien->pasien[i].inventory.jumlah; j++)
+                {
+                    fprintf(fp, "%d ", dbPasien->pasien[i].inventory.data[j].id);
+                }
+                fprintf(fp, "\n");
+            }
+        }
+    }
+
+    fprintf(fp, "%d\n", count_minum_obat);
+    if (count_minum_obat > 0)
+    {
+        for (int i = 0; i < dbPasien->jumlah; i++)
+        {
+            if (!isStackEmpty(&dbPasien->pasien[i].perut))
+            {
+                fprintf(fp, "%d ", dbPasien->pasien[i].data->id);
+
+                ListObat list_obat_pasien;
+                createListObat(&list_obat_pasien);
+
+                int banyak_obat = lengthStack(&dbPasien->pasien[i].perut);
+                for (int j = 0; j < banyak_obat; j++)
+                {
+                    Obat o = pop(&dbPasien->pasien[i].perut);
+                    insertFirstListObat(&list_obat_pasien, &o);
+                }
+
+                for (int j = 0; j < list_obat_pasien.jumlah; j++)
+                {
+                    fprintf(fp, "%d ", list_obat_pasien.data[j].id);
+                }
+                fprintf(fp, "\n");
+            }
+        }
+    }
+
+    fclose(fp);
+}

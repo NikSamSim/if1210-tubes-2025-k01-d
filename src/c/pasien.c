@@ -47,6 +47,18 @@ int searchPasien(DatabasePasien *dp, const char *username)
     return -1;
 }
 
+int searchPasienById(DatabasePasien *dp, int id_pasien)
+{
+    for (int i = 0; i < dp->jumlah; i++)
+    {
+        if (dp->pasien[i].data->id == id_pasien)
+        {
+            return i;
+        }
+    }
+    return IDX_UNDEFF;
+}
+
 void printPasien(DatabasePasien *dp)
 {
     for (int i = 0; i < dp->jumlah; i++)
@@ -90,30 +102,6 @@ void freeRiwayatPenyakit(Pasien *p)
     p->riwayat_penyakit[0] = '\0';
 }
 
-int searchIndeksPenyakit(DatabasePenyakit *dpy, const char *nama_penyakit)
-{
-    for (int i = 0; i < dpy->jumlah; i++)
-    {
-        if (strcmp(dpy->data[i].nama_penyakit, nama_penyakit) == 0)
-        {
-            return i;
-        }
-    }
-    return IDX_UNDEFF;
-}
-
-int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int idx)
-{
-    for (int i = 0; i < m->nEff; i++)
-    {
-        if (m->data[i].id_penyakit == idx)
-        {
-            return i;
-        }
-    }
-    return IDX_UNDEFF;
-}
-
 boolean compareListObat(Stack *perut, ListObat list_obat_dokter)
 {
     if (perut->idx_top + 1 != list_obat_dokter.jumlah)
@@ -132,7 +120,6 @@ boolean compareListObat(Stack *perut, ListObat list_obat_dokter)
     return TRUE;
 }
 
-/*
 void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
@@ -167,11 +154,10 @@ void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_
     {
         if (i > 0)
             printf(" -> ");
-        printf("%s", pasien->inventory.data[i]);
+        printf("%s", pasien->inventory.data[i].nama);
     }
     printf("\n");
 }
-*/
 
 int idxRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 {
@@ -249,7 +235,7 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
     scanf("%d", &x);
     x--;
 
-    int indeks_penyakit = searchIndeksPenyakit(dpy, current_pasien->riwayat_penyakit);
+    int indeks_penyakit = searchPenyakitByNama(dpy, current_pasien->riwayat_penyakit);
     int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
     ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
 
@@ -379,7 +365,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
         return;
     }
 
-    int indeks_penyakit = searchIndeksPenyakit(dpy, current_pasien->riwayat_penyakit);
+    int indeks_penyakit = searchPenyakitByNama(dpy, current_pasien->riwayat_penyakit);
     int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
 
     ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;

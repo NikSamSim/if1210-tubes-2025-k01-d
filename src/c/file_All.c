@@ -5,6 +5,24 @@
 #include "adt.h"
 #include "function.h"
 
+int doesFolderExist(const char *nama_folder)
+{
+    DIR *dir = opendir(nama_folder);
+    if (dir)
+    {
+        closedir(dir);
+        return 1;
+    }
+    return 0;
+}
+
+void makeFolder(const char *nama_folder)
+{
+    char perintah[MAX_CAPACITY];
+    snprintf(perintah, sizeof(perintah), "mkdir %s", nama_folder);
+    system(perintah);
+}
+
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager)
 {
     if (!doesFolderExist(nama_folder_buka))
@@ -17,7 +35,7 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabaseP
     loadObat(nama_folder_buka, dob);
     loadPenyakit(nama_folder_buka, dpy);
     loadObatPenyakit(nama_folder_buka, dob, m);
-    muatDenahDariConfig(nama_folder_buka, d, dd, db, dp, dob);
+    loadConfig(nama_folder_buka, d, dd, db, dp, dob);
 }
 
 void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager)
@@ -37,7 +55,7 @@ void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokte
     saveUser(db, dp, nama_folder_tutup);
     savePenyakit(dpy, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
-    savePenyakitObat(dbOP, nama_folder_tutup);
+    saveObatPenyakit(dbOP, nama_folder_tutup);
     saveConfig(d, dp, nama_folder_tutup);
 
     loadFiles(nama_folder_tutup, d, db, dp, dd, dob, dpy, dbOP, manager);

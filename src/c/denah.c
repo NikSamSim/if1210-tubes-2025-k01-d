@@ -5,209 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-int ambilAngka(const char *str, int *index)
-{
-    int result = 0;
-    while (str[*index] == ' ' || str[*index] == '\n')
-        (*index)++;
-
-    while (str[*index] >= '0' && str[*index] <= '9')
-    {
-        result = result * 10 + (str[*index] - '0');
-        (*index)++;
-    }
-
-    return result;
-}
-
-void muatDenahDariConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat)
-{
-    char config_file_name[150];
-    sprintf(config_file_name, "%s/config.txt", folderPath);
-
-    FILE *fp = fopen(config_file_name, "r");
-    if (!fp)
-    {
-        printf("Gagal membuka file konfigurasi.\n");
-        exit(1);
-    }
-
-    char line[256];
-    int idx;
-
-    fgets(line, sizeof(line), fp);
-    idx = 0;
-    d->baris = ambilAngka(line, &idx);
-    d->kolom = ambilAngka(line, &idx);
-
-    fgets(line, sizeof(line), fp);
-    idx = 0;
-    d->kapasitas_ruangan = ambilAngka(line, &idx);
-    d->kapasitas_antrian = ambilAngka(line, &idx);
-
-    int total = d->baris * d->kolom;
-
-    d->grid = malloc(sizeof(Ruangan *) * d->baris);
-    for (int i = 0; i < d->baris; i++)
-    {
-        d->grid[i] = malloc(sizeof(Ruangan) * d->kolom);
-    }
-
-    for (int i = 0; i < total; i++)
-    {
-        int x = i / d->kolom;
-        int y = i % d->kolom;
-
-        d->grid[x][y].dokter = NULL;
-        d->grid[x][y].jumlah_pasien = 0;
-
-        createQueue(&d->grid[x][y].antrian);
-        createQueue(&d->grid[x][y].pasien);
-
-        if (fgets(line, sizeof(line), fp) == NULL)
-        {
-            printf("Baris data untuk ruangan ke-%d hilang!\n", i + 1);
-            break;
-        }
-
-        idx = 0;
-        int dokterId = ambilAngka(line, &idx);
-
-        if (dokterId != 0)
-        {
-            for (int j = 0; j < dbDok->jumlah; j++)
-            {
-                if (dbDok->dokter[j].data->id == dokterId)
-                {
-                    d->grid[x][y].dokter = &dbDok->dokter[j];
-                    dbDok->dokter[j].ruang = i;
-                    break;
-                }
-            }
-        }
-
-        // ambil dalam ruangan
-        int count = 0;
-        while (count < d->kapasitas_ruangan && line[idx] != '\0')
-        {
-            int pasienId = ambilAngka(line, &idx);
-            if (pasienId == 0)
-                break;
-            enqueue(&d->grid[x][y].pasien, pasienId);
-            count++;
-        }
-        d->grid[x][y].jumlah_pasien = count;
-
-        // ambil antrian
-        count = 0;
-        while (count < d->kapasitas_antrian && line[idx] != '\0')
-        {
-            int antrianId = ambilAngka(line, &idx);
-            if (antrianId == 0)
-                break;
-            enqueue(&d->grid[x][y].antrian, antrianId);
-            count++;
-        }
-        d->grid[x][y].jumlah_antrian = count;
-    }
-
-    // Memproses pasien yang punya obat
-    int jumlahPasien = 0;
-    if (fgets(line, sizeof(line), fp))
-    {
-        idx = 0;
-        jumlahPasien = ambilAngka(line, &idx);
-    }
-
-    // Memproses inventory pasien
-    for (int i = 0; i < jumlahPasien; i++)
-    {
-        if (fgets(line, sizeof(line), fp))
-        {
-            idx = 0;
-            int id_pasien = ambilAngka(line, &idx);
-            int index_pasien;
-            int count = 0;
-            for (int j = 0; j < dbPasien->jumlah; j++)
-            {
-                if (dbPasien->pasien[j].data->id == id_pasien)
-                {
-                    index_pasien = j;
-
-                    while (line[idx] != '0' && count < MAX_CAPACITY)
-                    {
-                        int obatID = ambilAngka(line, &idx);
-                        if (obatID == 0)
-                            break;
-                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID;
-
-                        for (int k = 0; k < dbObat->jumlah; k++)
-                        {
-                            if (dbObat->data[k].id == obatID)
-                            {
-                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama);
-                            }
-                        }
-                        count++;
-                        dbPasien->pasien[index_pasien].inventory.jumlah++;
-                    }
-                    break;
-                }
-            }
-        }
-    }
-
-    // Memproses jumlah pasien yang sudah sempat memakan obatnya dan obatnya berada di perut pasien
-    int jumlahPasienStack = 0;
-    if (fgets(line, sizeof(line), fp))
-    {
-        idx = 0;
-        jumlahPasienStack = ambilAngka(line, &idx);
-    }
-
-    // Memproses tiap stack perut pasien
-    for (int i = 0; i < jumlahPasienStack; i++)
-    {
-        if (fgets(line, sizeof(line), fp))
-        {
-            idx = 0;
-            int id_pasien = ambilAngka(line, &idx);
-            int index_pasien;
-            int count = 0;
-
-            for (int j = 0; j < dbPasien->jumlah; j++)
-            {
-                if (dbPasien->pasien[j].data->id == id_pasien)
-                {
-
-                    index_pasien = j;
-
-                    while (line[idx] != '\0' && count < MAX_CAPACITY)
-                    {
-                        int obatId = ambilAngka(line, &idx);
-                        if (obatId == 0)
-                            break;
-
-                        for (int k = 0; k < dbObat->jumlah; k++)
-                        {
-                            if (dbObat->data[k].id == obatId)
-                            {
-                                Obat obat_diminum = dbObat->data[k];
-                                push(&dbPasien->pasien[index_pasien].perut, &obat_diminum);
-                            }
-                        }
-
-                        count++;
-                    }
-                    break;
-                }
-            }
-        }
-    }
-
-    fclose(fp);
-}
-
 void lihatDenah(Denah d, boolean *status_login)
 {
     printf("\n------------- DENAH RUANGAN RUMAH SAKIT NIMONS -------------\n");
@@ -307,7 +104,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
     printf("------------------------------------------------------------\n");
 }
 
-void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user)
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Pengguna *current_user)
 {
     if (strcmp(current_user->role, "manager") != 0)
     {
@@ -359,21 +156,22 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, Pengguna *current_user)
                     }
                     else
                     {
-                        LinkedListInt *curr = r->pasien.idxHead;
-                        int nomor = 1;
-                        while (curr != NULL && curr->infoint != 0)
+
+                        Queue pasien_diruangan = r->pasien;
+                        int posisi = 1;
+                        while (!isQueueEmpty(&pasien_diruangan))
                         {
-                            int id = curr->infoint;
-                            for (int j = 0; j < db.jumlah; j++)
+                            int id_pasien = dequeue(&pasien_diruangan);
+                            int indeks_pasien = searchPasienById(&dp, id_pasien);
+                            if (indeks_pasien == IDX_UNDEFF)
                             {
-                                if (db.pengguna[j].id == id)
-                                {
-                                    printf("  %d. %s\n", nomor, db.pengguna[j].username);
-                                    break;
-                                }
+                                printf("%d. -\n", posisi);
                             }
-                            curr = curr->next;
-                            nomor++;
+                            else
+                            {
+                                printf("%d. %s\n", posisi, dp.pasien[indeks_pasien].data->username);
+                            }
+                            posisi++;
                         }
                     }
 

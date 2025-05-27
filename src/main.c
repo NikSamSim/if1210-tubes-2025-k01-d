@@ -45,8 +45,8 @@ int main(int argc, char *argv[])
     strcpy(current_user.role, "");
 
     // Inisialisasi Database Awal
-    initDatabaseObat(&dob);
-    initDatabasePenyakit(&dpy);
+    createDatabaseObat(&dob);
+    createDatabasePenyakit(&dpy);
 
     // initMapObatPenyakit(&dbOP);
     createDatabaseUser(&db);
@@ -151,7 +151,7 @@ int main(int argc, char *argv[])
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
         {
-            lihatSeluruhAntrian(d, db, &current_user);
+            lihatSeluruhAntrian(d, db, dp, &current_user);
         }
         // F10 - Tambah Dokter
         else if (strcmp(perintah, "TAMBAH_DOKTER") == 0)
@@ -184,7 +184,7 @@ int main(int argc, char *argv[])
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)
         {
-        }
+                }
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {

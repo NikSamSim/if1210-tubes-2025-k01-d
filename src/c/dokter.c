@@ -40,7 +40,7 @@ void addNewDokter(DatabaseDokter *dd, Pengguna p)
     dd->dokter[dd->jumlah++] = dokter_baru;
 }
 
-int searchDokter(DatabaseDokter *dd, const char *username)
+int searchDokterByUsername(DatabaseDokter *dd, const char *username)
 {
     for (int i = 0; i < dd->jumlah; i++)
     {
@@ -49,7 +49,19 @@ int searchDokter(DatabaseDokter *dd, const char *username)
             return i;
         }
     }
-    return -1;
+    return IDX_UNDEFF;
+}
+
+int searchDokterByiD(DatabaseDokter *db_dokter, int *id_dokter)
+{
+    for (int i = 0; i < db_dokter->jumlah; i++)
+    {
+        if (&db_dokter->dokter[i].data->id == id_dokter)
+        {
+            return i;
+        }
+    }
+    return IDX_UNDEFF;
 }
 
 void freeDatabaseDokter(DatabaseDokter *dd)
@@ -173,7 +185,7 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
             return;
         }
 
-        int found = searchDokter(dd, username);
+        int found = searchDokterByUsername(dd, username);
         if (found == -1)
         {
             printf("Tidak ada dokter dengan username %s!\n", username);
@@ -295,7 +307,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
             }
         }
 
-        int indeks_penyakit = searchIndeksPenyakit(dpy, patientdata->riwayat_penyakit);
+        int indeks_penyakit = searchPenyakitByNama(dpy, patientdata->riwayat_penyakit);
         if (indeks_penyakit != IDX_UNDEFF)
         {
             char namaPenyakit[100];

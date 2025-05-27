@@ -3,19 +3,19 @@
 #include "function.h"
 #include "adt.h"
 
-int hitungManager(Manager *mgr)
+int hitungManager(Manager *manager)
 {
-    return (strlen(mgr->data.username) > 0) ? 1 : 0;
+    return (strlen(manager->data.username) > 0) ? 1 : 0;
 }
 
-int hitungDokter(DatabaseDokter *dd)
+int hitungDokter(DatabaseDokter *db_dokter)
 {
-    return dd->jumlah;
+    return db_dokter->jumlah;
 }
 
-int hitungPasien(DatabasePasien *dp)
+int hitungPasien(DatabasePasien *db_pasien)
 {
-    return dp->jumlah;
+    return db_pasien->jumlah;
 }
 
 void helpFootnote()
@@ -71,9 +71,9 @@ void helpPasien(char *username)
 }
 
 void help(Pengguna *current_user,
-          Manager *mgr,
-          DatabaseDokter *dd,
-          DatabasePasien *dp)
+          Manager *manger,
+          DatabaseDokter *db_dokter,
+          DatabasePasien *db_pasien)
 {
     if (strcmp(current_user->role, "") == 0)
     {
@@ -81,7 +81,7 @@ void help(Pengguna *current_user,
     }
     else if (strcmp(current_user->role, "manager") == 0)
     {
-        helpManager(current_user->username, mgr, dd, dp);
+        helpManager(current_user->username, manger, db_dokter, db_pasien);
     }
     else if (strcmp(current_user->role, "dokter") == 0)
     {
@@ -91,4 +91,15 @@ void help(Pengguna *current_user,
     {
         helpPasien(current_user->username);
     }
+}
+
+void parseCSVField(char *dest, FILE *fp, char delimiter)
+{
+    int i = 0;
+    char c;
+    while ((c = fgetc(fp)) != delimiter && c != '\n' && c != EOF)
+    {
+        dest[i++] = c;
+    }
+    dest[i] = '\0';
 }
