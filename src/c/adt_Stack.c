@@ -42,18 +42,16 @@ void push(Stack *s, Obat *val)
     }
 }
 
-Obat pop(Stack *s)
+void pop(Stack *s, Obat *o)
 {
-    Obat kosong = {0, ""};
     if (!isStackEmpty(s))
     {
-        Obat val = *(s->data[s->idx_top]);
+        o->id = s->data[s->idx_top]->id;
+        strcpy(o->nama, s->data[s->idx_top]->nama);
         free(s->data[s->idx_top]);
         s->data[s->idx_top] = NULL;
         s->idx_top--;
-        return val;
     }
-    return kosong;
 }
 
 Obat peek(Stack *s)
