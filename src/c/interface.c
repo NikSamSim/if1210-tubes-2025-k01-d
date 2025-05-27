@@ -112,11 +112,11 @@ void fiturPasien()
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
-    printf("\t\t\t\t\t\t\t\t\t+---------------------------+\n");
-    printf("\t\t\t\t\t\t\t\t\t|                           |\n");
-    printf("\t\t\t\t\t\t\t\t\t|           EXIT            |\n");
-    printf("\t\t\t\t\t\t\t\t\t|                           |\n");
-    printf("\t\t\t\t\t\t\t\t\t+---------------------------+\n\n");
+    printf("\t\t\t\t\t                               +---------------------------+\n");
+    printf("\t\t\t\t\t                               |                           |\n");
+    printf("\t\t\t\t\t                               |           EXIT            |\n");
+    printf("\t\t\t\t\t                               |                           |\n");
+    printf("\t\t\t\t\t                               +---------------------------+\n\n");
 }
 
 void fiturDokter()
