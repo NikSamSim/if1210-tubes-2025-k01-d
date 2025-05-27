@@ -278,7 +278,7 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
     }
 };
 
-void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
     {
@@ -350,17 +350,21 @@ void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pe
         printNyawa(current_pasien->nyawa);
         if (current_pasien->nyawa == 0)
         {
-            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.");
-            /*
             int idx_ruangan_pasien = idxRuanganPasien(denah_rs, current_pasien);
             int row = idx_ruangan_pasien / denah_rs->kolom;
             int col = idx_ruangan_pasien % denah_rs->kolom;
-            deleteAtLinkedListInt(denah_rs->grid[row][col].);
-            */
+            int ruangan_pasien;
+            int indeks_pasien_diantrian;
+            searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien, &indeks_pasien_diantrian);
+            indeks_pasien_diantrian--;
+            int id_pasien_dihapus;
+            deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien, indeks_pasien_diantrian, &id_pasien_dihapus);
             deletePasien(dp, idx);
             *status_login = FALSE;
             strcpy(current_user->username, "");
             strcpy(current_user->role, "");
+
+            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.");
         }
     }
     else

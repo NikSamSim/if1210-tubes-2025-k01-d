@@ -189,7 +189,7 @@ int main(int argc, char *argv[])
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
-            minumObat(&dbOP, &dpy, &dp, &current_user, &status_login);
+            minumObat(&d, &dbOP, &dpy, &dp, &current_user, &status_login);
         }
         // F17 - Minum Penawar
         else if (strcmp(perintah, "PENAWAR") == 0)
