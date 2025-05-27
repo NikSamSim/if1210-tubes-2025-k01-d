@@ -130,13 +130,13 @@ void fiturDokter()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|         DIAGNOSIS         |  |          NGOBATIN         |  |      LUPA_PASSWORD        |\n");
+    printf("\t\t\t\t\t|         DIAGNOSIS         |  |          NGOBATIN         |  |        LIHAT_DOMPET       |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|           HELP            |  |           EXIT            |  |                           |\n");
+    printf("\t\t\t\t\t|      LUPA_PASSWORD        |  |           HELP            |  |           EXIT            |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 }
@@ -164,15 +164,15 @@ void fiturManager()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|       TAMBAH_DOKTER       |  |       ASSIGN_DOKTER       |  |      LUPA_PASSWORD        |\n");
+    printf("\t\t\t\t\t|       TAMBAH_DOKTER       |  |       ASSIGN_DOKTER       |  |      LIHAT_FINANSIAL      |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 
-    printf("\t\t\t\t\t\t\t+---------------------------+  +---------------------------+\n");
-    printf("\t\t\t\t\t\t\t|                           |  |                           |\n");
-    printf("\t\t\t\t\t\t\t|           HELP            |  |           EXIT            |\n");
-    printf("\t\t\t\t\t\t\t|                           |  |                           |\n");
-    printf("\t\t\t\t\t\t\t+---------------------------+  +---------------------------+\n\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t|      LUPA_PASSWORD        |  |           HELP            |  |           EXIT            |\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
 }
 
 void nimonsBye()

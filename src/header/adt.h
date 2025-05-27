@@ -59,6 +59,7 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
+    int banarich;
 } Pengguna;
 
 typedef struct
@@ -152,6 +153,7 @@ typedef struct
     Pengguna *data;
     int ruang;
     int aura;
+    int biaya;
 } Dokter;
 
 typedef struct

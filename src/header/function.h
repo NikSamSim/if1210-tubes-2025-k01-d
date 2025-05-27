@@ -31,6 +31,7 @@ int hitungDokter(DatabaseDokter *db_dokter);
 int hitungPasien(DatabasePasien *db_pasien);
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
+int randomNumber(int batas_bawah, int batas_atas);
 
 /***** PENGGUNA : DATABASE *****/
 void createDatabaseUser(DatabasePengguna *db);
@@ -64,7 +65,7 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
-void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Manager *manager, Pengguna *current_user, boolean *status_login);
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 
@@ -89,6 +90,7 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser);
 void cariDokter(DatabaseDokter *dd, Pengguna *currentUser);
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
+void lihatFinansial(Pengguna *current_user, boolean *status_login);
 
 /***** OBAT : DATABASE *****/
 void createDatabaseObat(DatabaseObat *db);

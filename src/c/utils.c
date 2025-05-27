@@ -103,3 +103,28 @@ void parseCSVField(char *dest, FILE *fp, char delimiter)
     }
     dest[i] = '\0';
 }
+
+unsigned long long seed = 1;
+
+const unsigned long long a = 1664525;
+const unsigned long long c = 1013904223;
+const unsigned long long m = 4294967296;
+
+unsigned int nextRandom()
+{
+    seed = (a * seed + c) % m;
+    return (unsigned int)seed;
+}
+
+int randomNumber(int batas_bawah, int batas_atas)
+{
+    if (batas_bawah > batas_atas)
+    {
+        int temp = batas_bawah;
+        batas_bawah = batas_atas;
+        batas_atas = temp;
+    }
+
+    unsigned int r = nextRandom();
+    return batas_bawah + (r % (batas_atas - batas_bawah + 1));
+}

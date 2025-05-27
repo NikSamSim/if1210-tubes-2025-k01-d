@@ -24,6 +24,7 @@ void addNewUser(DatabasePengguna *db, Pengguna pengguna_baru)
         }
         db->pengguna = slot_baru;
     }
+
     db->pengguna[db->jumlah++] = pengguna_baru;
 }
 
@@ -44,6 +45,7 @@ void lihatAkun(Pengguna *current_user, boolean *status_login)
         printf("ID\t\t : %d\n", current_user->id);
         printf("Username\t : %s\n", current_user->username);
         printf("Role\t\t : %s\n", current_user->role);
+        printf("Banarich\t : %d\n", current_user->banarich);
     }
 }
 
@@ -188,6 +190,19 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             {
                 temp[j++] = c;
             }
+        }
+
+        if (strcmp(p.role, "manager") == 0)
+        {
+            p.banarich = randomNumber(500, 1000);
+        }
+        else if (strcmp(p.role, "dokter") == 0)
+        {
+            p.banarich = randomNumber(20, 50);
+        }
+        else
+        {
+            p.banarich = randomNumber(5, 20);
         }
 
         addNewUser(db, p);

@@ -525,7 +525,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     freeRiwayatPenyakit(current_pasien);
 }
 
-void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Manager *manager, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
     {
@@ -680,7 +680,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
             Ruangan *r = &d->grid[i][j];
             if (r->dokter != NULL)
             {
-                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->jumlah_pasien + r->jumlah_antrian, r->dokter->aura);
+                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d - Biaya %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->jumlah_pasien + r->jumlah_antrian, r->dokter->aura, r->dokter->biaya);
                 ruangan_tersedia[count][0] = i;
                 ruangan_tersedia[count][1] = j;
                 count++;
@@ -702,11 +702,23 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
     int col = ruangan_tersedia[pilihan_dokter - 1][1];
     Ruangan *ruangan = &d->grid[row][col];
 
+    if (current_user->banarich < ruangan->dokter->biaya)
+    {
+        printf("Maaf Banarich kamu tidak cukup!\n");
+        printf("Silakan pilih dokter lain atau mainkan mesin gacha!\n");
+        return;
+    }
+
     if (ruangan->jumlah_pasien < d->kapasitas_ruangan)
     {
         enqueue(&ruangan->pasien, pasien->data->id);
         ruangan->jumlah_pasien++;
         pasien->status_checkup = 1;
+
+        current_user->banarich -= ruangan->dokter->biaya;
+        ruangan->dokter->data->banarich += ruangan->dokter->biaya * 0.2;
+        manager->data.banarich += ruangan->dokter->biaya * 0.8;
+
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
         printf("Posisi antrian Anda: %d\n", ruangan->jumlah_pasien);

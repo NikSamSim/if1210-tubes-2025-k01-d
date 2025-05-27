@@ -28,15 +28,17 @@ void addNewDokter(DatabaseDokter *dd, Pengguna p)
 
     Dokter dokter_baru;
     dokter_baru.data = malloc(sizeof(Pengguna));
+
     if (dokter_baru.data == NULL)
     {
         fprintf(stderr, "Gagal malloc untuk dokter_baru.data\n");
         exit(EXIT_FAILURE);
     }
     *(dokter_baru.data) = p;
-    dokter_baru.ruang = -1;
+    dokter_baru.ruang = IDX_UNDEFF;
     dokter_baru.aura = 0;
-
+    int biaya = randomNumber(3, 10);
+    dokter_baru.biaya = biaya;
     dd->dokter[dd->jumlah++] = dokter_baru;
 }
 
@@ -515,4 +517,21 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
         }
     }
+}
+
+void lihatDompet(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Maaf, Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, "dokter") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    printf("Banarich milik Anda saat ini adalah %d Banarich.\n", current_user->banarich);
 }
