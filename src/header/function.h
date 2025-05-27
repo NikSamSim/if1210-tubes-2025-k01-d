@@ -64,6 +64,7 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 /***** DOKTER : DATABASE *****/
 void createDatabaseDokter(DatabaseDokter *dd);

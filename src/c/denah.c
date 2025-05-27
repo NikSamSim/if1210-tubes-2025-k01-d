@@ -210,3 +210,4 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
     }
     printf("------------------------------------------------------------\n");
 }
+
