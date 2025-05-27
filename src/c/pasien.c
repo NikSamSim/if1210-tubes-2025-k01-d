@@ -59,6 +59,57 @@ int searchPasienById(DatabasePasien *dp, int id_pasien)
     return IDX_UNDEFF;
 }
 
+void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+{
+    for (int row = 0; row < denah_rs.baris; row++)
+    {
+        for (int col = 0; col < denah_rs.kolom; col++)
+        {
+            Queue pasien;
+            createQueue(&pasien);
+            copyQueue(&denah_rs.grid[row][col].pasien, &pasien);
+            for (int i = 0; i < denah_rs.grid[row][col].jumlah_pasien; i++)
+            {
+
+                int id_pasien = dequeue(&pasien);
+                if (id_pasien == pasien_dicari->data->id)
+                {
+                    *ruangan = row * col + col;
+                    *posisi = i + 1;
+                    return;
+                }
+            }
+        }
+    }
+    *ruangan = IDX_UNDEFF;
+    *posisi = IDX_UNDEFF;
+}
+
+void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+{
+    for (int row = 0; row < denah_rs.baris; row++)
+    {
+        for (int col = 0; col < denah_rs.kolom; col++)
+        {
+            Queue pasien;
+            createQueue(&pasien);
+            copyQueue(&denah_rs.grid[row][col].antrian, &pasien);
+            for (int i = 0; i < denah_rs.grid[row][col].jumlah_antrian; i++)
+            {
+                int id_pasien = dequeue(&pasien);
+                if (id_pasien == pasien_dicari->data->id)
+                {
+                    *ruangan = row * col + col;
+                    *posisi = i + 1;
+                    return;
+                }
+            }
+        }
+    }
+    *ruangan = IDX_UNDEFF;
+    *posisi = IDX_UNDEFF;
+}
+
 void printPasien(DatabasePasien *dp)
 {
     for (int i = 0; i < dp->jumlah; i++)
@@ -179,13 +230,53 @@ int idxRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
     return IDX_UNDEFF;
 }
 
-void printListObat(ListObat *lo)
+void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    for (int i = 0; i < lo->jumlah; i++)
+    if (!*status_login)
     {
-        printf("%d. %s\n", i + 1, lo->data[i].nama);
+        printf("Maaf, Anda belum login!\n");
+        return;
     }
-}
+
+    if (strcmp(current_user->role, "pasien") != 0)
+    {
+        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+
+    int indeks_pasien = searchPasienById(&db_pasien, current_user->id);
+    Pasien saya = db_pasien.pasien[indeks_pasien];
+    int ruangan_saya_inside;
+    int posisi_saya_inside;
+    searchPasienInRuangan(denah_rs, &db_pasien, &saya, &ruangan_saya_inside, &posisi_saya_inside);
+
+    if (ruangan_saya_inside != IDX_UNDEFF)
+    {
+        printf("Anda sedang berada di dalam ruangan dokter!\n");
+    }
+
+    else
+    {
+        int ruangan_saya_outside;
+        int posisi_saya_outside;
+        searchPasienInAntrian(denah_rs, &db_pasien, &saya, &ruangan_saya_outside, &posisi_saya_outside);
+        if (ruangan_saya_outside == IDX_UNDEFF)
+        {
+            printf("Anda belum terdaftar dalam antrian check-up!\n");
+        }
+        else
+        {
+            int row = ruangan_saya_outside / denah_rs.kolom;
+            int col = ruangan_saya_outside % denah_rs.kolom;
+            static char ruanganStr[20];
+            printf("Status antrian Anda:\n");
+            printf("Dokter: %s\n", denah_rs.grid[row][col].dokter->data->username);
+            sprintf(ruanganStr, "%c%d", 'A' + row, col + 1);
+            printf("Ruangan: %s\n", ruanganStr);
+            printf("Posisi antrian: %d dari %d\n", posisi_saya_outside, denah_rs.grid[row][col].jumlah_antrian);
+        }
+    }
+};
 
 void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {

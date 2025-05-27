@@ -140,24 +140,26 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
         {
             for (int j = 0; j < d.kolom; j++)
             {
-                Ruangan *r = &d.grid[i][j];
-                if (r->dokter != NULL)
+                Ruangan r = d.grid[i][j];
+                if (r.dokter != NULL)
                 {
                     // Label ruangan, misalnya A1
                     printf("\n============ %c%d ============\n", 'A' + i, j + 1);
                     printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-                    printf("Dokter     : %s\n", r->dokter->data->username);
+                    printf("Dokter     : %s\n", r.dokter->data->username);
 
                     // Pasien di dalam ruangan
                     printf("Pasien di dalam ruangan:\n");
-                    if (r->jumlah_pasien == 0)
+                    if (r.jumlah_pasien == 0)
                     {
                         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
                     }
                     else
                     {
 
-                        Queue pasien_diruangan = r->pasien;
+                        Queue pasien_diruangan;
+                        createQueue(&pasien_diruangan);
+                        copyQueue(&r.pasien, &pasien_diruangan);
                         int posisi = 1;
                         while (!isQueueEmpty(&pasien_diruangan))
                         {
@@ -177,27 +179,29 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
 
                     // Antrian pasien
                     printf("Pasien di antrian:\n");
-                    if (r->jumlah_antrian == 0)
+                    if (r.jumlah_antrian == 0)
                     {
                         printf("  Tidak ada pasien di antrian saat ini.\n");
                     }
                     else
                     {
-                        LinkedListInt *curr = r->antrian.idxHead;
-                        int nomor = 1;
-                        while (curr != NULL && curr->infoint != 0)
+                        Queue pasien_diluar;
+                        createQueue(&pasien_diluar);
+                        copyQueue(&r.antrian, &pasien_diluar);
+                        int posisi = 1;
+                        while (!isQueueEmpty(&pasien_diluar))
                         {
-                            int id = curr->infoint;
-                            for (int j = 0; j < db.jumlah; j++)
+                            int id_pasien = dequeue(&pasien_diluar);
+                            int indeks_pasien = searchPasienById(&dp, id_pasien);
+                            if (indeks_pasien == IDX_UNDEFF)
                             {
-                                if (db.pengguna[j].id == id)
-                                {
-                                    printf("  %d. %s\n", nomor, db.pengguna[j].username);
-                                    break;
-                                }
+                                printf("%d. -\n", posisi);
                             }
-                            curr = curr->next;
-                            nomor++;
+                            else
+                            {
+                                printf("%d. %s\n", posisi, dp.pasien[indeks_pasien].data->username);
+                            }
+                            posisi++;
                         }
                     }
                 }

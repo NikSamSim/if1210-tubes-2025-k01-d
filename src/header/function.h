@@ -60,6 +60,7 @@ void printPasien(DatabasePasien *dp);
 void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 /***** PASIEN : FITUR *****/
+void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumObat(MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
@@ -90,6 +91,7 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
 void createDatabaseObat(DatabaseObat *db);
 Obat getObatById(DatabaseObat *db, int id);
 void printObat(DatabaseObat db);
+void printListObat(ListObat *lo);
 void freeDatabaseObat(DatabaseObat *db);
 
 /***** PENYAKIT : DATABASE *****/
@@ -148,6 +150,7 @@ int sizeQueue(Queue *q);
 void enqueue(Queue *q, int value);
 int dequeue(Queue *q);
 int indexofQueue(Queue *q, int value);
+void copyQueue(Queue *qIn, Queue *qOut);
 
 /***** ADT MAP : FUNGSI PRIMITIF *****/
 void createMapObatPenyakit(MapObatPenyakit *map);

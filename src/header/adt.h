@@ -34,13 +34,6 @@ typedef struct
     int kapasitas;
 } ListObat;
 
-typedef struct
-{
-    char **data;
-    int nEff;
-    int capacity;
-} List;
-
 typedef struct LinkedListInt
 {
     int infoint;

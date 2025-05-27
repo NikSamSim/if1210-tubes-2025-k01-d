@@ -85,6 +85,14 @@ void deleteAtListObat(ListObat *l, Obat *val, int idx)
     }
 }
 
+void printListObat(ListObat *lo)
+{
+    for (int i = 0; i < lo->jumlah; i++)
+    {
+        printf("%d. %s\n", i + 1, lo->data[i].nama);
+    }
+}
+
 void freeListObat(ListObat *l)
 {
     free(l->data);

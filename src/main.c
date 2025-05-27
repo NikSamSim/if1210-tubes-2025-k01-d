@@ -184,7 +184,8 @@ int main(int argc, char *argv[])
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)
         {
-                }
+            antrianSaya(d, dp, &current_user, &status_login);
+        }
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {

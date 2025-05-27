@@ -5,67 +5,84 @@
 #include <stdlib.h>
 #include <string.h>
 
-void createQueue(Queue *q) {
+void createQueue(Queue *q)
+{
     q->idxHead = NULL;
     q->idxTail = NULL;
     q->size = 0;
 }
 
-void freeQueue(Queue *q) {
+void freeQueue(Queue *q)
+{
     freeLinkedListInt(q->idxHead);
-    free(q->idxHead);   
+    free(q->idxHead);
     free(q->idxTail);
 }
 
-int headQueue(Queue *q) {
-    if (q->idxHead != NULL) {
+int headQueue(Queue *q)
+{
+    if (q->idxHead != NULL)
+    {
         return q->idxHead->infoint;
     }
-    else {
+    else
+    {
         return IDX_UNDEFF;
     }
 }
 
-int tailQueue(Queue *q) {
-    if (q->idxTail != NULL) {
+int tailQueue(Queue *q)
+{
+    if (q->idxTail != NULL)
+    {
         return q->idxTail->infoint;
     }
-    else {
+    else
+    {
         return IDX_UNDEFF;
     }
 }
 
-boolean isQueueEmpty(Queue *q) {
+boolean isQueueEmpty(Queue *q)
+{
     return q->idxHead == NULL;
 }
 
-int sizeQueue(Queue *q) {
+int sizeQueue(Queue *q)
+{
     return q->size;
 }
 
-void enqueue(Queue *q, int value) {
+void enqueue(Queue *q, int value)
+{
     LinkedListInt *newNode;
     createLinkedListInt(&newNode, value);
-    if (isQueueEmpty(q)) {
+    if (isQueueEmpty(q))
+    {
         q->idxHead = newNode;
         q->idxTail = newNode;
     }
-    else {
+    else
+    {
         q->idxTail->next = newNode;
         q->idxTail = newNode;
     }
     q->size++;
 }
 
-int dequeue(Queue *q) {
-    if (isQueueEmpty(q)) {
+int dequeue(Queue *q)
+{
+    if (isQueueEmpty(q))
+    {
         return IDX_UNDEFF;
     }
-    else {
+    else
+    {
         LinkedListInt *temp = q->idxHead;
         int value = temp->infoint;
         q->idxHead = q->idxHead->next;
-        if (q->size == 1) {
+        if (q->size == 1)
+        {
             q->idxTail = NULL;
         }
         free(temp);
@@ -74,11 +91,44 @@ int dequeue(Queue *q) {
     }
 }
 
-int indexofQueue(Queue *q, int value) {
-    if (isQueueEmpty(q)) {
+int indexofQueue(Queue *q, int value)
+{
+    if (isQueueEmpty(q))
+    {
         return IDX_UNDEFF;
     }
-    else {
+    else
+    {
         return indexofLinkedListInt(q->idxHead, value);
+    }
+}
+
+void copyQueue(Queue *qIn, Queue *qOut)
+{
+    qOut->idxHead = NULL;
+    qOut->idxTail = NULL;
+    qOut->size = 0;
+
+    LinkedListInt *curr = qIn->idxHead;
+    while (curr != NULL)
+    {
+        LinkedListInt *newNode = (LinkedListInt *)malloc(sizeof(LinkedListInt));
+        newNode->infoint = curr->infoint;
+        newNode->next = NULL;
+
+        if (qOut->idxTail == NULL)
+        {
+            qOut->idxHead = newNode;
+            qOut->idxTail = newNode;
+        }
+        else
+        {
+            qOut->idxTail->next = newNode;
+            qOut->idxTail = newNode;
+        }
+
+        qOut->size++;
+
+        curr = curr->next;
     }
 }
