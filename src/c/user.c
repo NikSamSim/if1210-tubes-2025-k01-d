@@ -915,6 +915,51 @@ boolean pencarianPenyakit(DatabasePasien *dp, char penyakit[])
     return FALSE;
 }
 
+void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan) {
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->pengguna = (Pengguna *) malloc(sizeof(Pengguna) * tujuan->kapasitas);
+
+    for (int i = 0; i < asal->jumlah; i++) {
+        tujuan->pengguna[i] = asal->pengguna[i];
+    }
+}
+
+void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan) {
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->dokter = (Dokter *) malloc(sizeof(Dokter) * tujuan->kapasitas);
+    for (int i = 0; i < asal->jumlah; i++) {
+        tujuan->dokter[i] = asal->dokter[i];
+    }
+}
+
+void sortingDatabasePengguna(DatabasePengguna *db) {
+    for (int i = 0; i < db->jumlah - 1; i++) {
+        for (int j = 0; j < db->jumlah - i - 1; j++) {
+            if (db->pengguna[j].id > db->pengguna[j + 1].id) {
+                Pengguna temp = db->pengguna[j];
+                db->pengguna[j] = db->pengguna[j + 1];
+                db->pengguna[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void sortingDatabaseDokter(DatabaseDokter *db) {
+    for (int i = 0; i < db->jumlah-1; i++) {
+        for (int j = 0; j < db->jumlah - i - 1; j++) {
+            if (db->dokter[j].data->id > db->dokter[j + 1].data->id) {
+                Dokter temp = db->dokter[j];
+                db->dokter[j] = db->dokter[j + 1];
+                db->dokter[j + 1] = temp;
+            }
+        }
+    }
+}
+
+
+
 void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser)
 {
     if (strcmp(currentUser->role, "manager") == 0)
@@ -928,6 +973,7 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser)
         scanf("%d", &basis_pencarian);
         printf("\n");
 
+
         // Pencarian berdasarkan ID
         if (basis_pencarian == 1)
         {
@@ -938,17 +984,21 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser)
             printf("\n");
 
             // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-            int index_cari = binarySearchIDUser(db, db->jumlah, ID);
+            DatabasePengguna dbDummy ;
+            copyDatabasePengguna(db, &dbDummy) ;
+            sortingDatabasePengguna(&dbDummy);
+
+            int index_cari = binarySearchIDUser(&dbDummy, dbDummy.jumlah, ID);
 
             // Kondisi ketika rekaman dimana ID_cari = ID_aktual
             if (index_cari != -1)
             {
                 printf("ID  | %-14s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
                 printf("---------------------------------------------------------------\n");
-                printf("%-3d | %-14s | %-10s | ", db->pengguna[index_cari].id, db->pengguna[index_cari].username, db->pengguna[index_cari].role);
-                if (strcmp(db->pengguna[index_cari].role, "pasien") == 0)
+                printf("%-3d | %-14s | %-10s | ", dbDummy.pengguna[index_cari].id, dbDummy.pengguna[index_cari].username, dbDummy.pengguna[index_cari].role);
+                if (strcmp(dbDummy.pengguna[index_cari].role, "pasien") == 0)
                 {
-                    int index_pasien = searchPasien(dp, db->pengguna[index_cari].username);
+                    int index_pasien = searchPasien(dp, dbDummy.pengguna[index_cari].username);
                     if (strlen(dp->pasien[index_pasien].riwayat_penyakit) == 0)
                     {
                         printf("-\n");
@@ -1266,8 +1316,13 @@ void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
             scanf("%d", &ID);
             printf("\n");
 
+            DatabaseDokter dbDokter ;
+            copyDatabaseDokter(dd, &dbDokter) ;
+            sortingDatabaseDokter(&dbDokter) ;
+
             // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-            int indexData = binarySearchIdDokter(dd, dd->jumlah, ID);
+            int indexData = binarySearchIdDokter(&dbDokter, dbDokter.jumlah, ID);
+            printf("%d\n", indexData) ;
 
             // Kondisi ketika rekaman dimana ID_cari = ID_aktual
             if (indexData != -1)
@@ -1275,7 +1330,7 @@ void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
                 printf("Menampilkan Dokter dengan nomor ID %d...\n", ID);
                 printf("ID  | Nama           | Penyakit\n");
                 printf("----------------------------------------------\n");
-                printf("%d   | %s          | -        ", dd->dokter[indexData].data->id, dd->dokter[indexData].data->username);
+                printf("%d   | %s          | -        ", dbDokter.dokter[indexData].data->id, dbDokter.dokter[indexData].data->username);
                 printf("\n");
             }
             // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
