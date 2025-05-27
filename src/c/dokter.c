@@ -74,41 +74,31 @@ void freeDatabaseDokter(DatabaseDokter *dd)
 
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login)
 {
-    if (!(*status_login))
+    validasiAkses(current_user, status_login, "manager");
+    char username[MAX_CAPACITY];
+    char password[MAX_CAPACITY];
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Password: ");
+    scanf("%s", password);
+
+    int found = caseInsensitiveChecker(&db, username);
+    if (found != -1)
     {
-        printf("Maaf, Anda belum login!\n");
-    }
-    else if (strcmp(current_user->role, "manager") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        printf("Mohon maaf, Anda tidak dapat menambahkan Dokter dengan username %s karena username telah digunakan!\n", username);
     }
     else
     {
-        char username[MAX_CAPACITY];
-        char password[MAX_CAPACITY];
-        printf("Username: ");
-        scanf("%s", username);
-        printf("Password: ");
-        scanf("%s", password);
+        Pengguna p;
+        memset(&p, 0, sizeof(Pengguna));
+        p.id = lastIdxUser(db) + 1;
+        strcpy(p.username, username);
+        strcpy(p.password, password);
+        strcpy(p.role, "dokter");
+        addNewUser(db, p);
 
-        int found = caseInsensitiveChecker(&db, username);
-        if (found != -1)
-        {
-            printf("Mohon maaf, Anda tidak dapat menambahkan Dokter dengan username %s karena username telah digunakan!\n", username);
-        }
-        else
-        {
-            Pengguna p;
-            memset(&p, 0, sizeof(Pengguna));
-            p.id = lastIdxUser(db) + 1;
-            strcpy(p.username, username);
-            strcpy(p.password, password);
-            strcpy(p.role, "dokter");
-            addNewUser(db, p);
-
-            addNewDokter(dd, p);
-            printf("\nDokter %s berhasil ditambahkan!\n", username);
-        }
+        addNewDokter(dd, p);
+        printf("\nDokter %s berhasil ditambahkan!\n", username);
     }
 }
 
@@ -155,63 +145,54 @@ boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *use
 
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login)
 {
-    if (!(*status_login))
+    validasiAkses(current_user, status_login, "manager");
+
+    char username[MAX_CAPACITY];
+    char ruanganStr[10];
+
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Ruangan : ");
+    scanf("%s", ruanganStr);
+
+    printf("\n");
+
+    int row = ruanganStr[0] - 'A';
+    int col = atoi(&ruanganStr[1]) - 1;
+
+    if (row < 0 || row >= d->baris || col < 0 || col >= d->kolom)
     {
-        printf("Maaf, Anda belum login!\n");
+        printf("Ruangan tidak valid!\n");
+        return;
     }
-    else if (strcmp(current_user->role, "manager") != 0)
+
+    int found = searchDokterByUsername(dd, username);
+    if (found == -1)
     {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
+        printf("Tidak ada dokter dengan username %s!\n", username);
     }
     else
     {
-        char username[MAX_CAPACITY];
-        char ruanganStr[10];
-
-        printf("Username: ");
-        scanf("%s", username);
-        printf("Ruangan : ");
-        scanf("%s", ruanganStr);
-
-        printf("\n");
-
-        int row = ruanganStr[0] - 'A';
-        int col = atoi(&ruanganStr[1]) - 1;
-
-        if (row < 0 || row >= d->baris || col < 0 || col >= d->kolom)
+        if (ruanganDokter(dd, found) != -1)
         {
-            printf("Ruangan tidak valid!\n");
-            return;
-        }
-
-        int found = searchDokterByUsername(dd, username);
-        if (found == -1)
-        {
-            printf("Tidak ada dokter dengan username %s!\n", username);
+            printf("Dokter %s sudah menempati ruangan %s!\n", username, ruanganDokterStr(d, dd, found));
+            if (isRuanganDitempatiDokterLain(d, row, col, username))
+            {
+                printf("Ruangan %s juga sudah ditempati dokter %s!\n", ruanganStr, dokterDiRuangan(d, row, col));
+            }
         }
         else
         {
-            if (ruanganDokter(dd, found) != -1)
+            if (!isRuanganKosong(d, row, col))
             {
-                printf("Dokter %s sudah menempati ruangan %s!\n", username, ruanganDokterStr(d, dd, found));
-                if (isRuanganDitempatiDokterLain(d, row, col, username))
-                {
-                    printf("Ruangan %s juga sudah ditempati dokter %s!\n", ruanganStr, dokterDiRuangan(d, row, col));
-                }
+                printf("Dokter %s sudah menempati ruangan %s!\n", dokterDiRuangan(d, row, col), ruanganStr);
+                printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
             }
             else
             {
-                if (!isRuanganKosong(d, row, col))
-                {
-                    printf("Dokter %s sudah menempati ruangan %s!\n", dokterDiRuangan(d, row, col), ruanganStr);
-                    printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
-                }
-                else
-                {
-                    d->grid[row][col].dokter = &dd->dokter[found];
-                    dd->dokter[found].ruang = row * d->kolom + col;
-                    printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, ruanganStr);
-                }
+                d->grid[row][col].dokter = &dd->dokter[found];
+                dd->dokter[found].ruang = row * d->kolom + col;
+                printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, ruanganStr);
             }
         }
     }

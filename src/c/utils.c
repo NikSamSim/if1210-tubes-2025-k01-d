@@ -10,6 +10,21 @@ void clearInputBuffer()
         ;
 }
 
+void validasiAkses(Pengguna *current_user, boolean *status_login, const char role)
+{
+    if (!status_login)
+    {
+        printf("Anda belum login!\n");
+        return;
+    }
+
+    if (strcmp(current_user->role, role) != 0)
+    {
+        printf("Anda tidak memiliki akses ke fitur ini!\n");
+        return;
+    }
+}
+
 int lastIdxUser(DatabasePengguna *db)
 {
     if (isDatabaseUserEmpty(db))

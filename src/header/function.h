@@ -23,6 +23,7 @@ void fiturManager();
 
 /***** UTILS *****/
 void clearInputBuffer();
+void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
 int lastIdxUser(DatabasePengguna *db);
@@ -83,11 +84,11 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 
 /***** MANAGER : FITUR *****/
 void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Pengguna *current_user);
-void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
+void lihatUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user);
 void lihatDokter(DatabaseDokter *dd, Pengguna current_user);
 void cariPasien(DatabasePasien *dp, Pengguna *current_user);
-void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser);
+void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void cariDokter(DatabaseDokter *dd, Pengguna *currentUser);
 void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
 void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);

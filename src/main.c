@@ -122,7 +122,7 @@ int main(int argc, char *argv[])
         // F07 - Lihat User
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
-            lihatUser(&db, &dp);
+            lihatUser(&db, &dp, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
@@ -138,7 +138,7 @@ int main(int argc, char *argv[])
         // F08 - Cari User
         else if (strcmp(perintah, "CARI_USER") == 0)
         {
-            cariUser(&db, &dp, &current_user);
+            cariUser(&db, &dp, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)

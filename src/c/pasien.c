@@ -173,17 +173,7 @@ boolean compareListObat(Stack *perut, ListObat list_obat_dokter)
 
 void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int found = searchPasien(dp, current_user->username);
     if (found == -1)
@@ -232,17 +222,7 @@ int idxRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 
 void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int indeks_pasien = searchPasienById(&db_pasien, current_user->id);
     Pasien saya = db_pasien.pasien[indeks_pasien];
@@ -280,17 +260,7 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
 
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int idx = searchPasien(dp, current_user->username);
 
@@ -403,17 +373,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, Datab
 
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int idx = searchPasien(dp, current_user->username);
 
