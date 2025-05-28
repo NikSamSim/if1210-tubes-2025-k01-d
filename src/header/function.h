@@ -24,6 +24,7 @@ void fiturManager();
 /***** UTILS *****/
 void clearInputBuffer();
 void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
+void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
 int lastIdxUser(DatabasePengguna *db);
@@ -60,6 +61,9 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void freeDatabasePasien(DatabasePasien *dp);
 int searchPasien(DatabasePasien *dp, const char *username);
 int searchPasienById(DatabasePasien *dp, int id_pasien);
+int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
+void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
+void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login);
 void printPasien(DatabasePasien *dp);
 void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
@@ -76,7 +80,11 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasie
 /***** DOKTER : DATABASE *****/
 void createDatabaseDokter(DatabaseDokter *dd);
 void addNewDokter(DatabaseDokter *dd, Pengguna p);
+int ruanganDokter(DatabaseDokter *dd, int i);
+char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i);
 int searchDokterByUsername(DatabaseDokter *dd, const char *username);
+int searchDokterById(DatabaseDokter *db_dokter, int *id_dokter);
+int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user);
 void printDokter(Denah *d, DatabaseDokter *dd);
 void freeDatabaseDokter(DatabaseDokter *dd);
 

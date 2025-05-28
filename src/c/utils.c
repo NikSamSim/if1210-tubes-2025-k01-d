@@ -55,3 +55,33 @@ void parseCSVField(char *dest, FILE *fp, char delimiter)
     }
     dest[i] = '\0';
 }
+
+void toLower(char *s)
+{
+    for (int i = 0; s[i] != '\0'; i++)
+    {
+        if (s[i] >= 'A' && s[i] <= 'Z')
+        {
+            s[i] = s[i] + ('a' - 'A');
+        }
+    }
+}
+
+int caseInsensitiveChecker(DatabasePengguna **db, const char *username)
+{
+    char copy_username[MAX_CAPACITY];
+    strcpy(copy_username, username);
+    toLower(copy_username);
+
+    for (int i = 0; i < (*db)->jumlah; i++)
+    {
+        char copy_data_username[MAX_CAPACITY];
+        strcpy(copy_data_username, (*db)->pengguna[i].username);
+        toLower(copy_data_username);
+        if (strcmp(copy_data_username, copy_username) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
