@@ -202,8 +202,6 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 {
     if (strcmp(current_user->role, "dokter") == 0)
     {
-        printf("Dokter sedang mengobati pasien!\n");
-
         // 1. Check if the current user is a doctor
         if (strcmp(current_user->role, "dokter") != 0)
         {
@@ -272,22 +270,19 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         }
 
         // Get the patient at the front of the 'pasien' queue
-        int patientId = currentRoom->pasien.idxHead->infoint;
-        Pasien *patientdata;
+        int id_pasien = currentRoom->pasien.idxHead->infoint;
+        int indeks_pasien = searchPasienById(dp, id_pasien);
+        Pasien *pasien = &dp->pasien[indeks_pasien];
 
-        if (patientId != IDX_UNDEFF)
+        if (pasien->inventory.jumlah != 0)
         {
-            for (int i = 0; i < dp->jumlah; i++)
-            {
-                if (dp->pasien[i].data->id == patientId)
-                {
-                    patientdata = &dp->pasien[i];
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
-                }
-            }
+            printf("Anda sudah mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mengobati pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            return;
         }
 
-        int indeks_penyakit = searchPenyakitByNama(dpy, patientdata->riwayat_penyakit);
+        printf("Dokter sedang mengobati pasien!\n\n");
+        printf("Nama Pasien : %s\n", pasien->data->username);
+        int indeks_penyakit = searchPenyakitByNama(dpy, pasien->riwayat_penyakit);
         if (indeks_penyakit != IDX_UNDEFF)
         {
             char namaPenyakit[100];
@@ -301,7 +296,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
                 {
                     printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
                 }
-                patientdata->inventory = m->data[indeks_penyakit_map].list_obat;
+                pasien->inventory = m->data[indeks_penyakit_map].list_obat;
             }
         }
     }
@@ -402,24 +397,25 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
         }
 
         int patientId = currentRoom->pasien.idxHead->infoint;
-        Pasien *patientdata;
+        int indeks_pasien = searchPasienById(dp, patientId);
+        Pasien *pasien = &dp->pasien[indeks_pasien];
 
-        if (patientId != IDX_UNDEFF)
+        if (strlen(pasien->riwayat_penyakit) != 0)
         {
-            for (int i = 0; i < dp->jumlah; i++)
+            if (pasien->inventory.jumlah == 0)
             {
-                if (dp->pasien[i].data->id == patientId)
-                {
-                    patientdata = &dp->pasien[i];
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
-                }
+                printf("Anda sudah mendiagnosis pasien %s! Silakan proses ke tahap selanjutnya dengan mengobati pasien %s.\n", pasien->data->username, pasien->data->username);
             }
+            else
+            {
+                printf("Anda sudah mendiagnosis dan mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mendiagnosis pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            }
+            return;
         }
 
         // 3. Memulai diagnosis
-        Pasien *pasien = patientdata;
-        Pengguna *penggunaPasien = pasien->data;
-        printf("Memulai proses diagnosis untuk pasien: %s (ID: %d)\n", penggunaPasien->username, penggunaPasien->id);
+        printf("Nama Pasien : %s\n", pasien->data->username);
+        printf("Memulai proses diagnosis untuk pasien: %s (ID: %d)\n", pasien->data->username, pasien->data->id);
         printf("Data kondisi pasien:\n");
         printf("  Suhu Tubuh: %.2f C\n", pasien->suhu_tubuh);
         printf("  Tekanan Darah: %d/%d mmHg\n", pasien->tekanan_darah_sistolik, pasien->tekanan_darah_diastolik);
@@ -483,14 +479,14 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
                 strncpy(pasien->riwayat_penyakit, penyakit.nama_penyakit, sizeof(pasien->riwayat_penyakit) - 1);
                 pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
 
-                printf("Pasien %s (ID: %d) terdiagnosis %s!\n", penggunaPasien->username, penggunaPasien->id, penyakit.nama_penyakit);
+                printf("Pasien %s (ID: %d) terdiagnosis %s!\n", pasien->data->username, pasien->data->id, penyakit.nama_penyakit);
                 terdiagnosis = TRUE;
                 break;
             }
         }
         if (!terdiagnosis)
         {
-            printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", penggunaPasien->username, penggunaPasien->id);
+            printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", pasien->data->username, pasien->data->id);
             strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
         }

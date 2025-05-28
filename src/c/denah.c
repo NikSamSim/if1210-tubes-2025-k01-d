@@ -159,7 +159,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
 
                         Queue pasien_diruangan;
                         createQueue(&pasien_diruangan);
-                        copyQueue(&r.pasien, &pasien_diruangan);
+                        copyQueue(r.pasien, &pasien_diruangan);
                         int posisi = 1;
                         while (!isQueueEmpty(&pasien_diruangan))
                         {
@@ -187,7 +187,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
                     {
                         Queue pasien_diluar;
                         createQueue(&pasien_diluar);
-                        copyQueue(&r.antrian, &pasien_diluar);
+                        copyQueue(r.antrian, &pasien_diluar);
                         int posisi = 1;
                         while (!isQueueEmpty(&pasien_diluar))
                         {

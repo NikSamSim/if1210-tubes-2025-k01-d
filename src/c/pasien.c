@@ -67,7 +67,7 @@ void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pa
         {
             Queue pasien;
             createQueue(&pasien);
-            copyQueue(&denah_rs.grid[row][col].pasien, &pasien);
+            copyQueue(denah_rs.grid[row][col].pasien, &pasien);
             for (int i = 0; i < denah_rs.grid[row][col].jumlah_pasien; i++)
             {
 
@@ -93,7 +93,7 @@ void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pa
         {
             Queue pasien;
             createQueue(&pasien);
-            copyQueue(&denah_rs.grid[row][col].antrian, &pasien);
+            copyQueue(denah_rs.grid[row][col].antrian, &pasien);
             for (int i = 0; i < denah_rs.grid[row][col].jumlah_antrian; i++)
             {
                 int id_pasien = dequeue(&pasien);
@@ -118,8 +118,10 @@ void printPasien(DatabasePasien *dp)
     }
 }
 
-void deletePasien(DatabasePasien *dp, int idx)
+void deletePasienFromDatabase(DatabasePengguna *db, DatabasePasien *dp, int idx)
 {
+    int idx_pasien_dihapus = searchUser(db, dp->pasien[idx].data->username);
+    deleteUser(db, idx_pasien_dihapus);
     for (int i = idx; i < dp->jumlah - 1; i++)
     {
         dp->pasien[i] = dp->pasien[i + 1];
@@ -258,7 +260,44 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
     }
 };
 
-void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login)
+{
+    int idx_ruangan_pasien = idxRuanganPasien(denah_rs, current_pasien);
+    int row = idx_ruangan_pasien / denah_rs->kolom;
+    int col = idx_ruangan_pasien % denah_rs->kolom;
+
+    int id_pasien_dihapus;
+
+    int ruangan_pasien_inside;
+    int posisi_pasien_inside;
+    searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_inside, &posisi_pasien_inside);
+
+    if (ruangan_pasien_inside != IDX_UNDEFF)
+    {
+        int indeks_pasien_inside = posisi_pasien_inside - 1;
+        deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_inside, &indeks_pasien_inside);
+    }
+    else
+    {
+        int ruangan_pasien_antri;
+        int posisi_pasien_diantrian;
+        searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_antri, &posisi_pasien_diantrian);
+        if (ruangan_pasien_antri != IDX_UNDEFF)
+        {
+            int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
+            deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
+        }
+    }
+
+    deletePasienFromDatabase(db, dp, idx);
+    *status_login = FALSE;
+    strcpy(current_user->username, "");
+    strcpy(current_user->role, "");
+
+    printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
+}
+
+void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
 
@@ -269,7 +308,14 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, Datab
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
     }
+
     Pasien *current_pasien = &dp->pasien[idx];
+    if (dp->pasien[idx].nyawa <= 0)
+    {
+        deletePasien(denah_rs, db, dp, current_pasien, idx, current_user, status_login);
+        return;
+    }
+
     ListObat *inventory = &current_pasien->inventory;
     Stack *perut = &current_pasien->perut;
 
@@ -312,8 +358,8 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, Datab
 
     if (x >= 0 && x < inventory->jumlah)
     {
-        push(perut, &inventory->data[x]);
-        printf("GLEKGLEKGLEK... ");
+        push(perut, inventory->data[x]);
+        printf("\nGLEKGLEKGLEK... ");
         printf("Obat %s\n", inventory->data[x].nama);
         printf("berhasil diminum!!!\n");
         Obat o;
@@ -332,45 +378,14 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, Datab
             {
                 printf("\nGawat! Anda salah minum obat!\n");
                 current_pasien->nyawa--;
+                printf("Sisa nyawa: ");
+                printNyawa(current_pasien->nyawa);
             }
         }
 
-        printNyawa(current_pasien->nyawa);
         if (current_pasien->nyawa == 0)
         {
-            int idx_ruangan_pasien = idxRuanganPasien(denah_rs, current_pasien);
-            int row = idx_ruangan_pasien / denah_rs->kolom;
-            int col = idx_ruangan_pasien % denah_rs->kolom;
-
-            int id_pasien_dihapus;
-
-            int ruangan_pasien_inside;
-            int posisi_pasien_inside;
-            searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_inside, &posisi_pasien_inside);
-
-            if (ruangan_pasien_inside != IDX_UNDEFF)
-            {
-                int indeks_pasien_inside = posisi_pasien_inside - 1;
-                deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_inside, &indeks_pasien_inside);
-            }
-            else
-            {
-                int ruangan_pasien_antri;
-                int posisi_pasien_diantrian;
-                searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_antri, &posisi_pasien_diantrian);
-                if (ruangan_pasien_antri != IDX_UNDEFF)
-                {
-                    int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
-                    deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
-                }
-            }
-
-            deletePasien(dp, idx);
-            *status_login = FALSE;
-            strcpy(current_user->username, "");
-            strcpy(current_user->role, "");
-
-            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
+            deletePasien(denah_rs, db, dp, current_pasien, idx, current_user, status_login);
         }
         clearInputBuffer();
     }
@@ -467,36 +482,20 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
     int length = lengthStack(&current_pasien->perut);
 
-    boolean cocok = TRUE;
-    Stack copy_perut;
-    createStack(&copy_perut);
-    copyStack(&current_pasien->perut, &copy_perut);
-
     ListObat list_minum;
     createListObat(&list_minum);
+    stacktoList(&current_pasien->perut, &list_minum);
 
-    for (int i = length - 1; i >= 0; i--)
+    if (current_pasien->nyawa == 3 && length > 0)
     {
-        Obat obat;
-        pop(&copy_perut, &obat);
-        insertLastListObat(&list_minum, &obat);
-        if (strlen(obat.nama) == 0)
-        {
-            cocok = FALSE;
-        }
-        if (obat.id != list_minum.data[i].id)
-        {
-            cocok = FALSE;
-        }
-    }
-
-    if (cocok && length > 0)
-    {
+        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
+        freeStack(&current_pasien->perut);
+        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
         int row = idx_ruangan_pasien / d->kolom;
         int col = idx_ruangan_pasien % d->kolom;
         d->grid[row][col].dokter->aura++;
         dequeue(&d->grid[row][col].pasien);
-        printf("\nSelamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+        printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;
     }
@@ -519,26 +518,11 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     }
 
     printf("\n\nSilahkan kunjungi dokter untuk meminta penawar yang sesuai !\n");
-
-    freeListObat(&list_minum);
-    freeStack(&copy_perut);
-    freeStack(&current_pasien->perut);
-    freeListObat(&current_pasien->inventory);
-    freeRiwayatPenyakit(current_pasien);
 }
 
 void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Anda harus login terlebih dahulu untuk melakukan checkup.\n");
-        return;
-    }
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Fitur ini hanya untuk pasien.\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int dokter_tersedia = 0;
     for (int i = 0; i < d->baris; i++)

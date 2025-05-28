@@ -85,7 +85,6 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
-            clearInputBuffer();
         }
         // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)
@@ -196,7 +195,7 @@ int main(int argc, char *argv[])
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
-            minumObat(&d, &dbOP, &dpy, &dp, &current_user, &status_login);
+            minumObat(&d, &dbOP, &db, &dpy, &dp, &current_user, &status_login);
         }
         // F17 - Minum Penawar
         else if (strcmp(perintah, "PENAWAR") == 0)
@@ -207,6 +206,7 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "SAVE") == 0)
         {
             saveFiles(&d, &db, &dp, &dd, &dpy, &dob, &dbOP, &manager);
+            clearInputBuffer();
         }
         // F18 - Exit
         else if (strcmp(perintah, "EXIT") == 0)
@@ -230,7 +230,7 @@ int main(int argc, char *argv[])
         // BXX - Kreativitas
         else if (strcmp(perintah, "LIHAT_AKUN") == 0)
         {
-            lihatAkun(&current_user, &status_login);
+            lihatAkun(&db, &dp, &current_user, &status_login);
         }
         else
         {

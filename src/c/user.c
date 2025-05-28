@@ -32,21 +32,6 @@ boolean isDatabaseUserEmpty(DatabasePengguna *db)
     return db->jumlah == 0;
 }
 
-void lihatAkun(Pengguna *current_user, boolean *status_login)
-{
-    if (!*status_login)
-    {
-        printf("Anda belum login.\n");
-    }
-    else
-    {
-        printf("===== Informasi Akun =====\n");
-        printf("ID\t\t : %d\n", current_user->id);
-        printf("Username\t : %s\n", current_user->username);
-        printf("Role\t\t : %s\n", current_user->role);
-    }
-}
-
 int searchUser(DatabasePengguna *db, const char *username)
 {
     for (int i = 0; i < db->jumlah; i++)
@@ -57,6 +42,15 @@ int searchUser(DatabasePengguna *db, const char *username)
         }
     }
     return -1;
+}
+
+void deleteUser(DatabasePengguna *db, int idx)
+{
+    for (int i = idx; i < db->jumlah; i++)
+    {
+        db->pengguna[i] = db->pengguna[i + 1];
+    }
+    db->jumlah--;
 }
 
 void toLower(char *s)
@@ -95,6 +89,26 @@ void freeDatabasePengguna(DatabasePengguna *db)
     db->pengguna = NULL;
     db->jumlah = 0;
     db->kapasitas = 0;
+}
+
+void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+{
+    if (!*status_login)
+    {
+        printf("Anda belum login.\n");
+    }
+    else
+    {
+        printf("===== Informasi Akun =====\n");
+        printf("ID\t\t : %d\n", current_user->id);
+        printf("Username\t : %s\n", current_user->username);
+        printf("Role\t\t : %s\n", current_user->role);
+        if (strcmp(current_user->role, "pasien") == 0)
+        {
+            int indeks_pasien = searchPasienById(db_pasien, current_user->id);
+            printf("Nyawa\t\t : %d\n", db_pasien->pasien[indeks_pasien].nyawa);
+        }
+    }
 }
 
 void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
@@ -270,6 +284,7 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
         if (found == -1)
         {
             printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s\n", username);
+            clearInputBuffer();
         }
         else
         {
@@ -289,10 +304,12 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
                 {
                     printf("Selamat datang, %s! Ada keluhan apa?\n", username);
                 }
+                clearInputBuffer();
             }
             else
             {
                 printf("Password salah untuk pengguna bernama %s!\n", username);
+                clearInputBuffer();
             }
         }
     }
@@ -316,7 +333,7 @@ void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_lo
         int found = caseInsensitiveChecker(&db, username);
         if (found != -1)
         {
-            printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
+            printf("Registrasi gagal! Username %s sudah terdaftar.\n", username);
         }
         else
         {

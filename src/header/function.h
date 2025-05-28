@@ -34,8 +34,10 @@ boolean isDatabaseUserEmpty(DatabasePengguna *db);
 void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp);
 void addNewUser(DatabasePengguna *db, Pengguna p);
 int searchUser(DatabasePengguna *db, const char *username);
+void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void deleteUser(DatabasePengguna *db, int idx);
 void freeDatabasePengguna(DatabasePengguna *db);
-
+;
 /***** PENGGUNA : FITUR *****/
 void help(Pengguna *current_user,
           Manager *manager,
@@ -46,7 +48,6 @@ int hitungDokter(DatabaseDokter *db_dokter);
 int hitungPasien(DatabasePasien *db_pasien);
 void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login);
-void lihatAkun(Pengguna *current_user, boolean *status_login);
 void lupaPassword(DatabasePengguna *db, boolean *status_pengguna);
 void logout(boolean *status_login, Pengguna *current_user);
 void keluarProgram(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager, boolean *status);
@@ -59,13 +60,14 @@ void addNewPasien(DatabasePasien *dp, Pasien pasien_baru);
 void freeDatabasePasien(DatabasePasien *dp);
 int searchPasien(DatabasePasien *dp, const char *username);
 int searchPasienById(DatabasePasien *dp, int id_pasien);
+void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login);
 void printPasien(DatabasePasien *dp);
 void printInventory(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 
 /***** PASIEN : FITUR *****/
 void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
-void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
+void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
@@ -113,7 +115,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
 void loadObat(const char *folder_name, DatabaseObat *db);
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db);
 void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP);
-void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat);
+void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat, MapObatPenyakit *m, DatabasePenyakit *dpy);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager);
 
 /***** FILE EKSTERNAL : SAVE *****/
@@ -137,13 +139,16 @@ void freeListObat(ListObat *l);
 
 /***** ADT STACK : FUNGSI PRIMITIF *****/
 void createStack(Stack *s);
-void copyStack(Stack *in, Stack *out);
+void copyStack(Stack in, Stack *out);
 int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
-void push(Stack *s, Obat *val);
+void push(Stack *s, Obat val);
 void pop(Stack *s, Obat *o);
 Obat peek(Stack *s);
+void listToStack(ListObat *l, Stack *s);
+void stacktoList(Stack *s, ListObat *l);
+int compareStack(Stack *s_perut, Stack *s_obat);
 void freeStack(Stack *s);
 
 /***** ADT QUEUE : FUNGSI PRIMITIF *****/
@@ -156,7 +161,7 @@ int sizeQueue(Queue *q);
 void enqueue(Queue *q, int value);
 int dequeue(Queue *q);
 int indexofQueue(Queue *q, int value);
-void copyQueue(Queue *qIn, Queue *qOut);
+void copyQueue(Queue qIn, Queue *qOut);
 void moveFirst(Queue *Q, int value);
 
 /***** ADT MAP : FUNGSI PRIMITIF *****/
