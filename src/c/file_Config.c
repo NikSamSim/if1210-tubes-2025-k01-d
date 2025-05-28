@@ -167,7 +167,6 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
             int count = 0;
 
             int indeks_pasien = searchPasienById(dbPasien, id_pasien);
-            printf("%d %d\n", id_pasien, indeks_pasien);
 
             while (line[idx] != '\0' && count < MAX_CAPACITY)
             {
@@ -227,6 +226,10 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 if (isQueueEmpty(&d->grid[i][j].pasien) && isQueueEmpty(&d->grid[i][j].antrian))
                 {
                     fprintf(fp, "0");
+                }
+                else if (isQueueEmpty(&d->grid[i][j].pasien))
+                {
+                    fprintf(fp, "0 ");
                 }
                 else
                 {
@@ -294,6 +297,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
     {
         for (int i = 0; i < dbPasien->jumlah; i++)
         {
+            /*
             if (!isStackEmpty(&dbPasien->pasien[i].perut))
             {
                 fprintf(fp, "%d ", dbPasien->pasien[i].data->id);
@@ -312,6 +316,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 }
                 fprintf(fp, "\n");
             }
+                */
         }
     }
 

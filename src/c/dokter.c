@@ -202,8 +202,6 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
 {
     if (strcmp(current_user->role, "dokter") == 0)
     {
-        printf("Dokter sedang mengobati pasien!\n");
-
         // 1. Check if the current user is a doctor
         if (strcmp(current_user->role, "dokter") != 0)
         {
@@ -282,6 +280,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
             return;
         }
 
+        printf("Dokter sedang mengobati pasien!\n\n");
         printf("Nama Pasien : %s\n", pasien->data->username);
         int indeks_penyakit = searchPenyakitByNama(dpy, pasien->riwayat_penyakit);
         if (indeks_penyakit != IDX_UNDEFF)

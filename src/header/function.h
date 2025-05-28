@@ -33,6 +33,7 @@ void createDatabaseUser(DatabasePengguna *db);
 boolean isDatabaseUserEmpty(DatabasePengguna *db);
 void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp);
 void addNewUser(DatabasePengguna *db, Pengguna p);
+int searchUser(DatabasePengguna *db, const char *username);
 void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void deleteUser(DatabasePengguna *db, int idx);
 void freeDatabasePengguna(DatabasePengguna *db);

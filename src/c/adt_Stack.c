@@ -139,16 +139,5 @@ int compareStack(Stack *s_perut, Stack *s_obat)
 
 void freeStack(Stack *s)
 {
-    if (s == NULL)
-        return;
-
-    for (int i = 0; i <= s->idx_top; i++)
-    {
-        if (s->data[i] != NULL)
-        {
-            free(s->data[i]);
-            s->data[i] = NULL;
-        }
-    }
     s->idx_top = IDX_UNDEFF;
 }

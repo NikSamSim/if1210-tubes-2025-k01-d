@@ -284,6 +284,7 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
         if (found == -1)
         {
             printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s\n", username);
+            clearInputBuffer();
         }
         else
         {
@@ -313,8 +314,8 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
     else
     {
         printf("Anda sudah login, silakan logout terlebih dahulu!\n");
+        clearInputBuffer();
     }
-    clearInputBuffer();
 }
 
 void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login)
@@ -331,7 +332,7 @@ void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_lo
         int found = caseInsensitiveChecker(&db, username);
         if (found != -1)
         {
-            printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
+            printf("Registrasi gagal! Username %s sudah terdaftar.\n", username);
         }
         else
         {

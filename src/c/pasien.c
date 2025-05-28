@@ -359,7 +359,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, Databa
     if (x >= 0 && x < inventory->jumlah)
     {
         push(perut, inventory->data[x]);
-        printf("GLEKGLEKGLEK... ");
+        printf("\nGLEKGLEKGLEK... ");
         printf("Obat %s\n", inventory->data[x].nama);
         printf("berhasil diminum!!!\n");
         Obat o;
@@ -378,13 +378,16 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, Databa
             {
                 printf("\nGawat! Anda salah minum obat!\n");
                 current_pasien->nyawa--;
+                printf("Sisa nyawa: ");
+                printNyawa(current_pasien->nyawa);
             }
         }
 
-        printNyawa(current_pasien->nyawa);
         if (current_pasien->nyawa == 0)
         {
+            deletePasien(denah_rs, db, dp, current_pasien, idx, current_user, status_login);
         }
+        clearInputBuffer();
     }
     else
     {
@@ -483,13 +486,16 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     createListObat(&list_minum);
     stacktoList(&current_pasien->perut, &list_minum);
 
-    if (current_pasien->nyawa > 0 && length > 0)
+    if (current_pasien->nyawa == 3 && length > 0)
     {
+        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
+        freeStack(&current_pasien->perut);
+        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
         int row = idx_ruangan_pasien / d->kolom;
         int col = idx_ruangan_pasien % d->kolom;
         d->grid[row][col].dokter->aura++;
         dequeue(&d->grid[row][col].pasien);
-        printf("\nSelamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+        printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;
     }
@@ -512,25 +518,11 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
     }
 
     printf("\n\nSilahkan kunjungi dokter untuk meminta penawar yang sesuai !\n");
-
-    freeListObat(&list_minum);
-    freeStack(&current_pasien->perut);
-    freeListObat(&current_pasien->inventory);
-    freeRiwayatPenyakit(current_pasien);
 }
 
 void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Anda harus login terlebih dahulu untuk melakukan checkup.\n");
-        return;
-    }
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Fitur ini hanya untuk pasien.\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int dokter_tersedia = 0;
     for (int i = 0; i < d->baris; i++)
