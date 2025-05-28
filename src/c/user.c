@@ -354,7 +354,7 @@ void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_lo
 
             addNewPasien(dp, pasien_baru);
 
-            printf("Selamat pagi %s! Ada keluhan apa?\n", username);
+            printf("Selamat datang %s! Ada keluhan apa?\n", username);
         }
     }
     else
@@ -566,7 +566,7 @@ void lupaPassword(DatabasePengguna *db, boolean *status_pengguna)
 
 void printDataPengguna(DatabasePengguna *db, DatabasePasien *dp)
 {
-    printf("id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;trombosit\n");
+    printf("id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit\n");
 
     for (int i = 0; i < db->jumlah; i++)
     {

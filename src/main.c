@@ -169,12 +169,12 @@ int main(int argc, char *argv[])
         // F11 - Diagnosis
         else if (strcmp(perintah, "DIAGNOSIS") == 0)
         {
-            diagnosisPasien(&current_user, &d, &dd, &dp, &dpy);
+            diagnosisPasien(&d, &dd, &dp, &dpy, &current_user, &status_login);
         }
         // F12 - Ngobatin
         else if (strcmp(perintah, "NGOBATIN") == 0)
         {
-            ngobatin(&current_user, &d, dd, &dpy, &dp, &dbOP);
+            ngobatin(&current_user, &d, &dd, &dpy, &dp, &dbOP, &status_login);
         }
         // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
