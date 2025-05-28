@@ -986,9 +986,74 @@ boolean pencarianPenyakit(DatabasePasien *dp, char penyakit[])
     return FALSE;
 }
 
-void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
+void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan) {
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->pengguna = (Pengguna *) malloc(sizeof(Pengguna) * tujuan->kapasitas);
+
+    for (int i = 0; i < asal->jumlah; i++) {
+        tujuan->pengguna[i] = asal->pengguna[i];
+    }
+}
+
+void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan) {
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->dokter = (Dokter *) malloc(sizeof(Dokter) * tujuan->kapasitas);
+    for (int i = 0; i < asal->jumlah; i++) {
+        tujuan->dokter[i] = asal->dokter[i];
+    }
+}
+
+void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan) {
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->pasien = (Pasien *) malloc(sizeof(Pasien) * tujuan->kapasitas);
+
+    for (int i = 0; i < asal->jumlah; i++) {
+        tujuan->pasien[i] = asal->pasien[i];  
+    }
+}
+
+void sortingDatabasePengguna(DatabasePengguna *db) {
+    for (int i = 0; i < db->jumlah - 1; i++) {
+        for (int j = 0; j < db->jumlah - i - 1; j++) {
+            if (db->pengguna[j].id > db->pengguna[j + 1].id) {
+                Pengguna temp = db->pengguna[j];
+                db->pengguna[j] = db->pengguna[j + 1];
+                db->pengguna[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void sortingDatabaseDokter(DatabaseDokter *db) {
+    for (int i = 0; i < db->jumlah-1; i++) {
+        for (int j = 0; j < db->jumlah - i - 1; j++) {
+            if (db->dokter[j].data->id > db->dokter[j + 1].data->id) {
+                Dokter temp = db->dokter[j];
+                db->dokter[j] = db->dokter[j + 1];
+                db->dokter[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void sortingDatabasePasien(DatabasePasien *db) {
+    for (int i = 0; i < db->jumlah - 1; i++) {
+        for (int j = 0; j < db->jumlah - i - 1; j++) {
+            if (db->pasien[j].data->id > db->pasien[j + 1].data->id) {
+                Pasien temp = db->pasien[j];
+                db->pasien[j] = db->pasien[j + 1];
+                db->pasien[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser, boolean *status_login) 
 {
-    validasiAkses(current_user, status_login, "manager");
+    validasiAkses(currentUser, status_login, "manager");
 
     int basis_pencarian;
     printf("Cari berdasarkan?\n");
@@ -1014,20 +1079,38 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, 
         // Kondisi ketika rekaman dimana ID_cari = ID_aktual
         if (index_cari != -1)
         {
-            printf("ID  | %-14s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
-            printf("---------------------------------------------------------------\n");
-            printf("%-3d | %-14s | %-10s | ", db->pengguna[index_cari].id, db->pengguna[index_cari].username, db->pengguna[index_cari].role);
-            if (strcmp(db->pengguna[index_cari].role, "pasien") == 0)
+            DatabasePengguna dbDummy;
+            copyDatabasePengguna(db, &dbDummy);
+            sortingDatabasePengguna(&dbDummy);
+
+            int index_cari = binarySearchIDUser(&dbDummy, dbDummy.jumlah, ID);
+
+            if (index_cari != -1)
             {
-                int index_pasien = searchPasien(dp, db->pengguna[index_cari].username);
-                if (strlen(dp->pasien[index_pasien].riwayat_penyakit) == 0)
+                printf("+-----+----------------+------------+----------------------+\n");
+                printf("| ID  | Nama           | Role       | Penyakit             |\n");
+                printf("+-----+----------------+------------+----------------------+\n");
+                printf("| %-3d | %-14s | %-10s | ",
+                       dbDummy.pengguna[index_cari].id,
+                       dbDummy.pengguna[index_cari].username,
+                       dbDummy.pengguna[index_cari].role);
+                if (strcmp(dbDummy.pengguna[index_cari].role, "pasien") == 0)
                 {
-                    printf("-\n");
+                    int index_pasien = searchPasien(dp, dbDummy.pengguna[index_cari].username);
+                    if (strlen(dp->pasien[index_pasien].riwayat_penyakit) == 0)
+                    {
+                        printf("%-20s |\n", "-");
+                    }
+                    else
+                    {
+                        printf("%-20s |\n", dp->pasien[index_pasien].riwayat_penyakit);
+                    }
                 }
                 else
                 {
-                    printf("%s\n", dp->pasien[index_pasien].riwayat_penyakit);
+                    printf("%-20s |\n", "-");
                 }
+                printf("+-----+----------------+------------+----------------------+\n");
             }
             else
             {
@@ -1037,7 +1120,44 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *current_user, 
         // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
         else
         {
-            printf("Tidak ditemukan pengguna dengan nomor ID %d\n", ID);
+            printf("Masukkan nama Pengguna: ");
+            char nama[100];
+            scanf("%s", nama);
+
+            int index_cari = caseInsensitiveChecker(&db, nama);
+
+            if (index_cari != -1)
+            {
+                printf("Menampilkan pengguna dengan nama %s... \n", nama);
+                printf("+-----+----------------+------------+----------------------+\n");
+                printf("| ID  | Nama           | Role       | Penyakit             |\n");
+                printf("+-----+----------------+------------+----------------------+\n");
+                printf("| %-3d | %-14s | %-10s | ",
+                       db->pengguna[index_cari].id,
+                       db->pengguna[index_cari].username,
+                       db->pengguna[index_cari].role);
+                if (strcmp(db->pengguna[index_cari].role, "pasien") == 0)
+                {
+                    int index_pasien = searchPasien(dp, db->pengguna[index_cari].username);
+                    if (strlen(dp->pasien[index_pasien].riwayat_penyakit) == 0)
+                    {
+                        printf("%-20s |\n", "-");
+                    }
+                    else
+                    {
+                        printf("%-20s |\n", dp->pasien[index_pasien].riwayat_penyakit);
+                    }
+                }
+                else
+                {
+                    printf("%-20s |\n", "-");
+                }
+                printf("+-----+----------------+------------+----------------------+\n");
+            }
+            else
+            {
+                printf("Tidak ditemukan pengguna dengan nama %s\n", nama);
+            }
         }
     }
     // Pencarian berdasarkan Nama
@@ -1097,71 +1217,58 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
         scanf("%d", &basis_pencarian);
         printf("\n");
 
-        // Pencarian berdasarkan ID
         if (basis_pencarian == 1)
         {
-            // Memasukkan ID pencarian dari masukan pengguna
             int ID;
             printf(">>> Masukkan nomor ID pasien: ");
             scanf("%d", &ID);
             printf("\n");
 
-            // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-            int indeks_cari = binarySearchIDPasien(dp, dp->jumlah, ID);
-            // Kondisi ketika rekaman dimana ID_cari = ID_aktual
+            DatabasePasien dbDummy;
+            copyDatabasePasien(dp, &dbDummy);
+            sortingDatabasePasien(&dbDummy);
+
+            int indeks_cari = binarySearchIDPasien(&dbDummy, dbDummy.jumlah, ID);
+
             if (indeks_cari != -1)
             {
                 printf("Menampilkan pengguna dengan nomor ID %d...\n", ID);
-                printf("ID   | %-15s | %-20s\n", "Nama", "Penyakit");
-                printf("-----------------------------------------------------------\n");
-                printf("%-4d | %-15s | ",
-                       dp->pasien[indeks_cari].data->id,
-                       dp->pasien[indeks_cari].data->username);
-                if (strlen(dp->pasien[indeks_cari].riwayat_penyakit) == 0)
-                {
-                    printf("-\n");
-                }
+                printf("+-----+----------------+----------------------+\n");
+                printf("| ID  | Nama           | Penyakit             |\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| %-3d | %-14s | ", dbDummy.pasien[indeks_cari].data->id, dbDummy.pasien[indeks_cari].data->username);
+                if (strlen(dbDummy.pasien[indeks_cari].riwayat_penyakit) == 0)
+                    printf("%-20s |\n", "-");
                 else
-                {
-                    printf("%s\n", dp->pasien[indeks_cari].riwayat_penyakit);
-                }
+                    printf("%-20s |\n", dbDummy.pasien[indeks_cari].riwayat_penyakit);
+                printf("+-----+----------------+----------------------+\n");
             }
-            // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
             else
             {
                 printf("Tidak ditemukan pasien dengan nomor ID %d\n", ID);
             }
         }
-        // Pencarian berdasarkan Nama
         else if (basis_pencarian == 2)
         {
-            // Pemasukan nama yang ingin dicari dari pengguna
             printf("Masukkan nama Pengguna: ");
             char nama[100];
             scanf("%s", nama);
 
-            // Pencarian menggunakan algoritma sekuensial
             int indeks_cari = searchPasien(dp, nama);
 
-            // Kondisi ketika ada rekaman dimana nama_cari = nama_rekaman
             if (indeks_cari != -1)
             {
-                printf("Menampilkan pengguna dengan nama pengguna %s...\n", nama);
-                printf("ID   | %-15s | %-20s\n", "Nama", "Penyakit");
-                printf("-----------------------------------------------------------\n");
-                printf("%-4d | %-15s | ",
-                       dp->pasien[indeks_cari].data->id,
-                       dp->pasien[indeks_cari].data->username);
+                printf("Menampilkan pasien dengan nama %s ... \n", nama);
+                printf("+-----+----------------+----------------------+\n");
+                printf("| ID  | Nama           | Penyakit             |\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| %-3d | %-14s | ", dp->pasien[indeks_cari].data->id, dp->pasien[indeks_cari].data->username);
                 if (strlen(dp->pasien[indeks_cari].riwayat_penyakit) == 0)
-                {
-                    printf("-\n");
-                }
+                    printf("%-20s |\n", "-");
                 else
-                {
-                    printf("%s\n", dp->pasien[indeks_cari].riwayat_penyakit);
-                }
+                    printf("%-20s |\n", dp->pasien[indeks_cari].riwayat_penyakit);
+                printf("+-----+----------------+----------------------+\n");
             }
-            // Kondisi ketika tidak ada rekaman dimana nama_cari = nama_rekaman
             else
             {
                 printf("Tidak ditemukan pasien dengan nama %s\n", nama);
@@ -1171,71 +1278,51 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
         {
             char penyakit[100];
             printf(">>> Masukkan nama penyakit: ");
-            getchar(); // fix penting!
+            getchar();
             fgets(penyakit, sizeof(penyakit), stdin);
-            penyakit[strcspn(penyakit, "\n")] = '\0'; // hapus newline agar cocok dengan strcmp
+            penyakit[strcspn(penyakit, "\n")] = '\0';
 
             if (pencarianPenyakit(dp, penyakit))
             {
-                int basis_pengurutan;
-                int urutan_sort;
+                int basis_pengurutan, urutan_sort;
                 printf("Urutkan berdasarkan?\n");
                 printf("1. ID\n");
                 printf("2. Nama\n");
-                printf("\n");
-                printf(">>> Pilihan: ");
+                printf("\n>>> Pilihan: ");
                 scanf("%d", &basis_pengurutan);
                 printf("\n");
 
-                printf("Urutan sort ID?\n");
+                printf("Urutan sort?\n");
                 printf("1. ASC (A-Z)\n");
                 printf("2. DESC (Z-A)\n");
-                printf("\n");
-                printf(">>> Pilihan: ");
+                printf("\n>>> Pilihan: ");
                 scanf("%d", &urutan_sort);
                 printf("\n");
 
+                printf("Menampilkan pasien dengan penyakit %s...\n", penyakit);
+                printf("+-----+----------------+----------------------+\n");
+                printf("| ID  | Nama           | Penyakit             |\n");
+                printf("+-----+----------------+----------------------+\n");
+
                 if (basis_pengurutan == 1 && urutan_sort == 1)
                 {
-                    printf("Menampilkan pasien dengan penyakit %s dengan ID terurut ascendant...\n", penyakit);
-                    printf("ID  | Nama           | Penyakit\n");
-                    printf("----------------------------------------------\n");
-
                     for (int i = 0; i < dp->jumlah; i++)
                     {
                         if (strcmp(dp->pasien[i].riwayat_penyakit, penyakit) == 0)
                         {
-                            printf("%d    | %s          | ", dp->pasien[i].data->id, dp->pasien[i].data->username);
-                            if (strlen(dp->pasien[i].riwayat_penyakit) == 0)
-                            {
-                                printf("-\n");
-                            }
-                            else
-                            {
-                                printf("%s\n", dp->pasien[i].riwayat_penyakit);
-                            }
+                            printf("| %-3d | %-14s | %-20s |\n", dp->pasien[i].data->id, dp->pasien[i].data->username,
+                                   strlen(dp->pasien[i].riwayat_penyakit) ? dp->pasien[i].riwayat_penyakit : "-");
                         }
                     }
                 }
                 else if (basis_pengurutan == 1 && urutan_sort == 2)
                 {
-                    printf("Menampilkan pasien dengan penyakit %s dengan ID terurut descendant...\n", penyakit);
-                    printf("ID  | Nama           | Penyakit\n");
-                    printf("----------------------------------------------\n");
-
                     for (int i = dp->jumlah - 1; i >= 0; i--)
                     {
                         if (strcmp(dp->pasien[i].riwayat_penyakit, penyakit) == 0)
                         {
-                            printf("%d    | %s          | ", dp->pasien[i].data->id, dp->pasien[i].data->username);
-                            if (strlen(dp->pasien[i].riwayat_penyakit) == 0)
-                            {
-                                printf("-\n");
-                            }
-                            else
-                            {
-                                printf("%s\n", dp->pasien[i].riwayat_penyakit);
-                            }
+                            printf("| %-3d | %-14s | %-20s |\n", dp->pasien[i].data->id, dp->pasien[i].data->username,
+                                   strlen(dp->pasien[i].riwayat_penyakit) ? dp->pasien[i].riwayat_penyakit : "-");
                         }
                     }
                 }
@@ -1250,29 +1337,17 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
                     }
                     sortingPenyakitAss(&databaseSementara);
 
-                    printf("Menampilkan pasien dengan penyakit %s dengan nama terurut ascendant...\n", penyakit);
-                    printf("ID  | Nama           | Penyakit\n");
-                    printf("----------------------------------------------\n");
-
                     for (int i = 0; i < databaseSementara.jumlah; i++)
                     {
                         if (strcmp(databaseSementara.pasien[i].riwayat_penyakit, penyakit) == 0)
                         {
-                            printf("%d    | %s          | ", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username);
-                            if (strlen(dp->pasien[i].riwayat_penyakit) == 0)
-                            {
-                                printf("-\n");
-                            }
-                            else
-                            {
-                                printf("%s\n", dp->pasien[i].riwayat_penyakit);
-                            }
+                            printf("| %-3d | %-14s | %-20s |\n", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username,
+                                   strlen(databaseSementara.pasien[i].riwayat_penyakit) ? databaseSementara.pasien[i].riwayat_penyakit : "-");
                         }
                     }
                 }
                 else if (basis_pengurutan == 2 && urutan_sort == 2)
                 {
-
                     DatabasePasien databaseSementara;
                     createDatabasePasien(&databaseSementara);
                     databaseSementara.jumlah = dp->jumlah;
@@ -1282,25 +1357,17 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
                     }
 
                     sortingPenyakitDes(&databaseSementara);
-                    printf("Menampilkan pasien dengan penyakit %s dengan nama terurut descendant...\n", penyakit);
-                    printf("ID  | Nama           | Penyakit\n");
-                    printf("----------------------------------------------\n");
                     for (int i = 0; i < databaseSementara.jumlah; i++)
                     {
                         if (strcmp(databaseSementara.pasien[i].riwayat_penyakit, penyakit) == 0)
                         {
-                            printf("%d    | %s          | ", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username);
-                            if (strlen(dp->pasien[i].riwayat_penyakit) == 0)
-                            {
-                                printf("-\n");
-                            }
-                            else
-                            {
-                                printf("%s\n", dp->pasien[i].riwayat_penyakit);
-                            }
+                            printf("| %-3d | %-14s | %-20s |\n", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username,
+                                   strlen(databaseSementara.pasien[i].riwayat_penyakit) ? databaseSementara.pasien[i].riwayat_penyakit : "-");
                         }
                     }
                 }
+
+                printf("+-----+----------------+----------------------+\n");
             }
             else
             {
@@ -1313,6 +1380,7 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
         printf("MAAF, ANDA TIDAK PUNYA AKSES!\n");
     }
 }
+
 
 void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
 {
@@ -1330,25 +1398,25 @@ void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
         // Pencarian berdasarkan ID
         if (basis_pencarian == 1)
         {
-            // Memasukkan ID pencarian dari masukan pengguna
             int ID;
             printf(">>> Masukkan nomor ID Dokter: ");
             scanf("%d", &ID);
             printf("\n");
 
-            // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-            int indexData = binarySearchIdDokter(dd, dd->jumlah, ID);
+            DatabaseDokter dbDummy;
+            copyDatabaseDokter(dd, &dbDummy);
+            sortingDatabaseDokter(&dbDummy);
+            int indexData = binarySearchIdDokter(&dbDummy, dbDummy.jumlah, ID);
 
-            // Kondisi ketika rekaman dimana ID_cari = ID_aktual
             if (indexData != -1)
             {
                 printf("Menampilkan Dokter dengan nomor ID %d...\n", ID);
-                printf("ID  | Nama           | Penyakit\n");
-                printf("----------------------------------------------\n");
-                printf("%d   | %s          | -        ", dd->dokter[indexData].data->id, dd->dokter[indexData].data->username);
-                printf("\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| ID  | Nama           | Penyakit             |\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| %-3d | %-14s | %-20s |\n", dbDummy.dokter[indexData].data->id, dbDummy.dokter[indexData].data->username, "-");
+                printf("+-----+----------------+----------------------+\n");
             }
-            // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
             else
             {
                 printf("Tidak ditemukan Dokter dengan nomor ID %d\n", ID);
@@ -1357,12 +1425,10 @@ void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
         // Pencarian berdasarkan Nama
         else if (basis_pencarian == 2)
         {
-            // Pemasukan nama yang ingin dicari dari pengguna
             printf("Masukkan nama Dokter: ");
             char nama[100];
             scanf("%s", nama);
 
-            // Pencarian menggunakan algoritma sekuensial
             int indexCari = -1;
             for (int i = 0; i < dd->jumlah; i++)
             {
@@ -1373,17 +1439,15 @@ void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
                 }
             }
 
-            // Kondisi ketika ada rekaman dimana nama_cari = nama_rekaman
             if (indexCari != -1)
             {
                 printf("Menampilkan Dokter dengan nama %s... \n", nama);
-                printf("ID  | Nama           | Penyakit\n");
-                printf("----------------------------------------------\n");
-                printf("%d   | %s          | -      \n", dd->dokter[indexCari].data->id, dd->dokter[indexCari].data->username);
-                ;
-                printf("\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| ID  | Nama           | Penyakit             |\n");
+                printf("+-----+----------------+----------------------+\n");
+                printf("| %-3d | %-14s | %-20s |\n", dd->dokter[indexCari].data->id, dd->dokter[indexCari].data->username, "-");
+                printf("+-----+----------------+----------------------+\n");
             }
-            // Kondisi ketika tidak ada rekaman dimana nama_cari = nama_rekaman
             else
             {
                 printf("Tidak ditemukan Dokter dengan nama %s\n", nama);

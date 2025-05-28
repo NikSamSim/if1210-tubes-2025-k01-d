@@ -85,13 +85,11 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
-            clearInputBuffer();
         }
         // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)
         {
             registerPasien(&db, &dp, &status_login);
-            clearInputBuffer();
         }
         // F03 - Logout
         else if (strcmp(perintah, "LOGOUT") == 0)
@@ -102,7 +100,6 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
             lupaPassword(&db, &status_login);
-            clearInputBuffer();
         }
         // F05 - Menu & Help
         else if (strcmp(perintah, "HELP") == 0)
@@ -117,23 +114,19 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "LIHAT_RUANGAN") == 0)
         {
             lihatDetailRuangan(d, db, &status_login);
-            clearInputBuffer();
         }
         // F07 - Lihat User
         else if (strcmp(perintah, "LIHAT_USER") == 0)
         {
             lihatUser(&db, &dp, &current_user, &status_login);
-            clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
             lihatPasien(&db, &dp, current_user);
-            clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
             lihatDokter(&dd, current_user);
-            clearInputBuffer();
         }
         // F08 - Cari User
         else if (strcmp(perintah, "CARI_USER") == 0)
@@ -144,12 +137,10 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
             cariPasien(&dp, &current_user);
-            clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
             cariDokter(&dd, &current_user);
-            clearInputBuffer();
         }
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
@@ -236,6 +227,8 @@ int main(int argc, char *argv[])
         {
             printf("Perintah tidak dikenali.\n");
         }
+
+        clearInputBuffer();
 
         printf("\nTekan ENTER untuk melanjutkan...");
         while (getchar() != '\n')
