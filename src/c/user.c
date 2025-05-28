@@ -336,6 +336,8 @@ void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_lo
             strcpy(pasien_baru.riwayat_penyakit, "");
 
             addNewPasien(dp, pasien_baru);
+
+            printf("Selamat pagi %s! Ada keluhan apa?\n", username);
         }
     }
     else
@@ -986,39 +988,49 @@ boolean pencarianPenyakit(DatabasePasien *dp, char penyakit[])
     return FALSE;
 }
 
-void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan) {
+void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan)
+{
     tujuan->kapasitas = asal->kapasitas;
     tujuan->jumlah = asal->jumlah;
-    tujuan->pengguna = (Pengguna *) malloc(sizeof(Pengguna) * tujuan->kapasitas);
+    tujuan->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * tujuan->kapasitas);
 
-    for (int i = 0; i < asal->jumlah; i++) {
+    for (int i = 0; i < asal->jumlah; i++)
+    {
         tujuan->pengguna[i] = asal->pengguna[i];
     }
 }
 
-void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan) {
+void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan)
+{
     tujuan->kapasitas = asal->kapasitas;
     tujuan->jumlah = asal->jumlah;
-    tujuan->dokter = (Dokter *) malloc(sizeof(Dokter) * tujuan->kapasitas);
-    for (int i = 0; i < asal->jumlah; i++) {
+    tujuan->dokter = (Dokter *)malloc(sizeof(Dokter) * tujuan->kapasitas);
+    for (int i = 0; i < asal->jumlah; i++)
+    {
         tujuan->dokter[i] = asal->dokter[i];
     }
 }
 
-void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan) {
+void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan)
+{
     tujuan->kapasitas = asal->kapasitas;
     tujuan->jumlah = asal->jumlah;
-    tujuan->pasien = (Pasien *) malloc(sizeof(Pasien) * tujuan->kapasitas);
+    tujuan->pasien = (Pasien *)malloc(sizeof(Pasien) * tujuan->kapasitas);
 
-    for (int i = 0; i < asal->jumlah; i++) {
-        tujuan->pasien[i] = asal->pasien[i];  
+    for (int i = 0; i < asal->jumlah; i++)
+    {
+        tujuan->pasien[i] = asal->pasien[i];
     }
 }
 
-void sortingDatabasePengguna(DatabasePengguna *db) {
-    for (int i = 0; i < db->jumlah - 1; i++) {
-        for (int j = 0; j < db->jumlah - i - 1; j++) {
-            if (db->pengguna[j].id > db->pengguna[j + 1].id) {
+void sortingDatabasePengguna(DatabasePengguna *db)
+{
+    for (int i = 0; i < db->jumlah - 1; i++)
+    {
+        for (int j = 0; j < db->jumlah - i - 1; j++)
+        {
+            if (db->pengguna[j].id > db->pengguna[j + 1].id)
+            {
                 Pengguna temp = db->pengguna[j];
                 db->pengguna[j] = db->pengguna[j + 1];
                 db->pengguna[j + 1] = temp;
@@ -1027,10 +1039,14 @@ void sortingDatabasePengguna(DatabasePengguna *db) {
     }
 }
 
-void sortingDatabaseDokter(DatabaseDokter *db) {
-    for (int i = 0; i < db->jumlah-1; i++) {
-        for (int j = 0; j < db->jumlah - i - 1; j++) {
-            if (db->dokter[j].data->id > db->dokter[j + 1].data->id) {
+void sortingDatabaseDokter(DatabaseDokter *db)
+{
+    for (int i = 0; i < db->jumlah - 1; i++)
+    {
+        for (int j = 0; j < db->jumlah - i - 1; j++)
+        {
+            if (db->dokter[j].data->id > db->dokter[j + 1].data->id)
+            {
                 Dokter temp = db->dokter[j];
                 db->dokter[j] = db->dokter[j + 1];
                 db->dokter[j + 1] = temp;
@@ -1039,10 +1055,14 @@ void sortingDatabaseDokter(DatabaseDokter *db) {
     }
 }
 
-void sortingDatabasePasien(DatabasePasien *db) {
-    for (int i = 0; i < db->jumlah - 1; i++) {
-        for (int j = 0; j < db->jumlah - i - 1; j++) {
-            if (db->pasien[j].data->id > db->pasien[j + 1].data->id) {
+void sortingDatabasePasien(DatabasePasien *db)
+{
+    for (int i = 0; i < db->jumlah - 1; i++)
+    {
+        for (int j = 0; j < db->jumlah - i - 1; j++)
+        {
+            if (db->pasien[j].data->id > db->pasien[j + 1].data->id)
+            {
                 Pasien temp = db->pasien[j];
                 db->pasien[j] = db->pasien[j + 1];
                 db->pasien[j + 1] = temp;
@@ -1051,7 +1071,7 @@ void sortingDatabasePasien(DatabasePasien *db) {
     }
 }
 
-void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser, boolean *status_login) 
+void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser, boolean *status_login)
 {
     validasiAkses(currentUser, status_login, "manager");
 
@@ -1380,7 +1400,6 @@ void cariPasien(DatabasePasien *dp, Pengguna *current_user)
         printf("MAAF, ANDA TIDAK PUNYA AKSES!\n");
     }
 }
-
 
 void cariDokter(DatabaseDokter *dd, Pengguna *currentUser)
 {
