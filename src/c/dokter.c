@@ -272,22 +272,18 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
         }
 
         // Get the patient at the front of the 'pasien' queue
-        int patientId = currentRoom->pasien.idxHead->infoint;
-        Pasien *patientdata;
+        int id_pasien = currentRoom->pasien.idxHead->infoint;
+        int indeks_pasien = searchPasienById(dp, id_pasien);
+        Pasien *pasien = &dp->pasien[indeks_pasien];
 
-        if (patientId != IDX_UNDEFF)
+        if (pasien->inventory.jumlah != 0)
         {
-            for (int i = 0; i < dp->jumlah; i++)
-            {
-                if (dp->pasien[i].data->id == patientId)
-                {
-                    patientdata = &dp->pasien[i];
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
-                }
-            }
+            printf("Anda sudah mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mengobati pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            return;
         }
 
-        int indeks_penyakit = searchPenyakitByNama(dpy, patientdata->riwayat_penyakit);
+        printf("Nama Pasien : %s\n", pasien->data->username);
+        int indeks_penyakit = searchPenyakitByNama(dpy, pasien->riwayat_penyakit);
         if (indeks_penyakit != IDX_UNDEFF)
         {
             char namaPenyakit[100];
@@ -301,7 +297,7 @@ void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd,
                 {
                     printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
                 }
-                patientdata->inventory = m->data[indeks_penyakit_map].list_obat;
+                pasien->inventory = m->data[indeks_penyakit_map].list_obat;
             }
         }
     }
@@ -407,7 +403,14 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
 
         if (strlen(pasien->riwayat_penyakit) != 0)
         {
-            printf("Anda sudah mendiagnosis pasien %s! Tunggu hingga pasien %s pulang untuk mendiagnosis pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            if (pasien->inventory.jumlah == 0)
+            {
+                printf("Anda sudah mendiagnosis pasien %s! Silakan proses ke tahap selanjutnya dengan mengobati pasien %s.\n", pasien->data->username, pasien->data->username);
+            }
+            else
+            {
+                printf("Anda sudah mendiagnosis dan mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mendiagnosis pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            }
             return;
         }
 
