@@ -402,24 +402,18 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
         }
 
         int patientId = currentRoom->pasien.idxHead->infoint;
-        Pasien *patientdata;
+        int indeks_pasien = searchPasienById(dp, patientId);
+        Pasien *pasien = &dp->pasien[indeks_pasien];
 
-        if (patientId != IDX_UNDEFF)
+        if (strlen(pasien->riwayat_penyakit) != 0)
         {
-            for (int i = 0; i < dp->jumlah; i++)
-            {
-                if (dp->pasien[i].data->id == patientId)
-                {
-                    patientdata = &dp->pasien[i];
-                    printf("Nama Pasien : %s\n", dp->pasien[i].data->username);
-                }
-            }
+            printf("Anda sudah mendiagnosis pasien %s! Tunggu hingga pasien %s pulang untuk mendiagnosis pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
+            return;
         }
 
         // 3. Memulai diagnosis
-        Pasien *pasien = patientdata;
-        Pengguna *penggunaPasien = pasien->data;
-        printf("Memulai proses diagnosis untuk pasien: %s (ID: %d)\n", penggunaPasien->username, penggunaPasien->id);
+        printf("Nama Pasien : %s\n", pasien->data->username);
+        printf("Memulai proses diagnosis untuk pasien: %s (ID: %d)\n", pasien->data->username, pasien->data->id);
         printf("Data kondisi pasien:\n");
         printf("  Suhu Tubuh: %.2f C\n", pasien->suhu_tubuh);
         printf("  Tekanan Darah: %d/%d mmHg\n", pasien->tekanan_darah_sistolik, pasien->tekanan_darah_diastolik);
@@ -483,14 +477,14 @@ void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDok
                 strncpy(pasien->riwayat_penyakit, penyakit.nama_penyakit, sizeof(pasien->riwayat_penyakit) - 1);
                 pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
 
-                printf("Pasien %s (ID: %d) terdiagnosis %s!\n", penggunaPasien->username, penggunaPasien->id, penyakit.nama_penyakit);
+                printf("Pasien %s (ID: %d) terdiagnosis %s!\n", pasien->data->username, pasien->data->id, penyakit.nama_penyakit);
                 terdiagnosis = TRUE;
                 break;
             }
         }
         if (!terdiagnosis)
         {
-            printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", penggunaPasien->username, penggunaPasien->id);
+            printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", pasien->data->username, pasien->data->id);
             strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
         }

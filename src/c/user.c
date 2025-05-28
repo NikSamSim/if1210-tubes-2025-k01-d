@@ -284,7 +284,6 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
         if (found == -1)
         {
             printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s\n", username);
-            clearInputBuffer();
         }
         else
         {
@@ -315,6 +314,7 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
     {
         printf("Anda sudah login, silakan logout terlebih dahulu!\n");
     }
+    clearInputBuffer();
 }
 
 void registerPasien(DatabasePengguna *db, DatabasePasien *dp, boolean *status_login)
