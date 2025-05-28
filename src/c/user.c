@@ -1140,44 +1140,7 @@ void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser, b
         // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
         else
         {
-            printf("Masukkan nama Pengguna: ");
-            char nama[100];
-            scanf("%s", nama);
-
-            int index_cari = caseInsensitiveChecker(&db, nama);
-
-            if (index_cari != -1)
-            {
-                printf("Menampilkan pengguna dengan nama %s... \n", nama);
-                printf("+-----+----------------+------------+----------------------+\n");
-                printf("| ID  | Nama           | Role       | Penyakit             |\n");
-                printf("+-----+----------------+------------+----------------------+\n");
-                printf("| %-3d | %-14s | %-10s | ",
-                       db->pengguna[index_cari].id,
-                       db->pengguna[index_cari].username,
-                       db->pengguna[index_cari].role);
-                if (strcmp(db->pengguna[index_cari].role, "pasien") == 0)
-                {
-                    int index_pasien = searchPasien(dp, db->pengguna[index_cari].username);
-                    if (strlen(dp->pasien[index_pasien].riwayat_penyakit) == 0)
-                    {
-                        printf("%-20s |\n", "-");
-                    }
-                    else
-                    {
-                        printf("%-20s |\n", dp->pasien[index_pasien].riwayat_penyakit);
-                    }
-                }
-                else
-                {
-                    printf("%-20s |\n", "-");
-                }
-                printf("+-----+----------------+------------+----------------------+\n");
-            }
-            else
-            {
-                printf("Tidak ditemukan pengguna dengan nama %s\n", nama);
-            }
+            printf("Tidak ditemukan pengguna dengan nama %d", ID);
         }
     }
     // Pencarian berdasarkan Nama
