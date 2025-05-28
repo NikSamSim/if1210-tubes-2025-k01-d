@@ -85,7 +85,6 @@ int main(int argc, char *argv[])
         if (strcmp(perintah, "LOGIN") == 0)
         {
             loginPengguna(&db, &status_login, &current_user);
-            clearInputBuffer();
         }
         // F02 - Register Pasien
         else if (strcmp(perintah, "REGISTER") == 0)

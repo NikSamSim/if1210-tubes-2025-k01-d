@@ -297,7 +297,6 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
     {
         for (int i = 0; i < dbPasien->jumlah; i++)
         {
-            /*
             if (!isStackEmpty(&dbPasien->pasien[i].perut))
             {
                 fprintf(fp, "%d ", dbPasien->pasien[i].data->id);
@@ -316,7 +315,6 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 }
                 fprintf(fp, "\n");
             }
-                */
         }
     }
 

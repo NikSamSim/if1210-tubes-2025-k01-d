@@ -304,17 +304,18 @@ void loginPengguna(DatabasePengguna *db, boolean *status_login, Pengguna *curren
                 {
                     printf("Selamat datang, %s! Ada keluhan apa?\n", username);
                 }
+                clearInputBuffer();
             }
             else
             {
                 printf("Password salah untuk pengguna bernama %s!\n", username);
+                clearInputBuffer();
             }
         }
     }
     else
     {
         printf("Anda sudah login, silakan logout terlebih dahulu!\n");
-        clearInputBuffer();
     }
 }
 
