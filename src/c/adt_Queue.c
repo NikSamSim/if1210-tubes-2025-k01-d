@@ -103,13 +103,13 @@ int indexofQueue(Queue *q, int value)
     }
 }
 
-void copyQueue(Queue *qIn, Queue *qOut)
+void copyQueue(Queue qIn, Queue *qOut)
 {
     qOut->idxHead = NULL;
     qOut->idxTail = NULL;
     qOut->size = 0;
 
-    LinkedListInt *curr = qIn->idxHead;
+    LinkedListInt *curr = qIn.idxHead;
     while (curr != NULL)
     {
         LinkedListInt *newNode = (LinkedListInt *)malloc(sizeof(LinkedListInt));

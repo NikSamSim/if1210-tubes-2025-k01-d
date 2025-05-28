@@ -19,7 +19,7 @@ int ambilAngka(const char *str, int *index)
     return result;
 }
 
-void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat)
+void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat, MapObatPenyakit *m, DatabasePenyakit *dpy)
 {
     char config_file_name[150];
     sprintf(config_file_name, "%s/config.txt", folderPath);
@@ -124,34 +124,27 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
         if (fgets(line, sizeof(line), fp))
         {
             idx = 0;
-            int id_pasien = ambilAngka(line, &idx);
-            int index_pasien;
             int count = 0;
-            for (int j = 0; j < dbPasien->jumlah; j++)
+            int indeks_pasien;
+            while (line[idx] != '0' && count < MAX_CAPACITY)
             {
-                if (dbPasien->pasien[j].data->id == id_pasien)
+                if (idx == 0)
                 {
-                    index_pasien = j;
-
-                    while (line[idx] != '0' && count < MAX_CAPACITY)
-                    {
-                        int obatID = ambilAngka(line, &idx);
-                        if (obatID == 0)
-                            break;
-                        dbPasien->pasien[index_pasien].inventory.data[count].id = obatID;
-
-                        for (int k = 0; k < dbObat->jumlah; k++)
-                        {
-                            if (dbObat->data[k].id == obatID)
-                            {
-                                strcpy(dbPasien->pasien[index_pasien].inventory.data[count].nama, dbObat->data[k].nama);
-                            }
-                        }
-                        count++;
-                        dbPasien->pasien[index_pasien].inventory.jumlah++;
-                    }
-                    break;
+                    int id_pasien = ambilAngka(line, &idx);
+                    indeks_pasien = searchPasienById(dbPasien, id_pasien);
                 }
+                else
+                {
+                    int id_obat = ambilAngka(line, &idx);
+                    if (id_obat == 0)
+                        break;
+
+                    Obat obat = getObatById(dbObat, id_obat);
+                    insertLastListObat(&dbPasien->pasien[indeks_pasien].inventory, &obat);
+
+                    count++;
+                }
+                idx++;
             }
         }
     }
@@ -171,36 +164,39 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
         {
             idx = 0;
             int id_pasien = ambilAngka(line, &idx);
-            int index_pasien;
             int count = 0;
 
-            for (int j = 0; j < dbPasien->jumlah; j++)
+            int indeks_pasien = searchPasienById(dbPasien, id_pasien);
+            printf("%d %d\n", id_pasien, indeks_pasien);
+
+            while (line[idx] != '\0' && count < MAX_CAPACITY)
             {
-                if (dbPasien->pasien[j].data->id == id_pasien)
-                {
-
-                    index_pasien = j;
-
-                    while (line[idx] != '\0' && count < MAX_CAPACITY)
-                    {
-                        int obatId = ambilAngka(line, &idx);
-                        if (obatId == 0)
-                            break;
-
-                        for (int k = 0; k < dbObat->jumlah; k++)
-                        {
-                            if (dbObat->data[k].id == obatId)
-                            {
-                                Obat obat_diminum = dbObat->data[k];
-                                push(&dbPasien->pasien[index_pasien].perut, &obat_diminum);
-                            }
-                        }
-
-                        count++;
-                    }
+                int obatId = ambilAngka(line, &idx);
+                if (obatId == 0)
                     break;
+
+                for (int k = 0; k < dbObat->jumlah; k++)
+                {
+                    if (dbObat->data[k].id == obatId)
+                    {
+                        Obat obat_diminum = dbObat->data[k];
+                        push(&dbPasien->pasien[indeks_pasien].perut, obat_diminum);
+                    }
                 }
             }
+
+            int id_penyakit = searchPenyakitByNama(dpy, dbPasien->pasien[indeks_pasien].riwayat_penyakit);
+            int idx_penyakit_pasien = searchIndeksPenyakitdiMap(m, id_penyakit);
+
+            ListObat *obat_dokter = &m->data[idx_penyakit_pasien].list_obat;
+            Stack s_inventory;
+            createStack(&s_inventory);
+            listToStack(obat_dokter, &s_inventory);
+
+            int kesalahan = compareStack(&dbPasien->pasien[indeks_pasien].perut, &s_inventory);
+
+            // Tidak menangani jika kesalahan pasien lebih dari 3
+            dbPasien->pasien[indeks_pasien].nyawa -= kesalahan;
         }
     }
 
@@ -305,13 +301,10 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 ListObat list_obat_pasien;
                 createListObat(&list_obat_pasien);
 
-                int banyak_obat = lengthStack(&dbPasien->pasien[i].perut);
-                for (int j = 0; j < banyak_obat; j++)
-                {
-                    Obat o;
-                    pop(&dbPasien->pasien[i].perut, &o);
-                    insertFirstListObat(&list_obat_pasien, &o);
-                }
+                Stack s_copy;
+                createStack(&s_copy);
+                copyStack(dbPasien->pasien[i].perut, &s_copy);
+                stacktoList(&s_copy, &list_obat_pasien);
 
                 for (int j = 0; j < list_obat_pasien.jumlah; j++)
                 {
