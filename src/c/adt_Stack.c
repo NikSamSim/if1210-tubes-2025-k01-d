@@ -28,14 +28,14 @@ boolean isStackFull(Stack *s)
     return IDX_TOP(*s) == MAX_STACK - 1;
 }
 
-void push(Stack *s, Obat *val)
+void push(Stack *s, Obat val)
 {
     if (!isStackFull(s))
     {
         Obat *newObat = (Obat *)malloc(sizeof(Obat));
         if (newObat != NULL)
         {
-            *newObat = *val;
+            *newObat = val;
             s->idx_top++;
             s->data[s->idx_top] = newObat;
         }
@@ -64,13 +64,77 @@ Obat peek(Stack *s)
     return kosong;
 }
 
-void copyStack(Stack *in, Stack *out)
+void copyStack(Stack in, Stack *out)
 {
-    out->idx_top = in->idx_top;
-    for (int i = 0; i <= in->idx_top; i++)
+    out->idx_top = in.idx_top;
+    for (int i = 0; i <= in.idx_top; i++)
     {
-        out->data[i] = in->data[i];
+        out->data[i] = in.data[i];
     }
+}
+
+void listToStack(ListObat *l, Stack *s)
+{
+    if (isStackEmpty(s))
+    {
+        for (int i = l->jumlah; i >= 0; i--)
+        {
+            pop(s, &l->data[i]);
+        }
+    }
+}
+
+void stacktoList(Stack *s, ListObat *l)
+{
+    Stack s_copy;
+    createStack(&s_copy);
+    copyStack(*s, &s_copy); // Salin stack agar tidak merusak stack asli
+
+    Obat temp;
+    Stack s_reversed;
+    createStack(&s_reversed);
+
+    // Balik dulu stack supaya obat di dasar jadi pertama di list
+    while (!isStackEmpty(&s_copy))
+    {
+        pop(&s_copy, &temp);
+        push(&s_reversed, temp);
+    }
+
+    // Masukkan ke list dari bawah stack (urutan minum pertama)
+    while (!isStackEmpty(&s_reversed))
+    {
+        pop(&s_reversed, &temp);
+        insertLastListObat(l, &temp);
+    }
+}
+
+int compareStack(Stack *s_perut, Stack *s_obat)
+{
+    int kesalahan = 0;
+
+    Stack s_copy_perut;
+    createStack(&s_copy_perut);
+    copyStack(*s_perut, &s_copy_perut);
+
+    Stack s_copy_obat;
+    createStack(&s_copy_obat);
+    copyStack(*s_obat, &s_copy_obat);
+
+    while (!isStackEmpty(&s_copy_perut) && !isStackEmpty(&s_copy_obat))
+    {
+        Obat obat_diperut;
+        pop(&s_copy_perut, &obat_diperut);
+        Obat obat_dokter;
+        pop(&s_copy_obat, &obat_dokter);
+
+        if (obat_diperut.id != obat_dokter.id)
+        {
+            kesalahan++;
+        }
+    }
+
+    return kesalahan;
 }
 
 void freeStack(Stack *s)
