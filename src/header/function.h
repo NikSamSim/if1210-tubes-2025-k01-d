@@ -81,8 +81,8 @@ void printDokter(Denah *d, DatabaseDokter *dd);
 void freeDatabaseDokter(DatabaseDokter *dd);
 
 /***** DOKTER : FITUR *****/
-void diagnosisPasien(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP);
-void ngobatin(Pengguna *current_user, Denah *denahRumahSakit, DatabaseDokter dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m);
+void diagnosisPasien(Denah *denahRumahSakit, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP, Pengguna *current_user, boolean *status_login);
+void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m, boolean *status_login);
 
 /***** MANAGER : FITUR *****/
 void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Pengguna *current_user);

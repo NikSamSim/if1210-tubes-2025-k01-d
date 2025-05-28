@@ -236,7 +236,6 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
     {
         printf("Anda sedang berada di dalam ruangan dokter!\n");
     }
-
     else
     {
         int ruangan_saya_outside;
@@ -344,7 +343,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, Databa
 
     if (x < 0 || x > inventory->jumlah - 1)
     {
-        printf("Pilihan obat tidak valid!\n");
+        printf("Masukan tidak valid!\n");
         clearInputBuffer();
         return;
     }
@@ -366,21 +365,13 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db, Databa
         deleteAtListObat(inventory, &o, x);
 
         int idx_last = lengthStack(perut) - 1;
-        if (x > list_obat_dokter->jumlah - 1)
+        boolean cek = (strcmp(nama_obat_diminum, list_obat_dokter->data[idx_last].nama) == 0);
+        if (!cek)
         {
             printf("\nGawat! Anda salah minum obat!\n");
             current_pasien->nyawa--;
-        }
-        else
-        {
-            boolean cek = (strcmp(nama_obat_diminum, list_obat_dokter->data[idx_last].nama) == 0);
-            if (!cek)
-            {
-                printf("\nGawat! Anda salah minum obat!\n");
-                current_pasien->nyawa--;
-                printf("Sisa nyawa: ");
-                printNyawa(current_pasien->nyawa);
-            }
+            printf("Sisa nyawa: ");
+            printNyawa(current_pasien->nyawa);
         }
 
         if (current_pasien->nyawa == 0)
@@ -403,7 +394,7 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
 
     if (idx == -1)
     {
-        printf("Pasien tidak ditemukan.\n");
+        printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
     }
     Pasien *pasien = &dp->pasien[idx];
@@ -434,17 +425,7 @@ void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_lo
 
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int indeks_pasien = searchPasien(dp, current_user->username);
     if (indeks_pasien == IDX_UNDEFF)
@@ -488,14 +469,12 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasi
 
     if (current_pasien->nyawa == 3 && length > 0)
     {
-        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
         freeStack(&current_pasien->perut);
-        printf("Isi perut: %d\n", lengthStack(&current_pasien->perut));
         int row = idx_ruangan_pasien / d->kolom;
         int col = idx_ruangan_pasien % d->kolom;
         d->grid[row][col].dokter->aura++;
         dequeue(&d->grid[row][col].pasien);
-        printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+        printf("Selamat! Anda sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;
     }
@@ -539,18 +518,14 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
         if (dokter_tersedia)
             break;
     }
-    if (!dokter_tersedia)
-    {
-        printf("Semua dokter sudah penuh antriannya. Anda tidak dapat mendaftar check-up saat ini.\n");
-        return;
-    }
 
     int idx_pasien = searchPasien(dp, current_user->username);
     if (idx_pasien == -1)
     {
-        printf("Data pasien tidak ditemukan.\n");
+        printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
     }
+
     if (dp->pasien[idx_pasien].status_checkup == 1)
     {
         printf("Anda sudah terdaftar dalam antrian check-up!\n");
@@ -558,8 +533,14 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
         return;
     }
 
+    if (!dokter_tersedia)
+    {
+        printf("Semua dokter sudah penuh antriannya. Anda tidak dapat mendaftar check-up saat ini.\n");
+        return;
+    }
+
     float suhu_tubuh;
-    int tekanan_sistolik, tekanan_diastolik, detak_jantung, kadar_gula, kadar_kolesterol, kadar_kolesterol_ldl, trombosit, tinggi_badan;
+    int tekanan_sistolik, tekanan_diastolik, detak_jantung, kadar_gula, kadar_kolesterol, trombosit, tinggi_badan;
     float berat_badan, saturasi_oksigen;
 
     printf("Silakan masukkan data check-up Anda:\n");
@@ -629,14 +610,6 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
 
     do
     {
-        printf("Kadar Kolestrol LDL (mg/dL): ");
-        scanf("%d", &kadar_kolesterol_ldl);
-        if (kadar_kolesterol_ldl <= 0)
-            printf("Kadar kolestrol LDL harus berupa angka positif!\n");
-    } while (kadar_kolesterol_ldl <= 0);
-
-    do
-    {
         printf("Trombosit (ribu/uL): ");
         scanf("%d", &trombosit);
         if (trombosit <= 0)
@@ -653,7 +626,6 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
     pasien->berat_badan = berat_badan;
     pasien->tinggi_badan = tinggi_badan;
     pasien->kadar_kolesterol = kadar_kolesterol;
-    pasien->kadar_kolesterol = kadar_kolesterol_ldl;
     pasien->trombosit = trombosit;
 
     printf("\nBerikut adalah daftar dokter yang tersedia:\n");
@@ -725,17 +697,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Pengguna 
 
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int idx = searchPasien(db_pasien, current_user->username);
 
@@ -785,17 +747,7 @@ void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien 
 
 void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    if (!*status_login)
-    {
-        printf("Maaf, Anda belum login!\n");
-        return;
-    }
-
-    if (strcmp(current_user->role, "pasien") != 0)
-    {
-        printf("Maaf, Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
+    validasiAkses(current_user, status_login, "pasien");
 
     int idx = searchPasien(db_pasien, current_user->username);
 
@@ -818,7 +770,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasie
     {
         printf("Anda sedang berada di dalam ruangan dokter! Pembatalan antrian tidak dapat dilakukan.\n");
     }
-    else if (ruangan_antrian_pasien == IDX_UNDEFF)
+    else if (ruangan_pasien_didalam == IDX_UNDEFF && ruangan_antrian_pasien == IDX_UNDEFF)
     {
         printf("Pembatalan antrian gagal! Anda tidak sedang terdaftar dalam antrian manapun!\n");
     }
