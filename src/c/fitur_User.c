@@ -412,30 +412,25 @@ void sort(Pengguna arr[], int n, int mode, int ascending)
 
 void sortDokter(Dokter arr[], int n, int mode, int ascending)
 {
-    int i;
-    int j;
-    int hasil;
+    int i, j, hasil;
 
     for (i = 0; i < n - 1; i++)
     {
         for (j = 0; j < n - i - 1; j++)
         {
             if (mode == 1)
-            {
                 hasil = arr[j].data->id - arr[j + 1].data->id;
-            }
-            else
-            {
+            else if (mode == 2)
                 hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
-            }
+            else // aura
+                hasil = arr[j+1].aura - arr[j].aura;
 
             if ((ascending && hasil > 0) || (!ascending && hasil < 0))
-            {
                 swapDokter(&arr[j], &arr[j + 1]);
-            }
         }
     }
 }
+
 
 void deskripsiSort(int mode, int order, const char *tipe)
 {
@@ -445,11 +440,15 @@ void deskripsiSort(int mode, int order, const char *tipe)
     {
         printf("ID terurut ");
     }
-    else
+    else if (mode == 2)
     {
         printf("nama terurut ");
     }
-
+    else
+    {
+        printf("aura terurut ");
+    }
+    
     if (order == 1)
     {
         printf("ascending...\n");
@@ -571,7 +570,7 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna current_user)
     int i;
     int count = 0;
 
-    printf("Sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n3. Aura\n>>> Pilihan: ");
     scanf("%d", &mode);
 
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
