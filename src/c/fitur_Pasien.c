@@ -550,7 +550,8 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
         int indeks_pasien_dilist = posisi_pasien - 1;
         int id_pasien_dihapus;
         deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_dilist, &id_pasien_dihapus);
-        printf("%d\n", id_pasien_dihapus);
+        denah_rs->grid[row][col].antrian.size--;
+        denah_rs->grid[row][col].jumlah_antrian--;
 
         char ruanganStr[10];
         printf("Anda berhasil keluar dari antrian %s di ruangan %s! \n", denah_rs->grid[row][col].dokter->data->username, ruanganStr);

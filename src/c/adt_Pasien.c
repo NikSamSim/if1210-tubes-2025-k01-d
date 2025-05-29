@@ -149,25 +149,32 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
 
     int id_pasien_dihapus;
 
-    int ruangan_pasien_inside;
-    int posisi_pasien_inside;
-    searchPasienInRuangan(*denah_rs, db_pasien, current_pasien, &ruangan_pasien_inside, &posisi_pasien_inside);
+    int ruangan_pasien_diruangan;
+    int posisi_pasien_diruangan;
+    searchPasienInRuangan(*denah_rs, db_pasien, current_pasien, &ruangan_pasien_diruangan, &posisi_pasien_diruangan);
 
-    if (ruangan_pasien_inside != IDX_UNDEFF)
+    // Pasien berada di dalam ruangan
+    if (ruangan_pasien_diruangan != IDX_UNDEFF)
     {
-        int indeks_pasien_inside = posisi_pasien_inside - 1;
+        int indeks_pasien_inside = posisi_pasien_diruangan - 1;
         deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_inside, &indeks_pasien_inside);
+        denah_rs->grid[row][col].pasien.size--;
+        denah_rs->grid[row][col].jumlah_pasien--;
     }
     else
     {
         int ruangan_pasien_antri;
         int posisi_pasien_diantrian;
         searchPasienInRuangan(*denah_rs, db_pasien, current_pasien, &ruangan_pasien_antri, &posisi_pasien_diantrian);
+        // Pasien berasa di luar ruangan
         if (ruangan_pasien_antri != IDX_UNDEFF)
         {
             int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
-            deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
+            deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
+            denah_rs->grid[row][col].antrian.size--;
+            denah_rs->grid[row][col].jumlah_antrian--;
         }
+        // else: Pasien tidak berada di luar antrian, tidak dilakukan proses penghapusan dari antrian
     }
 
     deletePasienFromDatabase(db_pengguna, db_pasien, indeks_pasien);
