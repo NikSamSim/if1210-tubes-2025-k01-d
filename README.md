@@ -74,4 +74,7 @@ This repository is brought to you by **K01-D** that consist of
    ```bash
    git push origin feature/your-feature-name
    ```
-5. Open a new pull request. If the feature meet the criteria, your feature will be considered to be included in the project! 
+5. Open a new pull request. If the feature meet the criteria, your feature will be considered to be included in the project!
+
+## License
+This project is licensed under the <u><a href="https://github.com/Labpro-22/if1210-tubes-2025-k01-d/blob/main/LICENSE">MIT</a></u> License.
