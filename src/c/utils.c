@@ -25,20 +25,20 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
     }
 }
 
-int lastIdxUser(DatabasePengguna *db)
+int lastIdxUser(DatabasePengguna *db_pengguna)
 {
-    if (isDatabaseUserEmpty(db))
+    if (isDatabaseUserEmpty(db_pengguna))
     {
         return -1;
     }
     else
     {
-        int max = db->pengguna[0].id;
-        for (int i = 1; i < db->jumlah; i++)
+        int max = db_pengguna->pengguna[0].id;
+        for (int i = 1; i < db_pengguna->jumlah; i++)
         {
-            if (max < db->pengguna[i].id)
+            if (max < db_pengguna->pengguna[i].id)
             {
-                max = db->pengguna[i].id;
+                max = db_pengguna->pengguna[i].id;
             }
         }
         return max;
@@ -67,16 +67,16 @@ void toLower(char *s)
     }
 }
 
-int caseInsensitiveChecker(DatabasePengguna **db, const char *username)
+int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
 {
     char copy_username[MAX_CAPACITY];
     strcpy(copy_username, username);
     toLower(copy_username);
 
-    for (int i = 0; i < (*db)->jumlah; i++)
+    for (int i = 0; i < (*db_pengguna)->jumlah; i++)
     {
         char copy_data_username[MAX_CAPACITY];
-        strcpy(copy_data_username, (*db)->pengguna[i].username);
+        strcpy(copy_data_username, (*db_pengguna)->pengguna[i].username);
         toLower(copy_data_username);
         if (strcmp(copy_data_username, copy_username) == 0)
         {

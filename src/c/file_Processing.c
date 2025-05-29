@@ -23,7 +23,7 @@ void makeFolder(const char *nama_folder)
     system(perintah);
 }
 
-void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabaseObat *dob, DatabasePenyakit *dpy, MapObatPenyakit *m, Manager *manager)
+void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager)
 {
     if (!doesFolderExist(nama_folder_buka))
     {
@@ -31,14 +31,14 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db, DatabaseP
         return;
     }
 
-    loadUser(nama_folder_buka, db, dp, dd, manager);
+    loadUser(nama_folder_buka, db_pengguna, db_pasien, db_dokter, manager);
     loadObat(nama_folder_buka, dob);
-    loadPenyakit(nama_folder_buka, dpy);
-    loadObatPenyakit(nama_folder_buka, dob, m);
-    loadConfig(nama_folder_buka, d, dd, db, dp, dob, m, dpy);
+    loadb_pasienenyakit(nama_folder_buka, db_penyakit);
+    // loadObatPenyakit(nama_folder_buka, dob, m);
+    // loadConfig(nama_folder_buka, d, db_dokter, db_pengguna, db_pasien, dob, m, db_penyakit);
 }
 
-void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabaseObat *dob, MapObatPenyakit *dbOP, Manager *manager)
+void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager)
 {
     char nama_folder_tutup[MAX_CAPACITY];
     printf("Masukkan nama folder: ");
@@ -52,11 +52,11 @@ void saveFiles(Denah *d, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokte
         makeFolder(nama_folder_tutup);
     }
 
-    saveUser(db, dp, nama_folder_tutup);
-    savePenyakit(dpy, nama_folder_tutup);
+    saveUser(db_pengguna, db_pasien, nama_folder_tutup);
+    savePenyakit(db_penyakit, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
-    saveObatPenyakit(dbOP, nama_folder_tutup);
-    saveConfig(d, dp, nama_folder_tutup);
+    saveObatPenyakit(db_penggunaOP, nama_folder_tutup);
+    saveConfig(d, db_pasien, nama_folder_tutup);
 
-    loadFiles(nama_folder_tutup, d, db, dp, dd, dob, dpy, dbOP, manager);
+    loadFiles(nama_folder_tutup, d, db_pengguna, db_pasien, db_dokter, dob, db_penyakit, db_penggunaOP, manager);
 }

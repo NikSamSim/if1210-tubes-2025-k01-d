@@ -19,7 +19,7 @@
 #define IdxTop(s) (s).idx_top
 #define DataTop(s) (s).data[(s).idx_top]
 
-typedef int address;
+typedef int adb_dokterress;
 
 typedef struct
 {

@@ -4,39 +4,39 @@
 #include "adt.h"
 #include "function.h"
 
-void createDatabaseUser(DatabasePengguna *db)
+void createDatabaseUser(DatabasePengguna *db_pengguna)
 {
-    db->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * MAX_CAPACITY);
-    db->jumlah = 0;
-    db->kapasitas = MAX_CAPACITY;
+    db_pengguna->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * MAX_CAPACITY);
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = MAX_CAPACITY;
 }
 
-void addNewUser(DatabasePengguna *db, Pengguna pengguna_baru)
+void adb_dokterNewUser(DatabasePengguna *db_pengguna, Pengguna pengguna_baru)
 {
-    if (db->jumlah >= db->kapasitas)
+    if (db_pengguna->jumlah >= db_pengguna->kapasitas)
     {
-        db->kapasitas *= 2;
-        Pengguna *slot_baru = realloc(db->pengguna, sizeof(Pengguna) * db->kapasitas);
+        db_pengguna->kapasitas *= 2;
+        Pengguna *slot_baru = realloc(db_pengguna->pengguna, sizeof(Pengguna) * db_pengguna->kapasitas);
         if (slot_baru == NULL)
         {
             fprintf(stderr, "Gagal memperluas memori.\n");
             exit(EXIT_FAILURE);
         }
-        db->pengguna = slot_baru;
+        db_pengguna->pengguna = slot_baru;
     }
-    db->pengguna[db->jumlah++] = pengguna_baru;
+    db_pengguna->pengguna[db_pengguna->jumlah++] = pengguna_baru;
 }
 
-boolean isDatabaseUserEmpty(DatabasePengguna *db)
+boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna)
 {
-    return db->jumlah == 0;
+    return db_pengguna->jumlah == 0;
 }
 
-int searchUser(DatabasePengguna *db, const char *username)
+int searchUser(DatabasePengguna *db_pengguna, const char *username)
 {
-    for (int i = 0; i < db->jumlah; i++)
+    for (int i = 0; i < db_pengguna->jumlah; i++)
     {
-        if (strcmp(db->pengguna[i].username, username) == 0)
+        if (strcmp(db_pengguna->pengguna[i].username, username) == 0)
         {
             return i;
         }
@@ -44,24 +44,24 @@ int searchUser(DatabasePengguna *db, const char *username)
     return -1;
 }
 
-void deleteUser(DatabasePengguna *db, int idx)
+void deleteUser(DatabasePengguna *db_pengguna, int idx)
 {
-    for (int i = idx; i < db->jumlah; i++)
+    for (int i = idx; i < db_pengguna->jumlah; i++)
     {
-        db->pengguna[i] = db->pengguna[i + 1];
+        db_pengguna->pengguna[i] = db_pengguna->pengguna[i + 1];
     }
-    db->jumlah--;
+    db_pengguna->jumlah--;
 }
 
-void freeDatabasePengguna(DatabasePengguna *db)
+void freeDatabasePengguna(DatabasePengguna *db_pengguna)
 {
-    free(db->pengguna);
-    db->pengguna = NULL;
-    db->jumlah = 0;
-    db->kapasitas = 0;
+    free(db_pengguna->pengguna);
+    db_pengguna->pengguna = NULL;
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = 0;
 }
 
-void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, DatabaseDokter *dd, Manager *manager)
+void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager)
 {
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_buka);
@@ -154,15 +154,15 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
             }
         }
 
-        addNewUser(db, p);
+        adb_dokterNewUser(db_pengguna, p);
 
         if (strcmp(p.role, "pasien") == 0)
         {
-            addNewPasien(dp, pas);
+            adb_dokterNewPasien(db_pasien, pas);
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
-            addNewDokter(dd, p);
+            adb_dokterNewDokter(db_dokter, p);
         }
         else if (strcmp(p.role, "manager") == 0)
         {
@@ -173,7 +173,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db, DatabasePasien *dp, 
     fclose(file);
 }
 
-void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_tutup)
+void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const char *nama_folder_tutup)
 {
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_tutup);
@@ -188,13 +188,13 @@ void saveUser(DatabasePengguna *db, DatabasePasien *dp, const char *nama_folder_
 
     int idx_pasien = 0;
 
-    for (int i = 0; i < db->jumlah; i++)
+    for (int i = 0; i < db_pengguna->jumlah; i++)
     {
-        fprintf(file, "%d;%s;%s;%s", db->pengguna[i].id, db->pengguna[i].username, db->pengguna[i].password, db->pengguna[i].role);
+        fprintf(file, "%d;%s;%s;%s", db_pengguna->pengguna[i].id, db_pengguna->pengguna[i].username, db_pengguna->pengguna[i].password, db_pengguna->pengguna[i].role);
 
-        if (strcmp(db->pengguna[i].role, "pasien") == 0)
+        if (strcmp(db_pengguna->pengguna[i].role, "pasien") == 0)
         {
-            Pasien pasien = dp->pasien[idx_pasien];
+            Pasien pasien = db_pasien->pasien[idx_pasien];
             fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d\n",
                     pasien.riwayat_penyakit,
                     pasien.suhu_tubuh,

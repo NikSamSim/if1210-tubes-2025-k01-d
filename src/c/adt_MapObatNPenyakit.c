@@ -17,7 +17,7 @@ void createMapObatPenyakit(MapObatPenyakit *m)
     }
 }
 
-void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbOP)
+void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP)
 {
     char filename[100];
     sprintf(filename, "%s/obat_penyakit.csv", folder_name);
@@ -67,27 +67,27 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
         int penyakit_id = fields[1];
         int urutan_minum = fields[2];
 
-        Obat obat = getObatById(dbO, obat_id);
+        Obat obat = getObatById(db_penggunaO, obat_id);
 
-        int idx = searchPenyakitDiMapById(dbOP, penyakit_id);
+        int idx = searchPenyakitDiMapById(db_penggunaOP, penyakit_id);
         if (idx == -1)
         {
-            idx = dbOP->nEff;
+            idx = db_penggunaOP->nEff;
             if (idx >= MAX_MAP)
             {
                 printf("MapObatPenyakit penuh!\n");
                 break;
             }
-            dbOP->data[idx].id_penyakit = penyakit_id;
-            createListObat(&dbOP->data[idx].list_obat);
-            dbOP->nEff++;
+            db_penggunaOP->data[idx].id_penyakit = penyakit_id;
+            createListObat(&db_penggunaOP->data[idx].list_obat);
+            db_penggunaOP->nEff++;
         }
 
-        ListObat *list = &dbOP->data[idx].list_obat;
+        ListObat *list = &db_penggunaOP->data[idx].list_obat;
 
         if (list->jumlah == 0)
         {
-            insertLastListObat(list, &obat);
+            insertLastListObat(list, obat);
         }
         else
         {
@@ -96,7 +96,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *dbO, MapObatPenyakit *dbO
             if (insertPos > list->jumlah)
                 insertPos = list->jumlah;
 
-            insertAtListObat(list, &obat, insertPos);
+            insertAtListObat(list, obat, insertPos);
         }
     }
 
@@ -120,7 +120,7 @@ void printMapObatPenyakit(MapObatPenyakit *map)
     }
 }
 
-void saveObatPenyakit(MapObatPenyakit *dbOP, const char *nama_folder_tutup)
+void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup)
 {
     char filename[100];
     snprintf(filename, sizeof(filename), "%s/obat_penyakit.csv", nama_folder_tutup);
@@ -133,9 +133,9 @@ void saveObatPenyakit(MapObatPenyakit *dbOP, const char *nama_folder_tutup)
 
     fprintf(fp, "obat_id;penyakit_id;urutan_minum\n");
 
-    for (int i = 0; i < dbOP->nEff; i++)
+    for (int i = 0; i < db_penggunaOP->nEff; i++)
     {
-        MapEntry *entry = &dbOP->data[i];
+        MapEntry *entry = &db_penggunaOP->data[i];
         for (int j = 0; j < entry->list_obat.jumlah; j++)
         {
             Obat *o = &entry->list_obat.data[j];

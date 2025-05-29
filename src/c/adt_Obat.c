@@ -5,14 +5,14 @@
 #include "adt.h"
 #include "function.h"
 
-void createDatabaseObat(DatabaseObat *db)
+void createDatabaseObat(DatabaseObat *db_pengguna)
 {
-    db->data = (Obat *)malloc(sizeof(Obat) * MAX_CAPACITY);
-    db->jumlah = 0;
-    db->kapasitas = MAX_CAPACITY;
+    db_pengguna->data = (Obat *)malloc(sizeof(Obat) * MAX_CAPACITY);
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = MAX_CAPACITY;
 }
 
-void loadObat(const char *folder_name, DatabaseObat *db)
+void loadObat(const char *folder_name, DatabaseObat *db_pengguna)
 {
     char filename[100];
     sprintf(filename, "%s/obat.csv", folder_name);
@@ -72,9 +72,9 @@ void loadObat(const char *folder_name, DatabaseObat *db)
             i++;
         }
 
-        if (db->jumlah < 100)
+        if (db_pengguna->jumlah < 100)
         {
-            db->data[db->jumlah++] = o;
+            db_pengguna->data[db_pengguna->jumlah++] = o;
         }
         else
         {
@@ -88,13 +88,25 @@ void loadObat(const char *folder_name, DatabaseObat *db)
     fclose(file);
 }
 
-Obat getObatById(DatabaseObat *db, int id)
+int searchObat(DatabaseObat *db_obat, int id_obat)
 {
-    for (int i = 0; i < db->jumlah; i++)
+    for (int i = 0; i < db_obat->jumlah; i++)
     {
-        if (db->data[i].id == id)
+        if (db_obat->data[i].id == id_obat)
         {
-            return db->data[i];
+            return i;
+        }
+    }
+    return IDX_UNDEFF;
+}
+
+Obat getObatById(DatabaseObat *db_pengguna, int id)
+{
+    for (int i = 0; i < db_pengguna->jumlah; i++)
+    {
+        if (db_pengguna->data[i].id == id)
+        {
+            return db_pengguna->data[i];
         }
     }
     // Jika tidak ditemukan, kembalikan nama "N/A"
@@ -102,15 +114,15 @@ Obat getObatById(DatabaseObat *db, int id)
     return kosong;
 }
 
-void printObat(DatabaseObat db)
+void printObat(DatabaseObat db_pengguna)
 {
     printf("\n");
     printf("=========== DAFTAR OBAT ===========\n");
     printf("| %-5s | %-20s |\n", "ID", "Nama Obat");
     printf("------------------------------------\n");
-    for (int i = 0; i < db.jumlah; i++)
+    for (int i = 0; i < db_pengguna.jumlah; i++)
     {
-        printf("| %-5d | %-4s |\n", db.data[i].id, db.data[i].nama);
+        printf("| %-5d | %-4s |\n", db_pengguna.data[i].id, db_pengguna.data[i].nama);
     }
     printf("------------------------------------\n\n");
 }
@@ -136,9 +148,9 @@ void saveObat(DatabaseObat *dob, const char *nama_folder_tutup)
     fclose(file);
 }
 
-void freeDatabaseObat(DatabaseObat *db)
+void freeDatabaseObat(DatabaseObat *db_pengguna)
 {
-    db->data = NULL;
-    db->jumlah = 0;
-    db->kapasitas = 0;
+    db_pengguna->data = NULL;
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = 0;
 }

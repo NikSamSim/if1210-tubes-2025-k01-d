@@ -5,14 +5,14 @@
 #include "adt.h"
 #include "function.h"
 
-void createDatabasePenyakit(DatabasePenyakit *db)
+void createDatabasePenyakit(DatabasePenyakit *db_pengguna)
 {
-    db->data = (Penyakit *)malloc(sizeof(Penyakit) * MAX_CAPACITY);
-    db->jumlah = 0;
-    db->kapasitas = MAX_CAPACITY;
+    db_pengguna->data = (Penyakit *)malloc(sizeof(Penyakit) * MAX_CAPACITY);
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = MAX_CAPACITY;
 }
 
-void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
+void loadb_pasienenyakit(const char *folder_name, DatabasePenyakit *db_pengguna)
 {
     char filename[100];
     sprintf(filename, "%s/penyakit.csv", folder_name);
@@ -29,7 +29,7 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
     int col = 0;
     Penyakit p;
 
-    db->jumlah = 0;
+    db_pengguna->jumlah = 0;
 
     // Lewati header baris pertama
     while ((ch = fgetc(file)) != EOF && ch != '\n')
@@ -116,9 +116,9 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
 
             if (ch == '\n')
             {
-                if (db->jumlah < MAX_CAPACITY)
+                if (db_pengguna->jumlah < MAX_CAPACITY)
                 {
-                    db->data[db->jumlah++] = p;
+                    db_pengguna->data[db_pengguna->jumlah++] = p;
                 }
                 col = 0;
             }
@@ -137,20 +137,20 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db)
     {
         buffer[buf_idx] = '\0';
         p.trombosit_max = atoi(buffer);
-        if (db->jumlah < MAX_CAPACITY)
+        if (db_pengguna->jumlah < MAX_CAPACITY)
         {
-            db->data[db->jumlah++] = p;
+            db_pengguna->data[db_pengguna->jumlah++] = p;
         }
     }
 
     fclose(file);
 }
 
-int searchPenyakitByNama(DatabasePenyakit *dpy, const char *nama_penyakit)
+int searchPenyakitByNama(DatabasePenyakit *db_penyakit, const char *nama_penyakit)
 {
-    for (int i = 0; i < dpy->jumlah; i++)
+    for (int i = 0; i < db_penyakit->jumlah; i++)
     {
-        if (strcmp(dpy->data[i].nama_penyakit, nama_penyakit) == 0)
+        if (strcmp(db_penyakit->data[i].nama_penyakit, nama_penyakit) == 0)
         {
             return i;
         }
@@ -182,26 +182,26 @@ int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit)
     return -1;
 }
 
-void printPenyakit(DatabasePenyakit db)
+void printPenyakit(DatabasePenyakit db_pengguna)
 {
     printf("\n");
     printf("=========== DAFTAR PENYAKIT ===========\n");
     printf("| ID | Nama Penyakit       | Suhu (°C)     | Sistolik (mmHg) |\n");
     printf("---------------------------------------------------------------\n");
-    for (int i = 0; i < db.jumlah; i++)
+    for (int i = 0; i < db_pengguna.jumlah; i++)
     {
         printf("| %-2d | %-20s | %.1f - %.1f | %3d - %3d        |\n",
-               db.data[i].id_penyakit,
-               db.data[i].nama_penyakit,
-               db.data[i].suhu_tubuh_min,
-               db.data[i].suhu_tubuh_max,
-               db.data[i].tekanan_darah_sistolik_min,
-               db.data[i].tekanan_darah_sistolik_max);
+               db_pengguna.data[i].id_penyakit,
+               db_pengguna.data[i].nama_penyakit,
+               db_pengguna.data[i].suhu_tubuh_min,
+               db_pengguna.data[i].suhu_tubuh_max,
+               db_pengguna.data[i].tekanan_darah_sistolik_min,
+               db_pengguna.data[i].tekanan_darah_sistolik_max);
     }
     printf("---------------------------------------------------------------\n");
 }
 
-void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup)
+void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 {
     char filename[100];
     snprintf(filename, sizeof(filename), "%s/penyakit.csv", nama_folder_tutup);
@@ -224,9 +224,9 @@ void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup)
             "kadar_kolesterol_min;kadar_kolesterol_max;"
             "trombosit_min;trombosit_max\n");
 
-    for (int i = 0; i < dpy->jumlah; i++)
+    for (int i = 0; i < db_penyakit->jumlah; i++)
     {
-        Penyakit *p = &dpy->data[i];
+        Penyakit *p = &db_penyakit->data[i];
         fprintf(fp,
                 "%d;%s;%.1f;%.1f;%d;%d;%d;%d;%d;%d;%.1f;%.1f;%.1f;%.1f;%.1f;%.1f;%d;%d;%d;%d;%d;%d\n",
                 p->id_penyakit,
@@ -255,9 +255,9 @@ void savePenyakit(DatabasePenyakit *dpy, const char *nama_folder_tutup)
     fclose(fp);
 }
 
-void freeDatabasePenyakit(DatabasePenyakit *db)
+void freeDatabasePenyakit(DatabasePenyakit *db_pengguna)
 {
-    db->data = NULL;
-    db->jumlah = 0;
-    db->kapasitas = 0;
+    db_pengguna->data = NULL;
+    db_pengguna->jumlah = 0;
+    db_pengguna->kapasitas = 0;
 }

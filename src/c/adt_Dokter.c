@@ -6,23 +6,23 @@
 #include "function.h"
 
 /*====== KONSTRUKTOR =====*/
-void createDatabaseDokter(DatabaseDokter *dd)
+void createDatabaseDokter(DatabaseDokter *db_dokter)
 {
-    dd->dokter = (Dokter *)malloc(sizeof(Dokter) * MAX_CAPACITY);
-    dd->jumlah = 0;
-    dd->kapasitas = MAX_CAPACITY;
+    db_dokter->dokter = (Dokter *)malloc(sizeof(Dokter) * MAX_CAPACITY);
+    db_dokter->jumlah = 0;
+    db_dokter->kapasitas = MAX_CAPACITY;
 }
 
 /*===== GETTER =====*/
-int ruanganDokter(DatabaseDokter *dd, int i)
+int ruanganDokter(DatabaseDokter *db_dokter, int i)
 {
-    return dd->dokter[i].ruang;
+    return db_dokter->dokter[i].ruang;
 }
 
-char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i)
+char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i)
 {
     static char ruanganStr[20];
-    int ruang = ruanganDokter(dd, i);
+    int ruang = ruanganDokter(db_dokter, i);
     if (ruang == -1)
     {
         strcpy(ruanganStr, "-");
@@ -36,18 +36,18 @@ char *ruanganDokterStr(Denah *d, DatabaseDokter *dd, int i)
     return ruanganStr;
 }
 
-void addNewDokter(DatabaseDokter *dd, Pengguna p)
+void adb_dokterNewDokter(DatabaseDokter *db_dokter, Pengguna p)
 {
-    if (dd->jumlah >= dd->kapasitas)
+    if (db_dokter->jumlah >= db_dokter->kapasitas)
     {
-        dd->kapasitas *= 2;
-        Dokter *slot_baru = realloc(dd->dokter, sizeof(Dokter) * dd->kapasitas);
+        db_dokter->kapasitas *= 2;
+        Dokter *slot_baru = realloc(db_dokter->dokter, sizeof(Dokter) * db_dokter->kapasitas);
         if (slot_baru == NULL)
         {
             fprintf(stderr, "Gagal memperluas memori.\n");
             exit(EXIT_FAILURE);
         }
-        dd->dokter = slot_baru;
+        db_dokter->dokter = slot_baru;
     }
 
     Dokter dokter_baru;
@@ -61,14 +61,14 @@ void addNewDokter(DatabaseDokter *dd, Pengguna p)
     dokter_baru.ruang = -1;
     dokter_baru.aura = 0;
 
-    dd->dokter[dd->jumlah++] = dokter_baru;
+    db_dokter->dokter[db_dokter->jumlah++] = dokter_baru;
 }
 
-int searchDokterByUsername(DatabaseDokter *dd, const char *username)
+int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username)
 {
-    for (int i = 0; i < dd->jumlah; i++)
+    for (int i = 0; i < db_dokter->jumlah; i++)
     {
-        if (strcmp(dd->dokter[i].data->username, username) == 0)
+        if (strcmp(db_dokter->dokter[i].data->username, username) == 0)
         {
             return i;
         }
@@ -76,11 +76,11 @@ int searchDokterByUsername(DatabaseDokter *dd, const char *username)
     return IDX_UNDEFF;
 }
 
-int searchDokterById(DatabaseDokter *db_dokter, int *id_dokter)
+int searchDokterById(DatabaseDokter *db_pengguna_dokter, int *id_dokter)
 {
-    for (int i = 0; i < db_dokter->jumlah; i++)
+    for (int i = 0; i < db_pengguna_dokter->jumlah; i++)
     {
-        if (&db_dokter->dokter[i].data->id == id_dokter)
+        if (&db_pengguna_dokter->dokter[i].data->id == id_dokter)
         {
             return i;
         }
@@ -104,10 +104,10 @@ int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user)
     return IDX_UNDEFF;
 }
 
-void freeDatabaseDokter(DatabaseDokter *dd)
+void freeDatabaseDokter(DatabaseDokter *db_dokter)
 {
-    free(dd->dokter);
-    dd->dokter = NULL;
-    dd->jumlah = 0;
-    dd->kapasitas = 0;
+    free(db_dokter->dokter);
+    db_dokter->dokter = NULL;
+    db_dokter->jumlah = 0;
+    db_dokter->kapasitas = 0;
 }

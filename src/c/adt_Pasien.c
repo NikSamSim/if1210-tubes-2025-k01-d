@@ -4,42 +4,42 @@
 #include "adt.h"
 #include "function.h"
 
-void createDatabasePasien(DatabasePasien *dp)
+void createDatabasePasien(DatabasePasien *db_pasien)
 {
-    dp->pasien = (Pasien *)malloc(sizeof(Pasien) * MAX_CAPACITY);
-    dp->jumlah = 0;
-    dp->kapasitas = MAX_CAPACITY;
+    db_pasien->pasien = (Pasien *)malloc(sizeof(Pasien) * MAX_CAPACITY);
+    db_pasien->jumlah = 0;
+    db_pasien->kapasitas = MAX_CAPACITY;
 
     for (int i = 0; i < MAX_CAPACITY; i++)
     {
-        dp->pasien[i].inventory.data = (Obat *)malloc(sizeof(Obat) * MAX_CAPACITY);
-        dp->pasien[i].inventory.jumlah = 0;
-        dp->pasien[i].inventory.kapasitas = MAX_CAPACITY;
-        createStack(&dp->pasien[i].perut);
+        db_pasien->pasien[i].inventory.data = (Obat *)malloc(sizeof(Obat) * MAX_CAPACITY);
+        db_pasien->pasien[i].inventory.jumlah = 0;
+        db_pasien->pasien[i].inventory.kapasitas = MAX_CAPACITY;
+        createStack(&db_pasien->pasien[i].perut);
     }
 }
 
-void addNewPasien(DatabasePasien *dp, Pasien pasien_baru)
+void adb_dokterNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru)
 {
-    if (dp->jumlah >= dp->kapasitas)
+    if (db_pasien->jumlah >= db_pasien->kapasitas)
     {
-        dp->kapasitas *= 2;
-        Pasien *slot_baru = realloc(dp->pasien, sizeof(Pasien) * dp->kapasitas);
+        db_pasien->kapasitas *= 2;
+        Pasien *slot_baru = realloc(db_pasien->pasien, sizeof(Pasien) * db_pasien->kapasitas);
         if (slot_baru == NULL)
         {
             fprintf(stderr, "Gagal memperluas memori.\n");
             exit(EXIT_FAILURE);
         }
-        dp->pasien = slot_baru;
+        db_pasien->pasien = slot_baru;
     }
-    dp->pasien[dp->jumlah++] = pasien_baru;
+    db_pasien->pasien[db_pasien->jumlah++] = pasien_baru;
 }
 
-int searchPasien(DatabasePasien *dp, const char *username)
+int searchPasien(DatabasePasien *db_pasien, const char *username)
 {
-    for (int i = 0; i < dp->jumlah; i++)
+    for (int i = 0; i < db_pasien->jumlah; i++)
     {
-        if (strcmp(dp->pasien[i].data->username, username) == 0)
+        if (strcmp(db_pasien->pasien[i].data->username, username) == 0)
         {
             return i;
         }
@@ -47,11 +47,11 @@ int searchPasien(DatabasePasien *dp, const char *username)
     return -1;
 }
 
-int searchPasienById(DatabasePasien *dp, int id_pasien)
+int searchPasienById(DatabasePasien *db_pasien, int id_pasien)
 {
-    for (int i = 0; i < dp->jumlah; i++)
+    for (int i = 0; i < db_pasien->jumlah; i++)
     {
-        if (dp->pasien[i].data->id == id_pasien)
+        if (db_pasien->pasien[i].data->id == id_pasien)
         {
             return i;
         }
@@ -59,7 +59,7 @@ int searchPasienById(DatabasePasien *dp, int id_pasien)
     return IDX_UNDEFF;
 }
 
-void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
 {
     for (int row = 0; row < denah_rs.baris; row++)
     {
@@ -85,7 +85,7 @@ void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pa
     *posisi = IDX_UNDEFF;
 }
 
-void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
 {
     for (int row = 0; row < denah_rs.baris; row++)
     {
@@ -130,18 +130,18 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
     return IDX_UNDEFF;
 }
 
-void deletePasienFromDatabase(DatabasePengguna *db, DatabasePasien *dp, int idx)
+void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int idx)
 {
-    int idx_pasien_dihapus = searchUser(db, dp->pasien[idx].data->username);
-    deleteUser(db, idx_pasien_dihapus);
-    for (int i = idx; i < dp->jumlah - 1; i++)
+    int idx_pasien_dihapus = searchUser(db_pengguna, db_pasien->pasien[idx].data->username);
+    deleteUser(db_pengguna, idx_pasien_dihapus);
+    for (int i = idx; i < db_pasien->jumlah - 1; i++)
     {
-        dp->pasien[i] = dp->pasien[i + 1];
+        db_pasien->pasien[i] = db_pasien->pasien[i + 1];
     }
-    dp->jumlah--;
+    db_pasien->jumlah--;
 }
 
-void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login)
+void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login)
 {
     int idx_ruangan_pasien = indeksRuanganPasien(denah_rs, current_pasien);
     int row = idx_ruangan_pasien / denah_rs->kolom;
@@ -151,7 +151,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pas
 
     int ruangan_pasien_inside;
     int posisi_pasien_inside;
-    searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_inside, &posisi_pasien_inside);
+    searchPasienInRuangan(*denah_rs, db_pasien, current_pasien, &ruangan_pasien_inside, &posisi_pasien_inside);
 
     if (ruangan_pasien_inside != IDX_UNDEFF)
     {
@@ -162,7 +162,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pas
     {
         int ruangan_pasien_antri;
         int posisi_pasien_diantrian;
-        searchPasienInRuangan(*denah_rs, dp, current_pasien, &ruangan_pasien_antri, &posisi_pasien_diantrian);
+        searchPasienInRuangan(*denah_rs, db_pasien, current_pasien, &ruangan_pasien_antri, &posisi_pasien_diantrian);
         if (ruangan_pasien_antri != IDX_UNDEFF)
         {
             int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
@@ -170,7 +170,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db, DatabasePasien *dp, Pas
         }
     }
 
-    deletePasienFromDatabase(db, dp, idx);
+    deletePasienFromDatabase(db_pengguna, db_pasien, idx);
     *status_login = FALSE;
     strcpy(current_user->username, "");
     strcpy(current_user->role, "");
@@ -185,10 +185,10 @@ void freeRiwayatPenyakit(Pasien *p)
     p->riwayat_penyakit[0] = '\0';
 }
 
-void freeDatabasePasien(DatabasePasien *dp)
+void freeDatabasePasien(DatabasePasien *db_pasien)
 {
-    free(dp->pasien);
-    dp->pasien = NULL;
-    dp->jumlah = 0;
-    dp->kapasitas = 0;
+    free(db_pasien->pasien);
+    db_pasien->pasien = NULL;
+    db_pasien->jumlah = 0;
+    db_pasien->kapasitas = 0;
 }

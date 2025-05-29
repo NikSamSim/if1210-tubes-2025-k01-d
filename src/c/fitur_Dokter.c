@@ -5,7 +5,7 @@
 #include "boolean.h"
 #include "function.h"
 
-void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login)
+void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
     char username[MAX_CAPACITY];
@@ -15,7 +15,7 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
     printf("Password: ");
     scanf("%s", password);
 
-    int found = caseInsensitiveChecker(&db, username);
+    int found = caseInsensitiveChecker(&db_pengguna, username);
     if (found != -1)
     {
         printf("Mohon maaf, Anda tidak dapat menambahkan Dokter dengan username %s karena username telah digunakan!\n", username);
@@ -24,13 +24,13 @@ void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_us
     {
         Pengguna p;
         memset(&p, 0, sizeof(Pengguna));
-        p.id = lastIdxUser(db) + 1;
+        p.id = lastIdxUser(db_pengguna) + 1;
         strcpy(p.username, username);
         strcpy(p.password, password);
         strcpy(p.role, "dokter");
-        addNewUser(db, p);
+        adb_dokterNewUser(db_pengguna, p);
 
-        addNewDokter(dd, p);
+        adb_dokterNewDokter(db_dokter, p);
         printf("\nDokter %s berhasil ditambahkan!\n", username);
     }
 }
@@ -54,7 +54,7 @@ boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *use
     return (strcmp(d->grid[row][col].dokter->data->username, username) != 0);
 }
 
-void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login)
+void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
 
@@ -77,16 +77,16 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
         return;
     }
 
-    int found = searchDokterByUsername(dd, username);
+    int found = searchDokterByUsername(db_dokter, username);
     if (found == -1)
     {
         printf("Tidak ada dokter dengan username %s!\n", username);
     }
     else
     {
-        if (ruanganDokter(dd, found) != -1)
+        if (ruanganDokter(db_dokter, found) != -1)
         {
-            printf("Dokter %s sudah menempati ruangan %s!\n", username, ruanganDokterStr(d, dd, found));
+            printf("Dokter %s sudah menempati ruangan %s!\n", username, ruanganDokterStr(d, db_dokter, found));
             if (isRuanganDitempatiDokterLain(d, row, col, username))
             {
                 printf("Ruangan %s juga sudah ditempati dokter %s!\n", ruanganStr, dokterDiRuangan(d, row, col));
@@ -101,31 +101,28 @@ void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean 
             }
             else
             {
-                d->grid[row][col].dokter = &dd->dokter[found];
-                dd->dokter[found].ruang = row * d->kolom + col;
+                d->grid[row][col].dokter = &db_dokter->dokter[found];
+                db_dokter->dokter[found].ruang = row * d->kolom + col;
                 printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, ruanganStr);
             }
         }
     }
 }
 
-void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *dd, DatabasePenyakit *dpy, DatabasePasien *dp, MapObatPenyakit *m, boolean *status_login)
+void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, MapObatPenyakit *m, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "dokter");
 
-    int indeks_dokter = searchDokterById(dd, current_user->id);
+    int indeks_dokter = searchDokterById(db_dokter, &current_user->id);
 
     if (indeks_dokter == IDX_UNDEFF)
     {
         printf("Data dokter tidak ditemukan.\n");
         return;
     }
-    else
-    {
-        Dokter *current_user = &dd->dokter[indeks_dokter];
-    }
 
-    int ruangan_dokter = searchRuanganDokter(denah_rs, current_user);
+    Dokter *current_dokter = &db_dokter->dokter[indeks_dokter];
+    int ruangan_dokter = current_dokter->ruang;
     int row_ruangan_dokter = ruangan_dokter / denah_rs->kolom;
     int col_ruangan_dokter = ruangan_dokter % denah_rs->kolom;
 
@@ -146,8 +143,8 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *dd, Datab
     }
 
     int id_pasien = current_room->pasien.idxHead->infoint;
-    int indeks_pasien = searchPasienById(dp, id_pasien);
-    Pasien *pasien = &dp->pasien[indeks_pasien];
+    int indeks_pasien = searchPasienById(db_pasien, id_pasien);
+    Pasien *pasien = &db_pasien->pasien[indeks_pasien];
 
     if (strlen(pasien->riwayat_penyakit) == 0)
     {
@@ -163,12 +160,12 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *dd, Datab
 
     printf("Dokter sedang mengobati pasien!\n\n");
     printf("Nama Pasien : %s\n", pasien->data->username);
-    int indeks_penyakit = searchPenyakitByNama(dpy, pasien->riwayat_penyakit);
+    int indeks_penyakit = searchPenyakitByNama(db_penyakit, pasien->riwayat_penyakit);
     if (indeks_penyakit != IDX_UNDEFF)
     {
         char namaPenyakit[100];
-        strcpy(namaPenyakit, dpy->data[indeks_penyakit].nama_penyakit);
-        int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, dpy->data[indeks_penyakit].id_penyakit);
+        strcpy(namaPenyakit, db_penyakit->data[indeks_penyakit].nama_penyakit);
+        int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
         if (indeks_penyakit_map != IDX_UNDEFF)
         {
             printf("Pasien memiliki penyakit %s\n", namaPenyakit);
@@ -182,11 +179,11 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *dd, Datab
     }
 }
 
-void diagnosisPasien(Denah *denah_rs, DatabaseDokter *dd, DatabasePasien *dp, DatabasePenyakit *dbP, Pengguna *current_user, boolean *status_login)
+void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penggunaP, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "dokter");
 
-    int indeks_dokter = searchDokterById(dd, current_user->id);
+    int indeks_dokter = searchDokterById(db_dokter, &current_user->id);
 
     if (indeks_dokter == IDX_UNDEFF)
     {
@@ -194,13 +191,12 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *dd, DatabasePasien *dp, Da
         return;
     }
 
-    int ruangan_dokter = searchRuanganDokter(denah_rs, current_user);
+    Dokter *current_dokter = &db_dokter->dokter[indeks_dokter];
+    int ruangan_dokter = current_dokter->ruang;
     int row_ruangan_dokter = ruangan_dokter / denah_rs->kolom;
     int col_ruangan_dokter = ruangan_dokter % denah_rs->kolom;
 
-    // 2. Cek Pasien
     Ruangan *currentRoom = &denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter];
-
     if (isQueueEmpty(&currentRoom->pasien))
     {
         printf("Tidak ada pasien yang sedang diobati di ruangan ini.\n");
@@ -209,8 +205,8 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *dd, DatabasePasien *dp, Da
     }
 
     int patientId = currentRoom->pasien.idxHead->infoint;
-    int indeks_pasien = searchPasienById(dp, patientId);
-    Pasien *pasien = &dp->pasien[indeks_pasien];
+    int indeks_pasien = searchPasienById(db_pasien, patientId);
+    Pasien *pasien = &db_pasien->pasien[indeks_pasien];
 
     if (strlen(pasien->riwayat_penyakit) != 0)
     {
@@ -241,9 +237,9 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *dd, DatabasePasien *dp, Da
     printf("--------------------------------------------------\n");
 
     boolean terdiagnosis = FALSE;
-    for (int i = 0; i < dbP->jumlah; i++)
+    for (int i = 0; i < db_penggunaP->jumlah; i++)
     {
-        Penyakit penyakit = dbP->data[i];
+        Penyakit penyakit = db_penggunaP->data[i];
         boolean kondisiCocok = TRUE;
 
         if (!(pasien->suhu_tubuh >= penyakit.suhu_tubuh_min && pasien->suhu_tubuh <= penyakit.suhu_tubuh_max))
