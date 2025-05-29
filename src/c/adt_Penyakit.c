@@ -257,6 +257,7 @@ void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 
 void freeDatabasePenyakit(DatabasePenyakit *db_pengguna)
 {
+    free(db_pengguna->data) ;
     db_pengguna->data = NULL;
     db_pengguna->jumlah = 0;
     db_pengguna->kapasitas = 0;
