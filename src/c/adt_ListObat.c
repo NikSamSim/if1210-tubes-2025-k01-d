@@ -22,7 +22,19 @@ boolean isIdxListObatValid(ListObat *l, int idx)
     return (idx >= 0 && idx < l->jumlah);
 }
 
-void insertFirstListObat(ListObat *l, Obat *val)
+void reverseListObat(ListObat *l)
+{
+    int n = l->jumlah;
+    for (int i = 0; i < n / 2; i++)
+    {
+        // Tukar elemen ke-i dengan elemen ke-(n - i - 1)
+        Obat temp = l->data[i];
+        l->data[i] = l->data[n - i - 1];
+        l->data[n - i - 1] = temp;
+    }
+}
+
+void insertFirstListObat(ListObat *l, Obat val)
 {
     if (l->jumlah == l->kapasitas)
     {
@@ -35,7 +47,7 @@ void insertFirstListObat(ListObat *l, Obat *val)
         l->data[i] = l->data[i - 1];
     }
 
-    l->data[0] = *val;
+    l->data[0] = val;
     l->jumlah++;
 }
 
@@ -90,6 +102,19 @@ void printListObat(ListObat *lo)
     for (int i = 0; i < lo->jumlah; i++)
     {
         printf("%d. %s\n", i + 1, lo->data[i].nama);
+    }
+}
+
+void copyListObat(ListObat l_in, ListObat *l_out)
+{
+    l_out->kapasitas = l_in.kapasitas;
+    l_out->jumlah = l_in.jumlah;
+
+    l_out->data = (Obat *)malloc(l_out->kapasitas * sizeof(Obat));
+
+    for (int i = 0; i < l_in.jumlah; i++)
+    {
+        l_out->data[i] = l_in.data[i];
     }
 }
 

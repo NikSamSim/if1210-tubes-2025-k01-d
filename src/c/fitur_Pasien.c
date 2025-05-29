@@ -21,6 +21,11 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *cu
     validasiAkses(current_user, status_login, "pasien");
 
     int indeks_pasien = searchPasienById(&db_pengguna_pasien, current_user->id);
+    if (indeks_pasien == IDX_UNDEFF)
+    {
+        printf("Data pasien milik Anda tidak ditemukan.\n");
+    }
+
     Pasien saya = db_pengguna_pasien.pasien[indeks_pasien];
     int ruangan_saya_inside;
     int posisi_saya_inside;
@@ -68,7 +73,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     Pasien *current_pasien = &db_pasien->pasien[idx];
     if (db_pasien->pasien[idx].nyawa <= 0)
     {
-        deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx, current_user, status_login);
+        deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
         return;
     }
 
@@ -122,18 +127,9 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
         int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
         ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
 
-        /*
-        ListObat list_minum;
-        stacktoList(&current_pasien->perut, &list_minum);
-        */
-
         int indeks_obat_diperut = lengthStack(&current_pasien->perut) - 1;
 
-        printf("%d\n", indeks_obat_diperut);
-
-        printf("Obat diminum: %s\n", obat_dihapus.nama);
-        printf("Obat benar: %s\n", list_obat_dokter->data[indeks_obat_diperut].nama);
-
+        // Penyakit dan obatnya pasti ditemukan
         if (obat_dihapus.id != list_obat_dokter->data[indeks_obat_diperut].id)
         {
             printf("\nGawat! Anda salah minum obat!\n");
@@ -144,7 +140,9 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
 
         if (current_pasien->nyawa == 0)
         {
-            deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx, current_user, status_login);
+            deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
+            logout(status_login, current_user);
+            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
         }
         clearInputBuffer();
     }
@@ -177,10 +175,11 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
     {
         Obat obat;
         pop(perut, &obat);
+        insertLastListObat(inventory, &obat);
         printf("Uwekkk!!! ");
         printf("Obat %s\n", obat.nama);
         printf("keluar dan kembali ke inventory\n");
-        insertLastListObat(inventory, obat);
+
         if (pasien->nyawa < 3)
         {
             pasien->nyawa++;
@@ -271,6 +270,16 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 {
     validasiAkses(current_user, status_login, "pasien");
 
+    int idx_pasien = searchPasien(db_pasien, current_user->username);
+
+    if (idx_pasien == -1)
+    {
+        printf("Data pasien milik Anda tidak ditemukan.\n");
+        return;
+    }
+
+    Pasien *pasien = &db_pasien->pasien[idx_pasien];
+
     int dokter_tersedia = 0;
     for (int i = 0; i < d->baris; i++)
     {
@@ -287,14 +296,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             break;
     }
 
-    int idx_pasien = searchPasien(db_pasien, current_user->username);
-    if (idx_pasien == -1)
-    {
-        printf("Data pasien milik Anda tidak ditemukan.\n");
-        return;
-    }
-
-    if (db_pasien->pasien[idx_pasien].status_checkup == 1)
+    if (pasien->status_checkup == 1)
     {
         printf("Anda sudah terdaftar dalam antrian check-up!\n");
         printf("Silakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");
@@ -384,7 +386,6 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             printf("Trombosit harus berupa angka positif!\n");
     } while (trombosit <= 0);
 
-    Pasien *pasien = &db_pasien->pasien[idx_pasien];
     pasien->suhu_tubuh = suhu_tubuh;
     pasien->tekanan_darah_sistolik = tekanan_sistolik;
     pasien->tekanan_darah_diastolik = tekanan_diastolik;

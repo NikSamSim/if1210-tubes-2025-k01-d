@@ -64,9 +64,8 @@ int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
 int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
 void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
-void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login);
-void printPasien(DatabasePasien *db_pasien);
-void printInventory(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien);
+void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien);
 
 /***** PASIEN : FITUR *****/
 void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
@@ -140,11 +139,12 @@ void createListObat(ListObat *l);
 boolean isListObatEmpty(ListObat *l);
 boolean isIdxListObatValid(ListObat *l, int idx);
 void printListObat(ListObat *lo);
-void insertFirstListObat(ListObat *l, Obat *val);
+void insertFirstListObat(ListObat *l, Obat val);
 void insertAtListObat(ListObat *l, Obat *val, int idx);
 void insertLastListObat(ListObat *l, Obat *val);
 void deleteAtListObat(ListObat *l, Obat *val, int idx);
-void copyList(ListObat l_in, ListObat *l_out);
+void reverseListObat(ListObat *l);
+void copyListObat(ListObat l_in, ListObat *l_out);
 void freeListObat(ListObat *l);
 
 /***** ADT STACK : FUNGSI PRIMITIF *****/
@@ -158,6 +158,7 @@ void pop(Stack *s, Obat *o);
 Obat peek(Stack *s);
 void listToStack(ListObat *l, Stack *s);
 void stacktoList(Stack *s, ListObat *l);
+void printStack(Stack *s);
 int compareStack(Stack *s_perut, Stack *s_obat);
 void freeStack(Stack *s);
 

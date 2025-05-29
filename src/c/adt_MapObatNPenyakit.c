@@ -87,7 +87,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
 
         if (list->jumlah == 0)
         {
-            insertLastListObat(list, obat);
+            insertLastListObat(list, &obat);
         }
         else
         {
@@ -96,7 +96,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
             if (insertPos > list->jumlah)
                 insertPos = list->jumlah;
 
-            insertAtListObat(list, obat, insertPos);
+            insertAtListObat(list, &obat, insertPos);
         }
     }
 

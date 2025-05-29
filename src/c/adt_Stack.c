@@ -48,7 +48,6 @@ void pop(Stack *s, Obat *o)
     {
         o->id = s->data[s->idx_top]->id;
         strcpy(o->nama, s->data[s->idx_top]->nama);
-        free(s->data[s->idx_top]);
         s->data[s->idx_top] = NULL;
         s->idx_top--;
     }
@@ -66,20 +65,24 @@ Obat peek(Stack *s)
 
 void copyStack(Stack in, Stack *out)
 {
-    out->idx_top = in.idx_top;
-    for (int i = 0; i <= in.idx_top; i++)
+    if (!isStackEmpty(&in))
     {
-        out->data[i] = in.data[i];
+        out->idx_top = in.idx_top;
+        for (int i = 0; i <= in.idx_top; i++)
+        {
+            out->data[i] = in.data[i];
+        }
     }
 }
 
 void listToStack(ListObat *l, Stack *s)
 {
+    // Menghasilkan stack dengan elemen paling atas adalah elemen terakhir list
     if (isStackEmpty(s))
     {
-        for (int i = l->jumlah; i >= 0; i--)
+        for (int i = l->jumlah - 1; i >= 0; i--)
         {
-            pop(s, &l->data[i]);
+            push(s, l->data[i]);
         }
     }
 }
@@ -106,6 +109,24 @@ void stacktoList(Stack *s, ListObat *l)
     {
         pop(&s_reversed, &temp);
         insertLastListObat(l, &temp);
+    }
+}
+
+void printStack(Stack *s)
+{
+    if (isStackEmpty(s))
+    {
+        printf("Stack kosong.\n");
+        return;
+    }
+
+    printf("Isi stack (atas ke bawah):\n");
+    for (int i = s->idx_top; i >= 0; i--)
+    {
+        if (s->data[i] != NULL)
+        {
+            printf("- ID: %d, Nama: %s\n", s->data[i]->id, s->data[i]->nama);
+        }
     }
 }
 

@@ -34,8 +34,8 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, 
     loadUser(nama_folder_buka, db_pengguna, db_pasien, db_dokter, manager);
     loadObat(nama_folder_buka, dob);
     loadb_pasienenyakit(nama_folder_buka, db_penyakit);
-    // loadObatPenyakit(nama_folder_buka, dob, m);
-    // loadConfig(nama_folder_buka, d, db_dokter, db_pengguna, db_pasien, dob, m, db_penyakit);
+    loadObatPenyakit(nama_folder_buka, dob, m);
+    loadConfig(nama_folder_buka, d, db_dokter, db_pengguna, db_pasien, dob, m, db_penyakit);
 }
 
 void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager)

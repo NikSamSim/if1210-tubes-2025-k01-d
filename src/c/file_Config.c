@@ -168,34 +168,63 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
 
             int indeks_pasien = searchPasienById(dbPasien, id_pasien);
 
-            while (line[idx] != '\0' && count < MAX_CAPACITY)
+            if (indeks_pasien == IDX_UNDEFF)
             {
-                int obatId = ambilAngka(line, &idx);
-                if (obatId == 0)
-                    break;
+                printf("Pasien dengan ID %d tidak ditemukan", id_pasien);
+            }
+            else
+            {
+                Pasien *current_pasien = &dbPasien->pasien[indeks_pasien];
+                ListObat list_obat_diminum;
+                createListObat(&list_obat_diminum);
 
-                for (int k = 0; k < dbObat->jumlah; k++)
+                while (line[idx] != '\0' && count < MAX_CAPACITY)
                 {
-                    if (dbObat->data[k].id == obatId)
+                    int obatId = ambilAngka(line, &idx);
+                    if (obatId == 0)
+                        break;
+
+                    int indeks_obat = searchObat(dbObat, obatId);
+                    if (indeks_obat == 0)
                     {
-                        Obat obat_diminum = dbObat->data[k];
-                        push(&dbPasien->pasien[indeks_pasien].perut, obat_diminum);
+                        printf("Obat dengan ID %d tidak ditemukan.", obatId);
+                    }
+                    else
+                    {
+                        printf("%d\n", obatId);
+                        Obat obat_diminum = dbObat->data[indeks_obat];
+                        insertLastListObat(&list_obat_diminum, &obat_diminum);
                     }
                 }
+
+                listToStack(&list_obat_diminum, &current_pasien->perut);
+
+                Stack s_obat_diminum;
+                createStack(&s_obat_diminum);
+
+                ListObat list_obat_diminum_copy;
+                createListObat(&list_obat_diminum_copy);
+                copyListObat(list_obat_diminum, &list_obat_diminum_copy);
+                reverseListObat(&list_obat_diminum_copy);
+                listToStack(&list_obat_diminum_copy, &s_obat_diminum);
+
+                int id_penyakit = searchPenyakitByNama(dpy, current_pasien->riwayat_penyakit);
+                int idx_penyakit_pasien = searchIndeksPenyakitdiMap(m, id_penyakit);
+
+                ListObat obat_dokter = m->data[idx_penyakit_pasien].list_obat;
+                Stack s_inventory;
+                createStack(&s_inventory);
+                listToStack(&obat_dokter, &s_inventory);
+
+                int kesalahan = compareStack(&s_obat_diminum, &s_inventory);
+
+                current_pasien->nyawa -= kesalahan;
+                if (dbPasien->pasien[indeks_pasien].nyawa <= 0)
+                {
+                    printf("Pasien dengan ID %d tidak memiliki nyawa yang cukup! Pasien dikeluarkan dari rumah sakit", current_pasien->data->id);
+                    deletePasien(d, dbUser, dbPasien, current_pasien, indeks_pasien);
+                }
             }
-
-            int id_penyakit = searchPenyakitByNama(dpy, dbPasien->pasien[indeks_pasien].riwayat_penyakit);
-            int idx_penyakit_pasien = searchIndeksPenyakitdiMap(m, id_penyakit);
-
-            ListObat *obat_dokter = &m->data[idx_penyakit_pasien].list_obat;
-            Stack s_inventory;
-            createStack(&s_inventory);
-            listToStack(obat_dokter, &s_inventory);
-
-            int kesalahan = compareStack(&dbPasien->pasien[indeks_pasien].perut, &s_inventory);
-
-            // Tidak menangani jika kesalahan pasien lebih dari 3
-            dbPasien->pasien[indeks_pasien].nyawa -= kesalahan;
         }
     }
 

@@ -130,18 +130,18 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
     return IDX_UNDEFF;
 }
 
-void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int idx)
+void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien)
 {
-    int idx_pasien_dihapus = searchUser(db_pengguna, db_pasien->pasien[idx].data->username);
-    deleteUser(db_pengguna, idx_pasien_dihapus);
-    for (int i = idx; i < db_pasien->jumlah - 1; i++)
+    int indeks_pengguna_dihapus = searchUser(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
+    deleteUser(db_pengguna, indeks_pengguna_dihapus);
+    for (int i = indeks_pasien; i < db_pasien->jumlah - 1; i++)
     {
         db_pasien->pasien[i] = db_pasien->pasien[i + 1];
     }
     db_pasien->jumlah--;
 }
 
-void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int idx, Pengguna *current_user, boolean *status_login)
+void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien)
 {
     int idx_ruangan_pasien = indeksRuanganPasien(denah_rs, current_pasien);
     int row = idx_ruangan_pasien / denah_rs->kolom;
@@ -170,12 +170,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
         }
     }
 
-    deletePasienFromDatabase(db_pengguna, db_pasien, idx);
-    *status_login = FALSE;
-    strcpy(current_user->username, "");
-    strcpy(current_user->role, "");
-
-    printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
+    deletePasienFromDatabase(db_pengguna, db_pasien, indeks_pasien);
 }
 
 void freeRiwayatPenyakit(Pasien *p)
