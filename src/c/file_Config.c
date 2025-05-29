@@ -175,9 +175,10 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
             else
             {
                 Pasien *current_pasien = &dbPasien->pasien[indeks_pasien];
-                ListObat list_obat_diminum;
-                createListObat(&list_obat_diminum);
 
+                // Memproses obat yang diminum pasien
+                Stack s_obat_diminum;
+                createStack(&s_obat_diminum);
                 while (line[idx] != '\0' && count < MAX_CAPACITY)
                 {
                     int obatId = ambilAngka(line, &idx);
@@ -193,20 +194,12 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
                     {
                         printf("%d\n", obatId);
                         Obat obat_diminum = dbObat->data[indeks_obat];
-                        insertLastListObat(&list_obat_diminum, &obat_diminum);
+                        push(&s_obat_diminum, obat_diminum);
                     }
                 }
-
-                listToStack(&list_obat_diminum, &current_pasien->perut);
-
-                Stack s_obat_diminum;
-                createStack(&s_obat_diminum);
-
-                ListObat list_obat_diminum_copy;
-                createListObat(&list_obat_diminum_copy);
-                copyListObat(list_obat_diminum, &list_obat_diminum_copy);
-                reverseListObat(&list_obat_diminum_copy);
-                listToStack(&list_obat_diminum_copy, &s_obat_diminum);
+                reverseStack(&s_obat_diminum);
+                copyStack(s_obat_diminum, &dbPasien->pasien[indeks_pasien].perut);
+                reverseStack(&s_obat_diminum);
 
                 int id_penyakit = searchPenyakitByNama(dpy, current_pasien->riwayat_penyakit);
                 int idx_penyakit_pasien = searchIndeksPenyakitdiMap(m, id_penyakit);

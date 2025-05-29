@@ -149,13 +149,14 @@ void freeListObat(ListObat *l);
 
 /***** ADT STACK : FUNGSI PRIMITIF *****/
 void createStack(Stack *s);
-void copyStack(Stack in, Stack *out);
 int lengthStack(Stack *s);
 boolean isStackEmpty(Stack *s);
 boolean isStackFull(Stack *s);
 void push(Stack *s, Obat val);
 void pop(Stack *s, Obat *o);
 Obat peek(Stack *s);
+void copyStack(Stack in, Stack *out);
+void reverseStack(Stack *s);
 void listToStack(ListObat *l, Stack *s);
 void stacktoList(Stack *s, ListObat *l);
 void printStack(Stack *s);

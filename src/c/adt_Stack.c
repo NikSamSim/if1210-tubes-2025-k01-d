@@ -75,6 +75,21 @@ void copyStack(Stack in, Stack *out)
     }
 }
 
+void reverseStack(Stack *s)
+{
+    if (isStackEmpty(s))
+        return;
+
+    int n = s->idx_top + 1;
+
+    for (int i = 0; i < n / 2; i++)
+    {
+        Obat *temp = s->data[i];
+        s->data[i] = s->data[n - i - 1];
+        s->data[n - i - 1] = temp;
+    }
+}
+
 void listToStack(ListObat *l, Stack *s)
 {
     // Menghasilkan stack dengan elemen paling atas adalah elemen terakhir list
