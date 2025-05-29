@@ -1,4 +1,56 @@
 # 🏥 Nimons Hospital!
+> This project is C-based application that simulate an administration and management system of hospital. It support management for various type of user including the Patient, Doctor, and also Manager. Feature that involve interaction between different type of users is also included. Enjoy!
+
+## Features
+- Login
+- Register Pasien	
+- Logout	
+- Lupa Password	
+- Menu & Help	
+- Denah Rumah Sakit	
+- Lihat User	
+- Cari User	
+- Lihat Antrian	
+- Tambah Dokter	
+- Diagnosis	
+- Ngobatin	
+- Aku boleh pulang ga, dok?
+- Daftar Check-Up
+- Antrian Saya!
+- Minum Obat
+- Minum Penawar
+- Exit
+- Denah Rumah Sakit
+- Lihat Antrian	
+- Load
+- Save
+
+## Installation
+### Prerequisite
+
+Prior to using the program, make sure that you have the following installed on your machine
+- GCC 7.0 or higher
+- Windows Subsystem for Linux (WSL) version 2
+- Makefile package for WSL
+
+### Instruction
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Labpro-22/if1210-tubes-2025-k01-d.git
+   cd if1210-tubes-2025-k01-d
+   cd src
+   ```
+3. Compile all the C files:
+   ```bash
+   makefile
+   ```
+5. Run the program:
+   ```bash
+   ./main file
+   ```
+
+
+## Contributor
 This repository is brought to you by **K01-D** that consist of 
 | Name  | Role       | NIM |
 |--------------------|------------|---------|
@@ -7,3 +59,19 @@ This repository is brought to you by **K01-D** that consist of
 | Arina Azka | Developer | 13524049 |
 | Muhammad Aufar Rizqi Kusuma |Developer| 13524061 |
 | Muhammad Daffa Arrizki Yanma| Developer | 13524133 |
+
+## How to contribute
+1. Fork this repository
+2. Create a new branch:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. Make your changes and commit them:
+   ```bash
+   git commit -m "This is my feature"
+   ```
+4. Push the changes to your branch:
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+5. Open a new pull request. If the feature meet the criteria, your feature will be considered to be included in the project! 
