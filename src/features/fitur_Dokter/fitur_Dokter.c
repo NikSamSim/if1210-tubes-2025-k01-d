@@ -1,12 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "adt/boolean/boolean.h"
-#include "adt/list_User/list_User.h"
-#include "adt/list_Pasien/list_Pasien.h"
-#include "adt/list_Dokter/list_Dokter.h"
-#include "adt/list_Penyakit/list_Penyakit.h"
-#include "adt/struct_Manager/struct_Manager.h"
+#include "fitur_Dokter.h"
 
 char *dokterDiRuangan(Denah *d, int row, int col)
 {

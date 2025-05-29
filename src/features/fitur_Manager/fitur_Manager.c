@@ -1,17 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "adt/boolean/boolean.h"
-#include "adt/list_User/list_User.h"
-#include "adt/list_Pasien/list_Pasien.h"
-#include "adt/list_Dokter/list_Dokter.h"
-#include "adt/list_Penyakit/list_Penyakit.h"
-#include "list_Inventory/list_Inventory.h"
-#include "adt/map_PenyakitObat/map_PenyakitObat.h"
-#include "adt/stack_Obat/stack_Obat.h"
-#include "adt/queue_Pasien/queue_Pasien.h"
-#include "adt/matrix_Denah/matrix_Denah.h"
-#include "adt/struct_Manager/struct_Manager.h"
+#include "fitur_Manager.h"
 
 void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
@@ -173,7 +160,7 @@ int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
     return -1;
 }
 
-int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int target)
+int binarySearchIDPasien(DatabasePasien *db_pasien, int lengthArr, int target)
 {
     int left = 0;
     int rigth = lengthArr - 1;
@@ -198,7 +185,7 @@ int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int ta
     return -1;
 }
 
-int binarySearchIdb_dokterokter(DatabaseDokter *db_dokter, int lengthArr, int target)
+int binarySearchDokter(DatabaseDokter *db_dokter, int lengthArr, int target)
 {
     int left = 0;
     int rigth = lengthArr - 1;
@@ -492,7 +479,7 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user)
             copyDatabasePasien(db_pasien, &db_penggunaDummy);
             sortingDatabasePasien(&db_penggunaDummy);
 
-            int indeks_cari = binarySearchIdb_pasienasien(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+            int indeks_cari = binarySearchIDPasien(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
 
             if (indeks_cari != -1)
             {
@@ -669,7 +656,7 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser)
             DatabaseDokter db_penggunaDummy;
             copyDatabaseDokter(db_dokter, &db_penggunaDummy);
             sortingDatabaseDokter(&db_penggunaDummy);
-            int indexData = binarySearchIdb_dokterokter(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+            int indexData = binarySearchDokter(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
 
             if (indexData != -1)
             {
