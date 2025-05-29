@@ -76,11 +76,11 @@ int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username)
     return IDX_UNDEFF;
 }
 
-int searchDokterById(DatabaseDokter *db_pengguna_dokter, int *id_dokter)
+int searchDokterById(DatabaseDokter *db_pengguna_dokter, int id_dokter)
 {
     for (int i = 0; i < db_pengguna_dokter->jumlah; i++)
     {
-        if (&db_pengguna_dokter->dokter[i].data->id == id_dokter)
+        if (db_pengguna_dokter->dokter[i].data->id == id_dokter)
         {
             return i;
         }

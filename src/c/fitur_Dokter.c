@@ -112,7 +112,7 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
 {
     validasiAkses(current_user, status_login, "dokter");
 
-    int indeks_dokter = searchDokterById(db_dokter, &current_user->id);
+    int indeks_dokter = searchDokterById(db_dokter, current_user->id);
 
     if (indeks_dokter == IDX_UNDEFF)
     {
@@ -145,7 +145,7 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
     int indeks_pasien = searchPasienById(db_pasien, id_pasien);
     if (indeks_pasien == IDX_UNDEFF)
     {
-        printf("Pasien dengan ID %d tidak ditemukan.\n");
+        printf("Pasien dengan ID %d tidak ditemukan.\n", current_user->id);
         return;
     }
 
@@ -153,18 +153,18 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
 
     if (strlen(pasien->riwayat_penyakit) == 0)
     {
-        printf("Anda belum mendiagnosis pasien %s!\n", &pasien->data->username);
+        printf("Anda belum mendiagnosis pasien %s!\n", pasien->data->username);
         return;
     }
 
     if (pasien->inventory.jumlah != 0)
     {
-        printf("Anda sudah mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mengobati pasien selanjutnya.\n", &pasien->data->username, pasien->data->username);
+        printf("Anda sudah mengobati pasien %s! Tunggu hingga pasien %s pulang untuk mengobati pasien selanjutnya.\n", pasien->data->username, pasien->data->username);
         return;
     }
 
     printf("Dokter sedang mengobati pasien!\n\n");
-    printf("Nama Pasien : %s\n", &pasien->data->username);
+    printf("Nama Pasien : %s\n", pasien->data->username);
     int indeks_penyakit = searchPenyakitByNama(db_penyakit, pasien->riwayat_penyakit);
     if (indeks_penyakit == IDX_UNDEFF)
     {
@@ -194,11 +194,11 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
 {
     validasiAkses(current_user, status_login, "dokter");
 
-    int indeks_dokter = searchDokterById(db_dokter, &current_user->id);
+    int indeks_dokter = searchDokterById(db_dokter, current_user->id);
 
     if (indeks_dokter == IDX_UNDEFF)
     {
-        printf("Data dokter dengan ID %s tidak ditemukan.\n", current_user->id);
+        printf("Data dokter dengan ID %d tidak ditemukan.\n", current_user->id);
         return;
     }
 

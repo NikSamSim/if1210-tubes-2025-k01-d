@@ -82,7 +82,7 @@ void adb_dokterNewDokter(DatabaseDokter *db_dokter, Pengguna p);
 int ruanganDokter(DatabaseDokter *db_dokter, int i);
 char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i);
 int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username);
-int searchDokterById(DatabaseDokter *db_pengguna_dokter, int *id_dokter);
+int searchDokterById(DatabaseDokter *db_pengguna_dokter, int id_dokter);
 int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user);
 void printDokter(Denah *d, DatabaseDokter *db_dokter);
 void freeDatabaseDokter(DatabaseDokter *db_dokter);

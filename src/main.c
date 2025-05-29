@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
     Manager manager;
     Pengguna current_user;
     Denah d;
-    Queue q;
+    // Queue q;
     boolean status_login = FALSE;
 
     // Inisialisasi Pengguna Aktif
