@@ -76,7 +76,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_l
         }
 
         printf("Pasien di dalam ruangan:\n");
-        if (r.jumlah_pasien == 0 || r.pasien.idxHead->infoint == 0)
+        if (r.pasien.size == 0 || r.pasien.idxHead->infoint == 0)
         {
             printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
         }
@@ -150,7 +150,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien d
 
                     // Pasien di dalam ruangan
                     printf("Pasien di dalam ruangan:\n");
-                    if (r.jumlah_pasien == 0)
+                    if (r.pasien.size == 0)
                     {
                         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
                     }
@@ -179,7 +179,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien d
 
                     // Antrian pasien
                     printf("Pasien di antrian:\n");
-                    if (r.jumlah_antrian == 0)
+                    if (r.antrian.size == 0)
                     {
                         printf("  Tidak ada pasien di antrian saat ini.\n");
                     }

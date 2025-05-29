@@ -58,7 +58,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
         int y = i % d->kolom;
 
         d->grid[x][y].dokter = NULL;
-        d->grid[x][y].jumlah_pasien = 0;
+        d->grid[x][y].pasien.size = 0;
 
         createQueue(&d->grid[x][y].antrian);
         createQueue(&d->grid[x][y].pasien);
@@ -95,7 +95,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
             enqueue(&d->grid[x][y].pasien, pasienId);
             count++;
         }
-        d->grid[x][y].jumlah_pasien = count;
+        d->grid[x][y].pasien.size = count;
 
         // ambil antrian
         count = 0;
@@ -107,7 +107,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
             enqueue(&d->grid[x][y].antrian, antrianId);
             count++;
         }
-        d->grid[x][y].jumlah_antrian = count;
+        d->grid[x][y].antrian.size = count;
     }
 
     // Memproses pasien yang punya obat
@@ -264,7 +264,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 {
                     if (!isQueueEmpty(&d->grid[i][j].pasien))
                     {
-                        for (int k = 0; k < d->grid[i][j].jumlah_pasien; k++)
+                        for (int k = 0; k < d->grid[i][j].pasien.size; k++)
                         {
                             int id_pasien = dequeue(&d->grid[i][j].pasien);
                             fprintf(fp, "%d ", id_pasien);
@@ -272,7 +272,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                     }
                     if (!isQueueEmpty(&d->grid[i][j].antrian))
                     {
-                        for (int k = 0; k < d->grid[i][j].jumlah_antrian; k++)
+                        for (int k = 0; k < d->grid[i][j].antrian.size; k++)
                         {
                             int id_pasien = dequeue(&d->grid[i][j].antrian);
                             fprintf(fp, "%d ", id_pasien);

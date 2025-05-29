@@ -68,7 +68,7 @@ void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, P
             Queue pasien;
             createQueue(&pasien);
             copyQueue(denah_rs.grid[row][col].pasien, &pasien);
-            for (int i = 0; i < denah_rs.grid[row][col].jumlah_pasien; i++)
+            for (int i = 0; i < denah_rs.grid[row][col].pasien.size; i++)
             {
 
                 int id_pasien = dequeue(&pasien);
@@ -94,7 +94,7 @@ void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, P
             Queue pasien;
             createQueue(&pasien);
             copyQueue(denah_rs.grid[row][col].antrian, &pasien);
-            for (int i = 0; i < denah_rs.grid[row][col].jumlah_antrian; i++)
+            for (int i = 0; i < denah_rs.grid[row][col].antrian.size; i++)
             {
                 int id_pasien = dequeue(&pasien);
                 if (id_pasien == pasien_dicari->data->id)
@@ -159,7 +159,6 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
         int indeks_pasien_inside = posisi_pasien_diruangan - 1;
         deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_inside, &indeks_pasien_inside);
         denah_rs->grid[row][col].pasien.size--;
-        denah_rs->grid[row][col].jumlah_pasien--;
     }
     else
     {
@@ -172,7 +171,6 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
             int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
             deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
             denah_rs->grid[row][col].antrian.size--;
-            denah_rs->grid[row][col].jumlah_antrian--;
         }
         // else: Pasien tidak berada di luar antrian, tidak dilakukan proses penghapusan dari antrian
     }

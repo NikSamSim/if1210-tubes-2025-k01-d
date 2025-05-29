@@ -49,11 +49,11 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *cu
             int row = ruangan_saya_outside / denah_rs.kolom;
             int col = ruangan_saya_outside % denah_rs.kolom;
             static char ruanganStr[20];
-            printf("Status antrian Anda:\n");
+            printf("\nStatus antrian Anda:\n");
             printf("Dokter: %s\n", denah_rs.grid[row][col].dokter->data->username);
             sprintf(ruanganStr, "%c%d", 'A' + row, col + 1);
             printf("Ruangan: %s\n", ruanganStr);
-            printf("Posisi antrian: %d dari %d\n", posisi_saya_outside, denah_rs.grid[row][col].jumlah_antrian);
+            printf("Posisi antrian: %d dari %d\n", posisi_saya_outside, denah_rs.grid[row][col].antrian.size);
         }
     }
 };
@@ -206,7 +206,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
     int idx_ruangan_pasien = indeksRuanganPasien(d, current_pasien);
     if (idx_ruangan_pasien == IDX_UNDEFF)
     {
-        printf("Anda bukan pasien terdepan dalam antrian! Anda tidak memiliki akses terhadap fitur ini.\n");
+        printf("\nAnda bukan pasien terdepan dalam antrian! Anda tidak memiliki akses terhadap fitur ini.\n");
         return;
     }
 
@@ -286,7 +286,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         for (int j = 0; j < d->kolom; j++)
         {
             Ruangan *r = &d->grid[i][j];
-            if (r->dokter != NULL && (r->jumlah_pasien < d->kapasitas_ruangan || r->jumlah_antrian < d->kapasitas_antrian))
+            if (r->dokter != NULL && (r->pasien.size < d->kapasitas_ruangan || r->antrian.size < d->kapasitas_antrian))
             {
                 dokter_tersedia = 1;
                 break;
@@ -298,14 +298,14 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 
     if (pasien->status_checkup == 1)
     {
-        printf("Anda sudah terdaftar dalam antrian check-up!\n");
+        printf("\nAnda sudah terdaftar dalam antrian check-up!\n");
         printf("Silakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");
         return;
     }
 
     if (!dokter_tersedia)
     {
-        printf("Semua dokter sudah penuh antriannya. Anda tidak dapat mendaftar check-up saat ini.\n");
+        printf("\nSemua dokter sudah penuh antriannya. Anda tidak dapat mendaftar check-up saat ini.\n");
         return;
     }
 
@@ -313,7 +313,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     int tekanan_sistolik, tekanan_diastolik, detak_jantung, kadar_gula, kadar_kolesterol, trombosit, tinggi_badan;
     float berat_badan, saturasi_oksigen;
 
-    printf("Silakan masukkan data check-up Anda:\n");
+    printf("\nSilakan masukkan data check-up Anda:\n");
     do
     {
         printf("Suhu Tubuh (Celcius): ");
@@ -407,7 +407,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             Ruangan *r = &d->grid[i][j];
             if (r->dokter != NULL)
             {
-                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->jumlah_pasien + r->jumlah_antrian, r->dokter->aura);
+                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->pasien.size + r->antrian.size, r->dokter->aura);
                 ruangan_tersedia[count][0] = i;
                 ruangan_tersedia[count][1] = j;
                 count++;
@@ -429,24 +429,24 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     int col = ruangan_tersedia[pilihan_dokter - 1][1];
     Ruangan *ruangan = &d->grid[row][col];
 
-    if (ruangan->jumlah_pasien < d->kapasitas_ruangan)
+    if (ruangan->pasien.size < d->kapasitas_ruangan)
     {
         enqueue(&ruangan->pasien, pasien->data->id);
-        ruangan->jumlah_pasien++;
+        ruangan->pasien.size++;
         pasien->status_checkup = 1;
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
-        printf("Posisi antrian Anda: %d\n", ruangan->jumlah_pasien);
+        printf("Posisi antrian Anda: %d\n", ruangan->pasien.size);
     }
     else
     {
-        if (ruangan->jumlah_antrian >= d->kapasitas_antrian)
+        if (ruangan->antrian.size >= d->kapasitas_antrian)
         {
             printf("Antrian luar ruangan pada dokter ini sudah penuh. Silakan pilih dokter lain.\n");
             return;
         }
         enqueue(&ruangan->antrian, pasien->data->id);
-        ruangan->jumlah_antrian++;
+        ruangan->pasien.size++;
         pasien->status_checkup = 1;
         int posisi_luar = 1;
         LinkedListInt *curr = ruangan->antrian.idxHead;
@@ -457,7 +457,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             posisi_luar++;
             curr = curr->next;
         }
-        int posisi_total = ruangan->jumlah_pasien + posisi_luar;
+        int posisi_total = ruangan->pasien.size + posisi_luar;
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda terdaftar pada antrian luar ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
         printf("Posisi antrian Anda: %d\n", posisi_total);
@@ -551,7 +551,6 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
         int id_pasien_dihapus;
         deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_dilist, &id_pasien_dihapus);
         denah_rs->grid[row][col].antrian.size--;
-        denah_rs->grid[row][col].jumlah_antrian--;
 
         char ruanganStr[10];
         printf("Anda berhasil keluar dari antrian %s di ruangan %s! \n", denah_rs->grid[row][col].dokter->data->username, ruanganStr);
