@@ -826,53 +826,40 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
         printf("\n");
 
         // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-        int index_cari = binarySearchIDUser(db_pengguna, db_pengguna->jumlah, ID);
-
-        // Kondisi ketika rekaman dimana ID_cari = ID_aktual
+        DatabasePengguna db_penggunaDummy;
+        copyDatabasePengguna(db_pengguna, &db_penggunaDummy);
+        sortingDatabasePengguna(&db_penggunaDummy);
+        int index_cari = binarySearchIDUser(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
         if (index_cari != -1)
         {
-            DatabasePengguna db_penggunaDummy;
-            copyDatabasePengguna(db_pengguna, &db_penggunaDummy);
-            sortingDatabasePengguna(&db_penggunaDummy);
-
-            int index_cari = binarySearchIDUser(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
-
-            if (index_cari != -1)
+            printf("+-----+----------------+------------+----------------------+\n");
+            printf("| ID  | Nama           | Role       | Penyakit             |\n");
+            printf("+-----+----------------+------------+----------------------+\n");
+            printf("| %-3d | %-14s | %-10s | ",
+                   db_penggunaDummy.pengguna[index_cari].id,
+                   db_penggunaDummy.pengguna[index_cari].username,
+                   db_penggunaDummy.pengguna[index_cari].role);
+            if (strcmp(db_penggunaDummy.pengguna[index_cari].role, "pasien") == 0)
             {
-                printf("+-----+----------------+------------+----------------------+\n");
-                printf("| ID  | Nama           | Role       | Penyakit             |\n");
-                printf("+-----+----------------+------------+----------------------+\n");
-                printf("| %-3d | %-14s | %-10s | ",
-                       db_penggunaDummy.pengguna[index_cari].id,
-                       db_penggunaDummy.pengguna[index_cari].username,
-                       db_penggunaDummy.pengguna[index_cari].role);
-                if (strcmp(db_penggunaDummy.pengguna[index_cari].role, "pasien") == 0)
-                {
-                    int index_pasien = searchPasien(db_pasien, db_penggunaDummy.pengguna[index_cari].username);
-                    if (strlen(db_pasien->pasien[index_pasien].riwayat_penyakit) == 0)
-                    {
-                        printf("%-20s |\n", "-");
-                    }
-                    else
-                    {
-                        printf("%-20s |\n", db_pasien->pasien[index_pasien].riwayat_penyakit);
-                    }
-                }
-                else
+                int index_pasien = searchPasien(db_pasien, db_penggunaDummy.pengguna[index_cari].username);
+                if (strlen(db_pasien->pasien[index_pasien].riwayat_penyakit) == 0)
                 {
                     printf("%-20s |\n", "-");
                 }
-                printf("+-----+----------------+------------+----------------------+\n");
+                else
+                {
+                    printf("%-20s |\n", db_pasien->pasien[index_pasien].riwayat_penyakit);
+                }
             }
             else
             {
-                printf("-\n");
+                printf("%-20s |\n", "-");
             }
+            printf("+-----+----------------+------------+----------------------+\n");
         }
-        // Kondisi ketika tidak ditemukan rekaman dimana ID_cari = ID_aktual
         else
         {
-            printf("Tidak ditemukan pengguna dengan nama %d", ID);
+        printf("Tidak ditemukan pengguna dengan ID %d", ID);
         }
     }
     // Pencarian berdasarkan Nama
