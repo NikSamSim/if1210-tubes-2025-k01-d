@@ -1,137 +1,53 @@
+/* File : general_helper.h */
+/* Berisi deklarasi fungsi-fungsi helper umum seperti validasi, parsing CSV, case insensitive checking, dan utilities lain */
+
+#ifndef GENERAL_HELPER_H
+#define GENERAL_HELPER_H
+
 #include <stdio.h>
 #include "adt/boolean/boolean.h"
 #include "adt/list_User/list_User.h"
 
-void clearInputBuffer()
-{
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF)
-        ;
-}
+/* Membersihkan input buffer dari karakter '\n' atau EOF */
+/* I.S. buffer input mungkin mengandung karakter '\n' atau sisa input */
+/* F.S. buffer input dibersihkan hingga mencapai newline atau EOF */
+/* Proses: Membaca dan membuang karakter hingga '\n' atau EOF */
+void clearInputBuffer(void);
 
-void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
-{
-    if (!status_login)
-    {
-        printf("Anda belum login!\n");
-        return;
-    }
+/* Validasi akses berdasarkan role pengguna */
+/* I.S. current_user sudah terdefinisi, status_login dan role diberikan */
+/* F.S. Jika belum login atau role tidak cocok, menampilkan pesan dan mengembalikan kontrol */
+/* Proses: Membandingkan status login dan role dengan yang diharapkan */
+void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
 
-    if (strcmp(current_user->role, role) != 0)
-    {
-        printf("Anda tidak memiliki akses ke fitur ini!\n");
-        return;
-    }
-}
+/* Parsing field CSV dari file dengan delimiter tertentu */
+/* I.S. fp pada posisi awal field, delimiter dan dest terdefinisi */
+/* F.S. dest berisi string hasil baca hingga delimiter, newline, atau EOF */
+/* Proses: Membaca karakter hingga delimiter atau newline */
+void parseCSVField(char *dest, FILE *fp, char delimiter);
 
-void parseCSVField(char *dest, FILE *fp, char delimiter)
-{
-    int i = 0;
-    char c;
-    while ((c = fgetc(fp)) != delimiter && c != '\n' && c != EOF)
-    {
-        dest[i++] = c;
-    }
-    dest[i] = '\0';
-}
+/* Mengubah seluruh karakter string ke lowercase */
+/* I.S. s adalah string dengan campuran huruf besar dan kecil */
+/* F.S. s berisi string dengan semua huruf kecil */
+/* Proses: Melakukan iterasi karakter dan mengubah huruf kapital menjadi kecil */
+void toLower(char *s);
 
-void toLower(char *s)
-{
-    for (int i = 0; s[i] != '\0'; i++)
-    {
-        if (s[i] >= 'A' && s[i] <= 'Z')
-        {
-            s[i] = s[i] + ('a' - 'A');
-        }
-    }
-}
+/* Mencari index pengguna berdasarkan username (case insensitive) */
+/* I.S. db_pengguna terdefinisi dan username diberikan */
+/* F.S. Mengembalikan indeks pengguna jika ditemukan, -1 jika tidak */
+/* Proses: Membandingkan username dalam database dengan username input tanpa case sensitivity */
+int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 
-int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
-{
-    char copy_username[MAX_CAPACITY];
-    strcpy(copy_username, username);
-    toLower(copy_username);
+/* Membandingkan dua string nama dengan memperhatikan angka di dalamnya */
+/* I.S. a dan b adalah string nama */
+/* F.S. Mengembalikan nilai perbandingan secara lexikografis dan numerik */
+/* Proses: Membandingkan karakter per karakter, menganggap angka sebagai nilai numerik */
+int bandingkanNama(const char *a, const char *b);
 
-    for (int i = 0; i < (*db_pengguna)->jumlah; i++)
-    {
-        char copy_data_username[MAX_CAPACITY];
-        strcpy(copy_data_username, (*db_pengguna)->pengguna[i].username);
-        toLower(copy_data_username);
-        if (strcmp(copy_data_username, copy_username) == 0)
-        {
-            return i;
-        }
-    }
-    return -1;
-}
+/* Menampilkan deskripsi sorting berdasarkan mode dan order */
+/* I.S. mode dan order diberikan, tipe string menjelaskan tipe data yang disort */
+/* F.S. Menampilkan informasi proses sorting ke stdout */
+/* Proses: Menampilkan mode sorting (ID/nama) dan urutan (ascending/descending) */
+void deskripsiSort(int mode, int order, const char *tipe);
 
-int bandingkanNama(const char *a, const char *b)
-{
-    while (*a && *b)
-    {
-        if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9')
-        {
-            int num1 = 0;
-            int num2 = 0;
-
-            while (*a >= '0' && *a <= '9')
-            {
-                num1 = num1 * 10 + (*a - '0');
-                a++;
-            }
-
-            while (*b >= '0' && *b <= '9')
-            {
-                num2 = num2 * 10 + (*b - '0');
-                b++;
-            }
-
-            if (num1 != num2)
-            {
-                return num1 - num2;
-            }
-        }
-        else
-        {
-            if (*a != *b)
-            {
-                if (*a > *b)
-                {
-                    return 1;
-                }
-                else
-                {
-                    return -1;
-                }
-            }
-
-            a++;
-            b++;
-        }
-    }
-
-    return *a - *b;
-}
-
-void deskripsiSort(int mode, int order, const char *tipe)
-{
-    printf("\nMenampilkan %s dengan ", tipe);
-
-    if (mode == 1)
-    {
-        printf("ID terurut ");
-    }
-    else
-    {
-        printf("nama terurut ");
-    }
-
-    if (order == 1)
-    {
-        printf("ascending...\n");
-    }
-    else
-    {
-        printf("descending...\n");
-    }
-}
+#endif
