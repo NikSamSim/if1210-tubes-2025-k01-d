@@ -24,7 +24,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int idx_pasien = searchPasien(db_pasien, current_user->username);
+    int idx_pasien = searchPasienByUsername(db_pasien, current_user->username);
 
     if (idx_pasien == IDX_UNDEFF)
     {

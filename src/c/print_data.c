@@ -223,7 +223,7 @@ void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Penggun
         }
         else
         {
-            int found = searchPasien(db_pasien, temp[i].username);
+            int found = searchPasienByUsername(db_pasien, temp[i].username);
             if (strlen(db_pasien->pasien[found].riwayat_penyakit) == 0)
             {
                 printf("-\n");
@@ -287,7 +287,7 @@ void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengg
         printf("%-3d | %-10s | ",
                temp[i].id,
                temp[i].username);
-        int found = searchPasien(db_pasien, temp[i].username);
+        int found = searchPasienByUsername(db_pasien, temp[i].username);
         if (strlen(db_pasien->pasien[found].riwayat_penyakit) == 0)
         {
             printf("-\n");

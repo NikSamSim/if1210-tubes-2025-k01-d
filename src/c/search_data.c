@@ -303,7 +303,7 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
                    db_penggunaDummy.pengguna[index_cari].role);
             if (strcmp(db_penggunaDummy.pengguna[index_cari].role, "pasien") == 0)
             {
-                int index_pasien = searchPasien(db_pasien, db_penggunaDummy.pengguna[index_cari].username);
+                int index_pasien = searchPasienByUsername(db_pasien, db_penggunaDummy.pengguna[index_cari].username);
                 if (strlen(db_pasien->pasien[index_pasien].riwayat_penyakit) == 0)
                 {
                     printf("%-20s |\n", "-");
@@ -344,7 +344,7 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
             printf("%d   | %s          | %s    | ", db_pengguna->pengguna[index_cari].id, db_pengguna->pengguna[index_cari].username, db_pengguna->pengguna[index_cari].role);
             if (strcmp(db_pengguna->pengguna[index_cari].role, "pasien") == 0)
             {
-                int index_pasien = searchPasien(db_pasien, db_pengguna->pengguna[index_cari].username);
+                int index_pasien = searchPasienByUsername(db_pasien, db_pengguna->pengguna[index_cari].username);
                 if (strlen(db_pasien->pasien[index_pasien].riwayat_penyakit) == 0)
                 {
                     printf("-\n");
@@ -428,7 +428,7 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
         char nama[100];
         scanf("%s", nama);
 
-        int indeks_cari = searchPasien(db_pasien, nama);
+        int indeks_cari = searchPasienByUsername(db_pasien, nama);
 
         if (indeks_cari != -1)
         {

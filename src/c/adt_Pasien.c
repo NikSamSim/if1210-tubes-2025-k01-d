@@ -54,7 +54,7 @@ void addNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru)
 /* Mencari indeks pasien berdasarkan username */
 /* I.S. db_pasien terdefinisi, username valid */
 /* F.S. Mengembalikan indeks pasien dengan username yang dicari atau -1 jika tidak ditemukan */
-int searchPasien(DatabasePasien *db_pasien, const char *username)
+int searchPasienByUsername(DatabasePasien *db_pasien, const char *username)
 {
     for (int i = 0; i < db_pasien->jumlah; i++)
     {
@@ -169,7 +169,7 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 /* F.S. Pasien di indeks_pasien dan pengguna terkait dihapus dari database */
 void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien)
 {
-    int indeks_pengguna_dihapus = searchUser(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
+    int indeks_pengguna_dihapus = searchUserByUsername(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
     deleteUser(db_pengguna, indeks_pengguna_dihapus);
     for (int i = indeks_pasien; i < db_pasien->jumlah - 1; i++)
     {

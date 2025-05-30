@@ -47,7 +47,7 @@ void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Penggun
         scanf("%s", password);
         printf("\n");
 
-        int found = searchUser(db_pengguna, username);
+        int found = searchUserByUsername(db_pengguna, username);
         if (found == IDX_UNDEFF)
         {
             printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s\n", username);

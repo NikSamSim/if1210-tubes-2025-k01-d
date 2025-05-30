@@ -138,7 +138,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int idx = searchPasien(db_pasien, current_user->username);
+    int idx = searchPasienByUsername(db_pasien, current_user->username);
 
     if (idx == IDX_UNDEFF)
     {
@@ -239,7 +239,7 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int idx = searchPasien(db_pasien, current_user->username);
+    int idx = searchPasienByUsername(db_pasien, current_user->username);
 
     if (idx == IDX_UNDEFF)
     {
@@ -284,7 +284,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int indeks_pasien = searchPasien(db_pasien, current_user->username);
+    int indeks_pasien = searchPasienByUsername(db_pasien, current_user->username);
     if (indeks_pasien == IDX_UNDEFF)
     {
         printf("Data pasien pengguna tidak ditemukan!\n");

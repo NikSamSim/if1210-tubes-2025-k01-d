@@ -85,7 +85,7 @@ int lastIdxUser(DatabasePengguna *db_pengguna)
 /* *** Operasi Searching *** */
 
 /* Mengirim indeks pengguna dengan username yang sesuai, atau -1 jika tidak ditemukan */
-int searchUser(DatabasePengguna *db_pengguna, const char *username)
+int searchUserByUsername(DatabasePengguna *db_pengguna, const char *username)
 {
     for (int i = 0; i < db_pengguna->jumlah; i++)
     {

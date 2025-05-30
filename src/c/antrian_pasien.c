@@ -60,7 +60,7 @@ void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Databa
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int idx = searchPasien(db_pengguna_pasien, current_user->username);
+    int idx = searchPasienByUsername(db_pengguna_pasien, current_user->username);
 
     if (idx == IDX_UNDEFF)
     {
@@ -113,7 +113,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
 {
     validasiAkses(current_user, status_login, "pasien");
 
-    int idx = searchPasien(db_pengguna_pasien, current_user->username);
+    int idx = searchPasienByUsername(db_pengguna_pasien, current_user->username);
 
     if (idx == IDX_UNDEFF)
     {

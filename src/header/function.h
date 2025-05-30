@@ -34,7 +34,7 @@ void createDatabaseUser(DatabasePengguna *db_pengguna);
 boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna);
 int lastIdxUser(DatabasePengguna *db_pengguna);
 void addNewUser(DatabasePengguna *db_pengguna, Pengguna p);
-int searchUser(DatabasePengguna *db_pengguna, const char *username);
+int searchUserByUsername(DatabasePengguna *db_pengguna, const char *username);
 void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
 void deleteUser(DatabasePengguna *db_pengguna, int idx);
 void printDataPengguna(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien);
@@ -60,7 +60,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_l
 void createDatabasePasien(DatabasePasien *db_pasien);
 void addNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru);
 void freeDatabasePasien(DatabasePasien *db_pasien);
-int searchPasien(DatabasePasien *db_pasien, const char *username);
+int searchPasienByUsername(DatabasePasien *db_pasien, const char *username);
 int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
 int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
 void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
