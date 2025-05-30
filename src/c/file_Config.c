@@ -339,6 +339,7 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 Stack s_copy;
                 createStack(&s_copy);
                 copyStack(dbPasien->pasien[i].perut, &s_copy);
+                reverseStack(&s_copy);
                 stacktoList(&s_copy, &list_obat_pasien);
 
                 for (int j = 0; j < list_obat_pasien.jumlah; j++)

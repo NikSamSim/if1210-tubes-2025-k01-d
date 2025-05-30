@@ -758,7 +758,7 @@ int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
 /* I.S. db_pasien terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
 /* F.S. Mengembalikan index pasien jika ditemukan, -1 jika tidak ditemukan */
 /* Proses : Melakukan binary search pada array pasien berdasarkan ID */
-int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int target)
+int binarySearchIdPasien(DatabasePasien *db_pasien, int lengthArr, int target)
 {
     int left = 0;
     int rigth = lengthArr - 1;
@@ -788,7 +788,7 @@ int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int ta
 /* I.S. db_dokter terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
 /* F.S. Mengembalikan index dokter jika ditemukan, -1 jika tidak ditemukan */
 /* Proses : Melakukan binary search pada array dokter berdasarkan ID */
-int binarySearchIdb_dokterokter(DatabaseDokter *db_dokter, int lengthArr, int target)
+int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target)
 {
     int left = 0;
     int rigth = lengthArr - 1;
@@ -1119,7 +1119,7 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
         copyDatabasePasien(db_pasien, &db_penggunaDummy);
         sortingDatabasePasien(&db_penggunaDummy);
 
-        int indeks_cari = binarySearchIdb_pasienasien(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+        int indeks_cari = binarySearchIdPasien(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
 
         if (indeks_cari != -1)
         {
@@ -1301,7 +1301,7 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *statu
         DatabaseDokter db_penggunaDummy;
         copyDatabaseDokter(db_dokter, &db_penggunaDummy);
         sortingDatabaseDokter(&db_penggunaDummy);
-        int indexData = binarySearchIdb_dokterokter(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+        int indexData = binarySearchIdDokter(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
 
         if (indexData != -1)
         {

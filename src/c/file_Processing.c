@@ -55,7 +55,7 @@ void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasie
         makeFolder(nama_folder_tutup);
     }
 
-    saveUser(db_pengguna, db_pasien, nama_folder_tutup);
+    saveUser(db_pengguna, db_pasien, db_dokter, nama_folder_tutup);
     savePenyakit(db_penyakit, nama_folder_tutup);
     saveObat(dob, nama_folder_tutup);
     saveObatPenyakit(db_penggunaOP, nama_folder_tutup);

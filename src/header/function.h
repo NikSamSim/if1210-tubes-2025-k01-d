@@ -27,6 +27,8 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
+int binarySearchIdPasien(DatabasePasien *db_pasien, int lengthArr, int target);
+int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target);
 
 /***** PENGGUNA : DATABASE *****/
 void createDatabaseUser(DatabasePengguna *db_pengguna);
@@ -78,7 +80,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
 
 /***** DOKTER : DATABASE *****/
 void createDatabaseDokter(DatabaseDokter *db_dokter);
-void adb_dokterNewDokter(DatabaseDokter *db_dokter, Pengguna p);
+void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura);
 int ruanganDokter(DatabaseDokter *db_dokter, int i);
 char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i);
 int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username);
@@ -127,7 +129,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);
 
 /***** FILE EKSTERNAL : SAVE *****/
-void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const char *nama_folder_tutup);
+void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, const char *nama_folder_tutup);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup);
 void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup);

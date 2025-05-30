@@ -33,6 +33,7 @@ void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Peng
     if (found != IDX_UNDEFF)
     {
         printf("Mohon maaf, Anda tidak dapat menambahkan Dokter dengan username %s karena username telah digunakan!\n", username);
+        clearInputBuffer();
     }
     else
     {
@@ -44,8 +45,9 @@ void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Peng
         strcpy(p.role, "dokter");
         addNewUser(db_pengguna, p);
 
-        adb_dokterNewDokter(db_dokter, p);
+        addNewDokter(db_dokter, p, 0);
         printf("\nDokter %s berhasil ditambahkan!\n", username);
+        clearInputBuffer();
     }
 }
 

@@ -138,6 +138,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
         char temp[MAX_CAPACITY];
         Pasien pas;
         int is_pasien = 0;
+        int temp_aura;
 
         for (int k = 0;; k++)
         {
@@ -154,6 +155,11 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
                     strcpy(p.password, temp);
                 else if (substring == 4)
                     strcpy(p.role, temp);
+                else if (substring == 16)
+                {
+                    temp_aura = atoi(temp);
+                    printf("%d\n", temp_aura);
+                }
                 else
                 {
                     if (strcmp(p.role, "pasien") == 0)
@@ -208,6 +214,11 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
             }
         }
 
+        if (substring != 16)
+        {
+            printf("Peringatan: baris dengan ID %d hanya memiliki %d kolom\n", p.id, substring);
+        }
+
         addNewUser(db_pengguna, p);
 
         if (strcmp(p.role, "pasien") == 0)
@@ -216,7 +227,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
-            adb_dokterNewDokter(db_dokter, p);
+            addNewDokter(db_dokter, p, temp_aura);
         }
         else if (strcmp(p.role, "manager") == 0)
         {
@@ -230,7 +241,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
 /* Menyimpan data pengguna (admin, pasien, dokter) ke folder `nama_folder_tutup` */
 /* I.S. Database pengguna dan pasien telah terisi */
 /* F.S. File pengguna ditulis di folder tujuan penyimpanan */
-void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const char *nama_folder_tutup)
+void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, const char *nama_folder_tutup)
 {
     char path[100];
     snprintf(path, sizeof(path), "%s/user.csv", nama_folder_tutup);
@@ -241,34 +252,45 @@ void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const ch
         return;
     }
 
-    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit\n");
+    fprintf(file, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit;aura_dokter\n");
 
     int idx_pasien = 0;
-
     for (int i = 0; i < db_pengguna->jumlah; i++)
     {
+
         fprintf(file, "%d;%s;%s;%s", db_pengguna->pengguna[i].id, db_pengguna->pengguna[i].username, db_pengguna->pengguna[i].password, db_pengguna->pengguna[i].role);
 
         if (strcmp(db_pengguna->pengguna[i].role, "pasien") == 0)
         {
-            Pasien pasien = db_pasien->pasien[idx_pasien];
-            fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d\n",
-                    pasien.riwayat_penyakit,
-                    pasien.suhu_tubuh,
-                    pasien.tekanan_darah_sistolik,
-                    pasien.tekanan_darah_diastolik,
-                    pasien.detak_jantung,
-                    pasien.saturasi_oksigen,
-                    pasien.kadar_gula_darah,
-                    pasien.berat_badan,
-                    pasien.tinggi_badan,
-                    pasien.kadar_kolesterol,
-                    pasien.trombosit);
+            if (idx_pasien != IDX_UNDEFF)
+            {
+                Pasien pasien = db_pasien->pasien[idx_pasien];
+                fprintf(file, ";%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;\n",
+                        pasien.riwayat_penyakit,
+                        pasien.suhu_tubuh,
+                        pasien.tekanan_darah_sistolik,
+                        pasien.tekanan_darah_diastolik,
+                        pasien.detak_jantung,
+                        pasien.saturasi_oksigen,
+                        pasien.kadar_gula_darah,
+                        pasien.berat_badan,
+                        pasien.tinggi_badan,
+                        pasien.kadar_kolesterol,
+                        pasien.trombosit);
+            }
             idx_pasien++;
+        }
+        else if (strcmp(db_pengguna->pengguna[i].role, "dokter") == 0)
+        {
+            int idx_dokter = searchDokterById(db_dokter, db_pengguna->pengguna[i].id);
+            if (idx_dokter != IDX_UNDEFF)
+            {
+                fprintf(file, ";;;;;;;;;;;;%d\n", db_dokter->dokter[idx_dokter].aura);
+            }
         }
         else
         {
-            fprintf(file, ";;;;;;;;;;;\n");
+            fprintf(file, ";;;;;;;;;;;;\n");
         }
     }
     printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);

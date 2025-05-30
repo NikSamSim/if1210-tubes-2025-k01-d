@@ -51,7 +51,7 @@ char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i)
 /* Menambahkan dokter baru ke database berdasarkan data Pengguna */
 /* I.S. db_dokter terdefinisi */
 /* F.S. Dokter baru ditambahkan ke database. Jika kapasitas penuh, diperbesar secara dinamis */
-void adb_dokterNewDokter(DatabaseDokter *db_dokter, Pengguna p)
+void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura)
 {
     if (db_dokter->jumlah >= db_dokter->kapasitas)
     {
@@ -74,7 +74,7 @@ void adb_dokterNewDokter(DatabaseDokter *db_dokter, Pengguna p)
     }
     *(dokter_baru.data) = p;
     dokter_baru.ruang = -1;
-    dokter_baru.aura = 0;
+    dokter_baru.aura = aura;
 
     db_dokter->dokter[db_dokter->jumlah++] = dokter_baru;
 }
