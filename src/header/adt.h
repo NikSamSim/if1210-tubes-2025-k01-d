@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "boolean.h"
 
 #define IDX_UNDEFF -1
 
@@ -18,18 +19,25 @@
 #define IdxTop(s) (s).idx_top
 #define DataTop(s) (s).data[(s).idx_top]
 
-typedef int address;
+typedef int adb_dokterress;
 
 typedef struct
 {
-    char **data;
-    int nEff;
-    int capacity;
-} List;
+    int id;
+    char nama[100];
+} Obat;
 
-typedef struct LinkedListInt {
-    int infoint;                   
-    struct LinkedListInt *next; 
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} ListObat;
+
+typedef struct LinkedListInt
+{
+    int infoint;
+    struct LinkedListInt *next;
 } LinkedListInt;
 
 typedef struct
@@ -41,7 +49,7 @@ typedef struct
 
 typedef struct
 {
-    char *data[MAX_STACK];
+    Obat *data[MAX_STACK];
     int idx_top;
 } Stack;
 
@@ -59,18 +67,6 @@ typedef struct
     int jumlah;
     int kapasitas;
 } DatabasePengguna;
-
-typedef struct
-{
-    int id;
-    char nama[100];
-} Obat;
-
-typedef struct
-{
-    Obat data[MAX_LIST];
-    int jumlah;
-} ListObat;
 
 typedef struct
 {
@@ -92,10 +88,9 @@ typedef struct
     float berat_badan;
     int tinggi_badan;
     int kadar_kolesterol;
-    int kadar_kolesterol_ldl;
     int trombosit;
     Stack perut;
-    List inventory;
+    ListObat inventory;
     int nyawa;
     int status_checkup;
 } Pasien;
@@ -156,6 +151,7 @@ typedef struct
 {
     Pengguna *data;
     int ruang;
+    int aura;
 } Dokter;
 
 typedef struct
@@ -172,10 +168,7 @@ typedef struct adt
 
 typedef struct
 {
-    Pengguna *dokter;
-    //int id_pasien[MAX_CAPACITY];
-    int jumlah_pasien;
-    int jumlah_antrian;
+    Dokter *dokter;
     Queue antrian;
     Queue pasien;
 } Ruangan;
