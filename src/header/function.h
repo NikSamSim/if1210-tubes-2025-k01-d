@@ -49,7 +49,7 @@ int hitungDokter(DatabaseDokter *db_pengguna_dokter);
 int hitungPasien(DatabasePasien *db_pengguna_pasien);
 void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, boolean *status_login);
-void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna);
+void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user);
 void logout(boolean *status_login, Pengguna *current_user);
 void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager, boolean *status);
 void lihatDenah(Denah, boolean *status_login);

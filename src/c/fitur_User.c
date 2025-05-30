@@ -247,7 +247,7 @@ void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     }
 }
 
-void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna)
+void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user)
 {
     if (*status_pengguna == TRUE)
     {
@@ -256,6 +256,11 @@ void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna)
         scanf("%s", username);
         printf("Kode Unik: ");
         scanf("%s", kode_unik);
+
+        if(strcmp(username, current_user.username) != 0){
+            printf("Maaf, Anda tidak memiliki akses untuk mengubah password pengguna ini!\n");
+            return ;
+        } 
 
         int index_pengguna = -1;
         for (int i = 0; i < db_pengguna->kapasitas; i++)

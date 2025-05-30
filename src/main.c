@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
         // F04 - Lupa Password
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
-            lupaPassword(&db_pengguna, &status_login);
+            lupaPassword(&db_pengguna, &status_login, current_user);
             clearInputBuffer();
         }
         // F05 - Menu & Help
