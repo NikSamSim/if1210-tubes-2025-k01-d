@@ -1,6 +1,10 @@
+/* File : interface.c */
+/* Berisi fungsi-fungsi yang menangani tampilan program */
+
 #include "adt.h"
 #include "function.h"
 
+/* Membersihkan layar konsol */
 void clearScreen()
 {
 #ifdef _WIN32
@@ -10,6 +14,7 @@ void clearScreen()
 #endif
 }
 
+/* Menampilkan tulisan "Nimons Hospital" */
 void nimonsHospital()
 {
     printf("=========================================================================================================================================================================\n");
@@ -65,11 +70,13 @@ void nimonsHi()
            "\n");
 }
 
+/* Menampilkan perintah ke pengguna untuk memasukkan commang */
 void perintahPage()
 {
     printf("Silakan masukkan perintah Anda\n");
 }
 
+/* Menampilkan fungsi-fungsi yang dapat diakses ketika pengguna belum login */
 void fiturBelumLogin()
 {
     printf("\n");
@@ -86,6 +93,7 @@ void fiturBelumLogin()
     printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
 }
 
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai pasien */
 void fiturPasien()
 {
     printf("\n");
@@ -120,6 +128,7 @@ void fiturPasien()
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 }
 
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai dokter */
 void fiturDokter()
 {
     printf("\n");
@@ -148,6 +157,7 @@ void fiturDokter()
     printf("\t\t\t\t\t                               +---------------------------+                               \n\n");
 }
 
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai manager */
 void fiturManager()
 {
     printf("\n");
@@ -188,6 +198,7 @@ void fiturManager()
     printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
 }
 
+/* Menampilkan gambar nimons yang mengucapkan selamat tinggal */
 void nimonsBye()
 {
     printf("\n\t\t\t\t\t⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣤⣤⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
@@ -223,6 +234,8 @@ void nimonsBye()
 
     );
 }
+
+/* Menampilkan gambar nimons yang mengucapkan selamat atas kesembuhan */
 void nimonsLove()
 {
     printf("\n\t\t\t\t\t    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⠤⠤⠖⠒⠒⠒⠒⠒⠶⠤⢤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
@@ -256,6 +269,7 @@ void nimonsLove()
            "\n");
 }
 
+/* Menampilkan tulisan "Thank You" */
 void thankYou()
 {
     printf(

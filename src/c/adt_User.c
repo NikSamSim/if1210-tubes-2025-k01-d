@@ -1,9 +1,17 @@
+/* File : adt_User.h */
+/* ADT Pengguna dan DatabasePengguna */
+/* Implementasi dalam bahasa C dengan alokasi dinamis */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "adt.h"
 #include "function.h"
 
+/* ************ Konstruktor ************ */
+
+/* I.S. sembarang */
+/* F.S. Terbentuk database pengguna kosong dengan kapasitas awal MAX_CAPACITY */
 void createDatabaseUser(DatabasePengguna *db_pengguna)
 {
     db_pengguna->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * MAX_CAPACITY);
@@ -11,7 +19,20 @@ void createDatabaseUser(DatabasePengguna *db_pengguna)
     db_pengguna->kapasitas = MAX_CAPACITY;
 }
 
-void adb_dokterNewUser(DatabasePengguna *db_pengguna, Pengguna pengguna_baru)
+/* ************ Predikat ************ */
+
+/* Mengirim true jika database pengguna kosong */
+boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna)
+{
+    return db_pengguna->jumlah == 0;
+}
+
+/* ************ Operasi Add/Delete ************ */
+
+/* Menambahkan pengguna_baru ke database */
+/* I.S. database pengguna terdefinisi */
+/* F.S. pengguna_baru ditambahkan ke dalam database. Jika kapasitas penuh, diperbesar secara dinamis */
+void addNewUser(DatabasePengguna *db_pengguna, Pengguna pengguna_baru)
 {
     if (db_pengguna->jumlah >= db_pengguna->kapasitas)
     {
@@ -27,11 +48,43 @@ void adb_dokterNewUser(DatabasePengguna *db_pengguna, Pengguna pengguna_baru)
     db_pengguna->pengguna[db_pengguna->jumlah++] = pengguna_baru;
 }
 
-boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna)
+/* Menghapus pengguna pada indeks ke-idx dari database */
+/* I.S. idx adalah indeks yang valid dalam database */
+/* F.S. pengguna pada indeks idx dihapus dan elemen setelahnya digeser ke kiri */
+void deleteUser(DatabasePengguna *db_pengguna, int idx)
 {
-    return db_pengguna->jumlah == 0;
+    for (int i = idx; i < db_pengguna->jumlah; i++)
+    {
+        db_pengguna->pengguna[i] = db_pengguna->pengguna[i + 1];
+    }
+    db_pengguna->jumlah--;
 }
 
+/* *** Getter *** */
+
+int lastIdxUser(DatabasePengguna *db_pengguna)
+{
+    if (isDatabaseUserEmpty(db_pengguna))
+    {
+        return IDX_UNDEFF;
+    }
+    else
+    {
+        int max = db_pengguna->pengguna[0].id;
+        for (int i = 1; i < db_pengguna->jumlah; i++)
+        {
+            if (max < db_pengguna->pengguna[i].id)
+            {
+                max = db_pengguna->pengguna[i].id;
+            }
+        }
+        return max;
+    }
+}
+
+/* *** Operasi Searching *** */
+
+/* Mengirim indeks pengguna dengan username yang sesuai, atau -1 jika tidak ditemukan */
 int searchUser(DatabasePengguna *db_pengguna, const char *username)
 {
     for (int i = 0; i < db_pengguna->jumlah; i++)
@@ -44,15 +97,11 @@ int searchUser(DatabasePengguna *db_pengguna, const char *username)
     return IDX_UNDEFF;
 }
 
-void deleteUser(DatabasePengguna *db_pengguna, int idx)
-{
-    for (int i = idx; i < db_pengguna->jumlah; i++)
-    {
-        db_pengguna->pengguna[i] = db_pengguna->pengguna[i + 1];
-    }
-    db_pengguna->jumlah--;
-}
+/* *** Destruktor *** */
 
+/* Membebaskan memori dinamis yang digunakan oleh database pengguna */
+/* I.S. database pengguna terdefinisi */
+/* F.S. memori dinamis dibebaskan dan pointer diset ke NULL */
 void freeDatabasePengguna(DatabasePengguna *db_pengguna)
 {
     free(db_pengguna->pengguna);
@@ -61,6 +110,11 @@ void freeDatabasePengguna(DatabasePengguna *db_pengguna)
     db_pengguna->kapasitas = 0;
 }
 
+/* *** Pemrosesan file user.csv *** */
+
+/* Membaca data pengguna (admin, pasien, dokter) dari folder `nama_folder_buka` */
+/* I.S. Database pengguna, pasien, dokter, dan manager mungkin kosong */
+/* F.S. File pengguna dibaca dan diisi ke masing-masing database */
 void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager)
 {
     char path[100];
@@ -154,11 +208,11 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
             }
         }
 
-        adb_dokterNewUser(db_pengguna, p);
+        addNewUser(db_pengguna, p);
 
         if (strcmp(p.role, "pasien") == 0)
         {
-            adb_dokterNewPasien(db_pasien, pas);
+            addNewPasien(db_pasien, pas);
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
@@ -173,6 +227,9 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
     fclose(file);
 }
 
+/* Menyimpan data pengguna (admin, pasien, dokter) ke folder `nama_folder_tutup` */
+/* I.S. Database pengguna dan pasien telah terisi */
+/* F.S. File pengguna ditulis di folder tujuan penyimpanan */
 void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const char *nama_folder_tutup)
 {
     char path[100];

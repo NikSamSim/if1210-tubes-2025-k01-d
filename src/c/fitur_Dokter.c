@@ -1,3 +1,6 @@
+/* File : fitur_Dokter.c */
+/* Berisi fungsi-fungsi terkait doctor management dan tindakan yagn dapat dilakukan dokter ke pasien */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -5,6 +8,17 @@
 #include "boolean.h"
 #include "function.h"
 
+/* *** Menambahkan Dokter Baru *** */
+
+/* I.S. :
+   - current_user adalah pengguna dengan role "manager" yang sudah login (status_login = true)
+   - Database pengguna dan dokter telah terdefinisi
+*/
+/* F.S. :
+   - Jika username belum digunakan, pengguna baru dengan role "dokter" ditambahkan ke database
+   - Jika username sudah ada, muncul pesan kesalahan dan tidak dilakukan perubahan
+*/
+/* Proses : Menambahkan dokter baru ke database pengguna dan database dokter */
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -28,23 +42,36 @@ void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Peng
         strcpy(p.username, username);
         strcpy(p.password, password);
         strcpy(p.role, "dokter");
-        adb_dokterNewUser(db_pengguna, p);
+        addNewUser(db_pengguna, p);
 
         adb_dokterNewDokter(db_dokter, p);
         printf("\nDokter %s berhasil ditambahkan!\n", username);
     }
 }
 
+/* ********** Selektor  ********** */
+
+/* Mengembalikan pointer ke username dokter yang ada di ruangan (row, col) */
+/* I.S. Denah d terdefinisi, posisi (row, col) valid dan terdapat dokter di ruangan */
+/* F.S. Mengembalikan pointer ke string username dokter di ruangan tersebut */
 char *dokterDiRuangan(Denah *d, int row, int col)
 {
     return d->grid[row][col].dokter->data->username;
 }
 
+/* ********** Predikat ********** */
+
+/* Mengembalikan TRUE jika ruangan pada posisi (row, col) kosong (tidak ada dokter) */
+/* I.S. Denah d terdefinisi, posisi (row, col) valid dalam grid */
+/* F.S. Mengembalikan TRUE jika ruangan kosong, FALSE jika ada dokter */
 boolean isRuanganKosong(Denah *d, int row, int col)
 {
     return (d->grid[row][col].dokter == NULL);
 }
 
+/* Mengembalikan TRUE jika ruangan (row, col) ditempati dokter dengan username berbeda dari parameter username */
+/* I.S. Denah d terdefinisi, posisi (row, col) valid */
+/* F.S. TRUE jika ada dokter di ruangan dan username dokter berbeda dengan parameter; FALSE jika kosong atau sama */
 boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *username)
 {
     if (d->grid[row][col].dokter == NULL)
@@ -54,6 +81,18 @@ boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *use
     return (strcmp(d->grid[row][col].dokter->data->username, username) != 0);
 }
 
+/* *** Menugaskan Dokter ke Ruangan *** */
+
+/* I.S. :
+   - current_user adalah pengguna dengan role "manager" yang sudah login (status_login = true)
+   - Denah dan database dokter telah terdefinisi
+   - Ruangan input diberikan dalam format string (misal: A3)
+*/
+/* F.S. :
+   - Jika valid: dokter ditugaskan ke ruangan tersebut
+   - Jika tidak valid atau ruangan sudah ditempati: muncul pesan kesalahan, tidak ada perubahan yang dilakukan
+*/
+/* Proses : Menugaskan dokter ke ruangan tertentu dalam denah rumah sakit */
 void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -108,6 +147,23 @@ void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, b
     }
 }
 
+/* *** Prosedur pengobatan pasien *** */
+
+/* I.S. :
+   - current_user adalah dokter yang sedang login
+   - status_login = true
+   - Dokter sudah berada dalam ruangan dengan antrian pasien
+   - Pasien terdepan dalam antrian sudah memiliki riwayat_penyakit (sudah didiagnosis)
+   - Pasien belum memiliki inventory obat
+   - Database dokter, pasien, penyakit, dan denah telah dimuat
+   - Map relasi penyakit-obat telah tersedia
+*/
+/* F.S. :
+   - Jika penyakit ditemukan dan memiliki daftar obat: pasien menerima daftar obat tersebut di inventory
+   - Jika penyakit tidak ditemukan atau tidak memiliki obat: ditampilkan pesan kesalahan
+   - Jika pasien sudah pernah diobati: tidak dilakukan perubahan, hanya ditampilkan pesan
+*/
+/* Proses : Dokter memberikan obat kepada pasien berdasarkan penyakit yang telah didiagnosis */
 void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, MapObatPenyakit *m, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "dokter");
@@ -190,6 +246,22 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
     }
 }
 
+/* *** Diagnosis Pasien oleh Dokter *** */
+
+/* I.S. :
+   - current_user adalah dokter yang sedang login
+   - status_login = true
+   - Database dokter, pasien, penyakit, dan denah telah dimuat dengan benar
+   - Antrian pasien mungkin kosong atau berisi
+*/
+/* F.S. :
+   - Jika antrian tidak kosong:
+       - Pasien terdepan di antrian diproses
+       - Sistem mencocokkan gejala dengan database penyakit
+       - Diagnosis disimpan dalam data pasien
+   - Jika antrian kosong: tidak ada perubahan, hanya menampilkan pesan
+*/
+/* Proses : Dokter memanggil pasien dari antrian dan menentukan diagnosis berdasarkan gejala pasien */
 void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penggunaP, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "dokter");

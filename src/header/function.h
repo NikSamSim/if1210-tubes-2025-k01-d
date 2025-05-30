@@ -27,16 +27,16 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
-int lastIdxUser(DatabasePengguna *db_pengguna);
 
 /***** PENGGUNA : DATABASE *****/
 void createDatabaseUser(DatabasePengguna *db_pengguna);
 boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna);
-void printDataPengguna(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien);
-void adb_dokterNewUser(DatabasePengguna *db_pengguna, Pengguna p);
+int lastIdxUser(DatabasePengguna *db_pengguna);
+void addNewUser(DatabasePengguna *db_pengguna, Pengguna p);
 int searchUser(DatabasePengguna *db_pengguna, const char *username);
 void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
 void deleteUser(DatabasePengguna *db_pengguna, int idx);
+void printDataPengguna(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien);
 void freeDatabasePengguna(DatabasePengguna *db_pengguna);
 ;
 /***** PENGGUNA : FITUR *****/
@@ -57,7 +57,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_l
 
 /***** PASIEN : DATABASE *****/
 void createDatabasePasien(DatabasePasien *db_pasien);
-void adb_dokterNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru);
+void addNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru);
 void freeDatabasePasien(DatabasePasien *db_pasien);
 int searchPasien(DatabasePasien *db_pasien, const char *username);
 int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
@@ -121,7 +121,7 @@ void freeDatabasePenyakit(DatabasePenyakit *db_pengguna);
 /***** FILE EKSTERNAL : LOAD *****/
 void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager);
 void loadObat(const char *folder_name, DatabaseObat *db_pengguna);
-void loadb_pasienenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
+void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP);
 void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok, DatabasePengguna *db_penggunaUser, DatabasePasien *db_penggunaPasien, DatabaseObat *db_penggunaObat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);

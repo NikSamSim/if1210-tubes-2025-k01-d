@@ -1,9 +1,19 @@
+/* File : fitur_User.c */
+/* Berisi fungsi-fungsi yang menangani user management */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "adt.h"
 #include "function.h"
 
+/* Menampilkan semua pengguna di database */
+
+/* Proses : Menampilkan data pengguna yang ada di database */
+/*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
+/* I.S. current_user sudah login dengan status_login = true */
+/*      current_user memiliki role "manager" */
+/* F.S. Menampilkan seluruh pengguna yang tersimpan, termasuk ID, Nama, Role, dan Riwayat Penyakit (jika role = pasien) */
 void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
@@ -24,6 +34,11 @@ void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_penggu
     }
 }
 
+/* *** Login / Logout / Register *** */
+
+/* I.S. Belum login */
+/* F.S. Jika valid, current_user terisi data pengguna, status_login menjadi TRUE */
+/* Proses: Menerima input username dan password, lalu mencocokkan dengan data pengguna dalam database */
 void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Pengguna *current_user)
 {
     if (*status_login == FALSE)
@@ -74,6 +89,9 @@ void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Penggun
     }
 }
 
+/* I.S. Belum login */
+/* F.S. Database pengguna dan pasien bertambah satu elemen baru jika username unik */
+/* Proses: Mendaftarkan pengguna baru dengan role "pasien" ke dalam database */
 void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, boolean *status_login)
 {
     if (*status_login == FALSE)
@@ -98,7 +116,7 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
             strcpy(pengguna_baru.password, password);
             strcpy(pengguna_baru.role, "pasien");
 
-            adb_dokterNewUser(db_pengguna, pengguna_baru);
+            addNewUser(db_pengguna, pengguna_baru);
 
             Pengguna *pengguna_ptr = &db_pengguna->pengguna[db_pengguna->jumlah - 1];
             Pasien pasien_baru;
@@ -107,7 +125,7 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
             createListObat(&pasien_baru.inventory);
             strcpy(pasien_baru.riwayat_penyakit, "");
 
-            adb_dokterNewPasien(db_pasien, pasien_baru);
+            addNewPasien(db_pasien, pasien_baru);
 
             printf("Selamat datang %s! Ada keluhan apa?\n", username);
         }
@@ -118,21 +136,31 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
     }
 }
 
+/* Helper */
+/* Mengembalikan 1 jika terdapat data manager, 0 jika tidak */
 int hitungManager(Manager *manager)
 {
     return (strlen(manager->data.username) > 0) ? 1 : 0;
 }
 
+/* Helper */
+/* Mengembalikan jumlah total dokter dalam database */
 int hitungDokter(DatabaseDokter *db_pengguna_dokter)
 {
     return db_pengguna_dokter->jumlah;
 }
 
+/* Helper */
+/* Mengembalikan jumlah total pasien dalam database */
 int hitungPasien(DatabasePasien *db_pengguna_pasien)
 {
     return db_pengguna_pasien->jumlah;
 }
 
+/* Helper */
+/* I.S. Sembarang */
+/* F.S. Footnote tampil di layar */
+/* Proses: Menampilkan catatan kaki tambahan pada menu bantuan */
 void helpFootnote()
 {
     printf("Footnote:\n");
@@ -140,6 +168,10 @@ void helpFootnote()
     printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
 }
 
+/* Helper */
+/* I.S. Tidak login */
+/* F.S. Informasi bantuan untuk guest tampil */
+/* Proses: Menampilkan menu bantuan untuk pengguna yang belum login */
 void helpGuest()
 {
     printf("\n=========== HELP ===========\n\n");
@@ -149,6 +181,10 @@ void helpGuest()
     helpFootnote();
 }
 
+/* Helper */
+/* I.S. Username dan database pengguna terdefinisi */
+/* F.S. Informasi bantuan tampil di layar */
+/* Proses: Menampilkan menu bantuan untuk pengguna dengan role manager */
 void helpManager(char *username,
                  Manager *mgr,
                  DatabaseDokter *db_dokter,
@@ -165,6 +201,10 @@ void helpManager(char *username,
     helpFootnote();
 }
 
+/* Helper */
+/* I.S. Username terdefinisi */
+/* F.S. Informasi bantuan tampil di layar */
+/* Proses: Menampilkan menu bantuan untuk pengguna dengan role dokter */
 void helpDokter(char *username)
 {
     printf("\n=========== HELP ===========\n\n");
@@ -175,6 +215,10 @@ void helpDokter(char *username)
     helpFootnote();
 }
 
+/* Helper */
+/* I.S. Username terdefinisi */
+/* F.S. Informasi bantuan tampil di layar */
+/* Proses: Menampilkan menu bantuan untuk pengguna dengan role pasien */
 void helpPasien(char *username)
 {
     printf("\n=========== HELP ===========\n\n");
@@ -185,6 +229,9 @@ void helpPasien(char *username)
     helpFootnote();
 }
 
+/* I.S. current_user terisi */
+/* F.S. Informasi bantuan tampil di layar */
+/* Proses: Menampilkan bantuan (help) sesuai dengan role pengguna yang sedang login */
 void help(Pengguna *current_user,
           Manager *manger,
           DatabaseDokter *db_pengguna_dokter,
@@ -208,6 +255,9 @@ void help(Pengguna *current_user,
     }
 }
 
+/* I.S. Sudah login */
+/* F.S. current_user kosong, status_login menjadi FALSE */
+/* Proses: Logout dari sistem dengan menghapus data current_user */
 void logout(boolean *status_login, Pengguna *current_user)
 {
     if (*status_login == TRUE)
@@ -226,6 +276,12 @@ void logout(boolean *status_login, Pengguna *current_user)
     }
 }
 
+/* *** Keluar Program *** */
+
+/* I.S. Semua data telah termuat di memori dan program siap untuk ditutup */
+/* F.S. Jika pengguna memilih menyimpan (input 'y'), semua data disimpan ke file dan status di-set ke FALSE;
+        Jika tidak (input 'n'), langsung keluar tanpa menyimpan, dan status juga di-set ke FALSE */
+/* Proses: Menanyakan kepada pengguna apakah ingin menyimpan data sebelum keluar dari program */
 void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager, boolean *status)
 {
     char simpanFile;
@@ -325,6 +381,10 @@ void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengg
     }
 }
 
+/* Membandingkan dua string nama dengan memperhatikan angka di dalamnya */
+/* I.S. a dan b adalah string nama */
+/* F.S. Mengembalikan nilai perbandingan secara lexikografis dan numerik */
+/* Proses: Membandingkan karakter per karakter, menganggap angka sebagai nilai numerik */
 int bandingkanNama(const char *a, const char *b)
 {
     while (*a && *b)
@@ -381,6 +441,9 @@ void swap(Pengguna *a, Pengguna *b)
     *b = temp;
 }
 
+/* I.S. a dan b menunjuk ke elemen Dokter yang valid */
+/* F.S. Isi kedua elemen Dokter tersebut bertukar */
+/* Menukar posisi dua elemen Dokter yang ditunjuk oleh pointer a dan b */
 void swapDokter(Dokter *a, Dokter *b)
 {
     Dokter temp;
@@ -389,6 +452,9 @@ void swapDokter(Dokter *a, Dokter *b)
     *b = temp;
 }
 
+/* I.S. a dan b menunjuk ke data pengguna yang valid */
+/* F.S. Nilai a dan b bertukar tempat */
+/* Menukar nilai antara pointer a dan b */
 void sort(Pengguna arr[], int n, int mode, int ascending)
 {
     int i;
@@ -416,6 +482,12 @@ void sort(Pengguna arr[], int n, int mode, int ascending)
     }
 }
 
+/* I.S. arr terdefinisi dengan n elemen valid */
+/* F.S. arr terurut sesuai dengan mode dan arah pengurutan yang dipilih */
+/* Mengurutkan array arr yang berisi Dokter sebanyak n elemen */
+/* mode = 1 untuk mengurutkan berdasarkan ID */
+/* mode != 1 untuk mengurutkan berdasarkan nama (username) */
+/* ascending = 1 untuk urutan menaik, 0 untuk urutan menurun */
 void sortDokter(Dokter arr[], int n, int mode, int ascending)
 {
     int i, j, hasil;
@@ -437,6 +509,10 @@ void sortDokter(Dokter arr[], int n, int mode, int ascending)
     }
 }
 
+/* I.S. mode dan order diberikan, tipe string menjelaskan tipe data yang disort */
+/* F.S. Menampilkan informasi proses sorting ke stdout */
+/* Proses: Menampilkan mode sorting (ID/nama) dan urutan (ascending/descending) */
+/* Menampilkan deskripsi sorting berdasarkan mode dan order */
 void deskripsiSort(int mode, int order, const char *tipe)
 {
     printf("\nMenampilkan %s dengan ", tipe);
@@ -464,6 +540,13 @@ void deskripsiSort(int mode, int order, const char *tipe)
     }
 }
 
+/* Menampilkan semua pengguna di database */
+
+/* I.S. current_user sudah login dengan status_login = true */
+/*      current_user memiliki role "manager" */
+/* F.S. Menampilkan seluruh pengguna yang tersimpan, termasuk ID, Nama, Role, dan Riwayat Penyakit (jika role = pasien) */
+/* Proses : Menampilkan data pengguna yang ada di database */
+/*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
 void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -527,6 +610,12 @@ void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Penggun
     }
 }
 
+/* Menampilkan semua pengguna dengan role pasien */
+
+/*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
+/* I.S. current_user memiliki role "manager" */
+/* F.S. Menampilkan ID, Nama, dan Riwayat Penyakit untuk semua pasien */
+/* Proses : Menampilkan data pasien yang ada di database */
 void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -584,6 +673,12 @@ void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengg
     }
 }
 
+/* Menampilkan semua dokter di database */
+
+/*          Data dapat diurutkan berdasarkan ID, Nama, atau Aura secara ASC atau DESC */
+/* I.S. current_user memiliki role "manager" */
+/* F.S. Menampilkan ID, Nama, dan Aura setiap dokter */
+/* Proses : Menampilkan data dokter yang ada di database */
 void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -629,6 +724,10 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *sta
     }
 }
 
+/* Helper */
+/* I.S. db_pengguna terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* F.S. Mengembalikan index pengguna jika ditemukan, -1 jika tidak ditemukan */
+/* Proses : Melakukan binary search pada array pengguna berdasarkan ID */
 int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
 {
     int left = 0;
@@ -654,6 +753,11 @@ int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
     return IDX_UNDEFF;
 }
 
+/* Helper */
+/* Mencari index pasien berdasarkan ID dengan binary search */
+/* I.S. db_pasien terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* F.S. Mengembalikan index pasien jika ditemukan, -1 jika tidak ditemukan */
+/* Proses : Melakukan binary search pada array pasien berdasarkan ID */
 int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int target)
 {
     int left = 0;
@@ -679,6 +783,11 @@ int binarySearchIdb_pasienasien(DatabasePasien *db_pasien, int lengthArr, int ta
     return IDX_UNDEFF;
 }
 
+/* Helper */
+/* Mencari index dokter berdasarkan ID dengan binary search */
+/* I.S. db_dokter terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* F.S. Mengembalikan index dokter jika ditemukan, -1 jika tidak ditemukan */
+/* Proses : Melakukan binary search pada array dokter berdasarkan ID */
 int binarySearchIdb_dokterokter(DatabaseDokter *db_dokter, int lengthArr, int target)
 {
     int left = 0;
@@ -704,6 +813,11 @@ int binarySearchIdb_dokterokter(DatabaseDokter *db_dokter, int lengthArr, int ta
     return IDX_UNDEFF;
 }
 
+/* *** Helper: Fungsi sorting pasien ascending berdasarkan username untuk penyakit tertentu *** */
+
+/* I.S. databaseSementara berisi pasien tidak terurut */
+/* F.S. databaseSementara terurut ascending berdasarkan username pasien */
+/* Mengurutkan pasien pada database sementara ascending berdasarkan username */
 void sortingPenyakitAss(DatabasePasien *databaseSementara)
 {
     for (int i = 0; i < databaseSementara->jumlah - 1; i++)
@@ -722,6 +836,9 @@ void sortingPenyakitAss(DatabasePasien *databaseSementara)
     }
 }
 
+/* I.S. databaseSementara berisi pasien tidak terurut */
+/* F.S. databaseSementara terurut descending berdasarkan username pasien */
+/* Mengurutkan pasien pada database sementara descending berdasarkan username */
 void sortingPenyakitDes(DatabasePasien *databaseSementara)
 {
     for (int i = 0; i < databaseSementara->jumlah - 1; i++)
@@ -740,6 +857,10 @@ void sortingPenyakitDes(DatabasePasien *databaseSementara)
     }
 }
 
+/* I.S. db_pasien dan penyakit terdefinisi */
+/* F.S. Mengembalikan TRUE jika ditemukan pasien dengan penyakit yang cocok, FALSE jika tidak */
+/* Proses: Melakukan pencarian linear berdasarkan string riwayat_penyakit */
+/* Mengembalikan TRUE jika terdapat pasien dengan riwayat penyakit yang sesuai */
 boolean pencarianPenyakit(DatabasePasien *db_pasien, char penyakit[])
 {
     for (int i = 0; i < db_pasien->jumlah; i++)
@@ -750,6 +871,9 @@ boolean pencarianPenyakit(DatabasePasien *db_pasien, char penyakit[])
     return FALSE;
 }
 
+/* I.S. 'asal' terdefinisi, 'tujuan' bisa kosong */
+/* F.S. 'tujuan' menjadi salinan identik dari 'asal', termasuk jumlah dan isi dokter */
+/* Proses : Menyalin seluruh isi database dokter dari 'asal' ke 'tujuan' */
 void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan)
 {
     tujuan->kapasitas = asal->kapasitas;
@@ -762,6 +886,9 @@ void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan
     }
 }
 
+/* I.S. 'asal' terdefinisi, 'tujuan' bisa kosong */
+/* F.S. 'tujuan' menjadi salinan identik dari 'asal', termasuk jumlah dan isi dokter */
+/* Proses : Menyalin seluruh isi database dokter dari 'asal' ke 'tujuan' */
 void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan)
 {
     tujuan->kapasitas = asal->kapasitas;
@@ -773,6 +900,9 @@ void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan)
     }
 }
 
+/* Proses: Menyalin isi database pasien dari asal ke tujuan */
+/* I.S. asal terdefinisi, tujuan bisa kosong */
+/* F.S. tujuan menjadi salinan identik dari asal, termasuk isi dan jumlah pasien */
 void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan)
 {
     tujuan->kapasitas = asal->kapasitas;
@@ -785,6 +915,9 @@ void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan)
     }
 }
 
+/* I.S. db_pengguna terdefinisi dan berisi data pengguna */
+/* F.S. Elemen db_pengguna terurut menaik berdasarkan field id */
+/* Mengurutkan DatabasePengguna berdasarkan ID pengguna secara ascending */
 void sortingDatabasePengguna(DatabasePengguna *db_pengguna)
 {
     for (int i = 0; i < db_pengguna->jumlah - 1; i++)
@@ -801,6 +934,9 @@ void sortingDatabasePengguna(DatabasePengguna *db_pengguna)
     }
 }
 
+/* I.S. db_pengguna terdefinisi dan berisi data dokter */
+/* F.S. Elemen db_pengguna terurut menaik berdasarkan field id pada data dokter */
+/* Mengurutkan DatabaseDokter berdasarkan ID dokter secara ascending */
 void sortingDatabaseDokter(DatabaseDokter *db_pengguna)
 {
     for (int i = 0; i < db_pengguna->jumlah - 1; i++)
@@ -817,6 +953,9 @@ void sortingDatabaseDokter(DatabaseDokter *db_pengguna)
     }
 }
 
+/* I.S. db_pengguna terdefinisi dan berisi data pasien */
+/* F.S. Elemen db_pengguna terurut menaik berdasarkan field id pada data pasien */
+/* Mengurutkan DatabasePasien berdasarkan ID pasien secara ascending */
 void sortingDatabasePasien(DatabasePasien *db_pengguna)
 {
     for (int i = 0; i < db_pengguna->jumlah - 1; i++)
@@ -833,6 +972,10 @@ void sortingDatabasePasien(DatabasePasien *db_pengguna)
     }
 }
 
+/* I.S. current_user sudah login dengan status_login = true dan role "manager" */
+/* F.S. Menampilkan data pengguna yang ditemukan sesuai kriteria pencarian */
+/* Proses : Menerima input kriteria pencarian dan menampilkan hasil pencarian pengguna */
+/* Mencari pengguna berdasarkan ID atau Nama */
 void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *currentUser, boolean *status_login)
 {
     validasiAkses(currentUser, status_login, "manager");
@@ -941,6 +1084,10 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
     }
 }
 
+/* I.S. current_user memiliki role "manager" */
+/* F.S. Menampilkan data pasien yang ditemukan sesuai kriteria pencarian */
+/* Proses : Menerima input kriteria pencarian dan menampilkan hasil pencarian pasien */
+/* Mencari pasien berdasarkan ID, Nama, atau Penyakit */
 void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "manager");
@@ -1120,6 +1267,10 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
     }
 }
 
+/* I.S. current_user memiliki role "manager" */
+/* F.S. Menampilkan data dokter yang ditemukan sesuai kriteria pencarian */
+/* Proses : Menerima input kriteria pencarian dan menampilkan hasil pencarian dokter */
+/* Mencari dokter berdasarkan ID atau Nama */
 void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login)
 {
     validasiAkses(currentUser, status_login, "manager");

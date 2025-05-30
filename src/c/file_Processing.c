@@ -1,3 +1,6 @@
+/* File : file_Processing.h */
+/* Berisi fungsi yang memproses seluruh data yang tersedia pada file-file eksternal dengan memanggil fungsi terkait */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -33,7 +36,7 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, 
 
     loadUser(nama_folder_buka, db_pengguna, db_pasien, db_dokter, manager);
     loadObat(nama_folder_buka, dob);
-    loadb_pasienenyakit(nama_folder_buka, db_penyakit);
+    loadPenyakit(nama_folder_buka, db_penyakit);
     loadObatPenyakit(nama_folder_buka, dob, m);
     loadConfig(nama_folder_buka, d, db_dokter, db_pengguna, db_pasien, dob, m, db_penyakit);
 }

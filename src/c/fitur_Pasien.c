@@ -1,9 +1,17 @@
+/* File : fitur_Pasien.c */
+/* Berisi fungsi-fungsi yang menangani pemeriksaan, pengobatan, dan kepulangan pasien */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "adt.h"
 #include "function.h"
 
+/* *** Menampilkan indikator nyawa pasien *** */
+
+/* I.S.    nyawa >= 0 dan <= 3
+ * F.S.    Indikator nyawa tercetak di layar.
+ * Proses : Menampilkan visual indikator nyawa pasien dengan simbol lingkaran merah (nyawa) dan hitam (kehilangan nyawa). */
 void printNyawa(int nyawa)
 {
     for (int i = 0; i < 3; i++)
@@ -16,6 +24,11 @@ void printNyawa(int nyawa)
     printf("\n");
 }
 
+/*
+I.S.  current_user sudah login dengan status_login = true
+F.S.  Menampilkan posisi antrian atau pesan jika pasien tidak terdaftar dalam antrian.
+Proses : Menampilkan posisi pasien pada antrian check-up dokter yang sedang berjalan.
+*/
 void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -58,6 +71,14 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *cu
     }
 };
 
+/* *** Prosedur pasien minum obat dari inventory *** */
+
+/*          Jika nyawa pasien habis, pasien dihapus dari rumah sakit dan logout otomatis.
+ * I.S.    current_user sudah login sebagai pasien, data pasien ada di db_pasien.
+ * F.S.    Obat yang diminum dihapus dari inventory dan dimasukkan ke dalam stack perut.
+ *         Nyawa pasien terupdate, pasien bisa dihapus jika nyawa habis.
+ * Proses : Pasien memilih obat dari inventory dan meminumnya. Jika salah obat, nyawa berkurang.
+ * */
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_pengguna, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -152,6 +173,13 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     }
 }
 
+/* *** Prosedur pasien minum penawar untuk mengeluarkan obat dari perut *** */
+
+/* I.S.    current_user sudah login sebagai pasien, data pasien ada di db_pasien, dan perut tidak kosong.
+ * F.S.    Obat terakhir dikeluarkan dari stack perut dan dimasukkan ke inventory pasien.
+ *         Nyawa pasien bertambah maksimal 3.
+ * Proses : Mengeluarkan obat terakhir yang diminum dari perut pasien dan memasukkannya kembali ke inventory,
+ *          serta menambah nyawa pasien jika masih kurang dari maksimum (3). */
 void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -190,6 +218,13 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
     }
 }
 
+/* *** Prosedur pasien melakukan proses pulang dari dokter *** */
+
+/* I.S.    current_user sudah login sebagai pasien, data pasien ada di db_pasien.
+ * F.S.    Jika sembuh, pasien keluar dari antrian dokter.
+ *         Jika belum sembuh, pasien diberi informasi urutan obat yang harus diminum.
+ * Proses : Memeriksa kondisi pasien dan obat yang sudah diminum. Jika pasien sembuh,
+ *          pasien keluar dari antrian dan dapat pulang. Jika belum sembuh, diberikan informasi obat yang harus diminum. */
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -266,6 +301,19 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
     printf("\n\nSilahkan kunjungi dokter untuk meminta penawar yang sesuai !\n");
 }
 
+/* *** Pendaftaran Check-Up *** */
+
+/* I.S. :
+   - current_user adalah pasien yang sedang login
+   - status_login = true
+   - Database pengguna, pasien, dan denah telah dimuat dengan benar
+   - Pasien belum berada dalam antrian check-up
+   */
+/* F.S. :
+   - Jika pasien belum terdaftar: ID pasien dimasukkan ke antrian ruangan yang sesuai pada denah
+   - Jika pasien sudah terdaftar: tidak terjadi perubahan, hanya menampilkan pesan
+*/
+/* Proses : Mendaftarkan pasien (yang sedang login) ke dalam antrian check-up sesuai ruangan dokter pada denah */
 void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -462,6 +510,9 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     }
 }
 
+/* I.S.  current_user sudah login dan pasien terdaftar dalam antrian luar ruangan
+   F.S.  Posisi antrian pasien menjadi paling depan, atau pesan gagal jika tidak memungkinkan.
+   Proses : Memindahkan pasien ke posisi depan antrian luar ruangan dokter. */
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
@@ -512,6 +563,9 @@ void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Databa
     }
 }
 
+/* I.S.  current_user sudah login dan pasien terdaftar dalam antrian luar ruangan
+   F.S.  Pasien dihapus dari antrian, atau pesan gagal jika tidak terdaftar dalam antrian.
+   Proses : Membatalkan pendaftaran pasien dalam antrian luar ruangan dokter. */
 void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");

@@ -1,9 +1,14 @@
+/* File : file_Config.h */
+/* Berisi fungsi yang memproses data yang dimuat di file config.txt */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "adt.h"
 #include "function.h"
 
+/* Helper */
+/* Menghasilkan angka yang tercantum di Config */
 int ambilAngka(const char *str, int *index)
 {
     int result = 0;
@@ -19,6 +24,9 @@ int ambilAngka(const char *str, int *index)
     return result;
 }
 
+/* I.S. file config.txt tersedia dan berisi konfigurasi denah rumah sakit */
+/* F.S. Denah terisi sesuai dengan informasi dari file */
+/* Proses: Membaca file config.txt dan mengisi struktur Denah berdasarkan isi file */
 void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat, MapObatPenyakit *m, DatabasePenyakit *dpy)
 {
     char config_file_name[150];
@@ -223,6 +231,9 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
     fclose(fp);
 }
 
+/* I.S. Struktur Denah terdefinisi dan berisi informasi konfigurasi */
+/* F.S. File config.txt berisi representasi konfigurasi dari Denah */
+/* Proses: Menulis informasi dari Denah ke dalam file config.txt */
 void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
 {
     char filename[100];

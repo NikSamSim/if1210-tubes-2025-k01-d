@@ -1,3 +1,9 @@
+/* File     : adt_MapObatNPenyakit.c */
+/* ADT MapObatPenyakit */
+/* Implementasi dalam bahasa C */
+/* Menyimpan hubungan many-to-many antara penyakit dan obat dalam struktur map */
+/* Setiap entri map berisi id penyakit dan daftar obat yang terkait (dengan urutan minum) */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -5,6 +11,10 @@
 #include "boolean.h"
 #include "function.h"
 
+/* ************ Konstruktor ************ */
+
+/* I.S. sembarang */
+/* F.S. terbentuk MapObatPenyakit kosong dengan nEff = 0 dan list obat pada tiap entri sudah diinisialisasi */
 void createMapObatPenyakit(MapObatPenyakit *m)
 {
     m->nEff = 0;
@@ -17,6 +27,31 @@ void createMapObatPenyakit(MapObatPenyakit *m)
     }
 }
 
+/* ************ Operasi Output ************ */
+
+/* Mencetak seluruh data obat-penyakit dalam map */
+void printMapObatPenyakit(MapObatPenyakit *map)
+{
+    printf("\n=== Data Obat Penyakit ===\n");
+    for (int i = 0; i < map->nEff; i++)
+    {
+        MapEntry *entry = &map->data[i];
+        printf("Penyakit ID: %d\n", entry->id_penyakit);
+        printf("Daftar Obat (urutan minum):\n");
+        for (int j = 0; j < entry->list_obat.jumlah; j++)
+        {
+            Obat *o = &entry->list_obat.data[j];
+            printf("  Urutan %d: Obat ID %d, Nama: %s\n", j + 1, o->id, o->nama);
+        }
+        printf("\n");
+    }
+}
+
+/* ************ Pemrosesan File obat_penyakit.csv ************ */
+
+/* I.S. file .csv berisi data relasi obat-penyakit tersedia dan valid */
+/* F.S. Relasi antara penyakit dan obat dalam DatabasePenyakit terisi */
+/* Proses: Membaca file eksternal .csv dan menghubungkan obat dengan penyakit sesuai file */
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP)
 {
     char filename[100];
@@ -103,23 +138,9 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
     fclose(fp);
 }
 
-void printMapObatPenyakit(MapObatPenyakit *map)
-{
-    printf("\n=== Data Obat Penyakit ===\n");
-    for (int i = 0; i < map->nEff; i++)
-    {
-        MapEntry *entry = &map->data[i];
-        printf("Penyakit ID: %d\n", entry->id_penyakit);
-        printf("Daftar Obat (urutan minum):\n");
-        for (int j = 0; j < entry->list_obat.jumlah; j++)
-        {
-            Obat *o = &entry->list_obat.data[j];
-            printf("  Urutan %d: Obat ID %d, Nama: %s\n", j + 1, o->id, o->nama);
-        }
-        printf("\n");
-    }
-}
-
+/* I.S. DatabasePenyakit berisi relasi antara obat dan penyakit */
+/* F.S. File .csv berisi representasi relasi tersebut tersimpan */
+/* Proses: Menulis semua relasi penyakit-obat dari DatabasePenyakit ke dalam file eksternal */
 void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup)
 {
     char filename[100];
