@@ -43,6 +43,7 @@ void lihatDenah(Denah d, boolean *status_login)
 
 void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_login)
 {
+    printf("Masukkan nomor ruangan (conth. A1): ");
     char kode[10] = "";
     scanf("%s", kode);
     if (*status_login == FALSE)

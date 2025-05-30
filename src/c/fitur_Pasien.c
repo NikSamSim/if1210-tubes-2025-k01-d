@@ -432,7 +432,6 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     if (ruangan->pasien.size < d->kapasitas_ruangan)
     {
         enqueue(&ruangan->pasien, pasien->data->id);
-        ruangan->pasien.size++;
         pasien->status_checkup = 1;
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
@@ -446,7 +445,6 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             return;
         }
         enqueue(&ruangan->antrian, pasien->data->id);
-        ruangan->pasien.size++;
         pasien->status_checkup = 1;
         int posisi_luar = 1;
         LinkedListInt *curr = ruangan->antrian.idxHead;
