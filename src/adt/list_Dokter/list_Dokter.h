@@ -41,12 +41,13 @@ int ruanganDokter(DatabaseDokter *db_dokter, int i);
 char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i);
 /* Mengembalikan string posisi ruangan dokter ke-i dalam format 'A1', 'B3', dst, atau "-" jika belum punya ruangan */
 
-/* ************ Operasi terhadap Database ************ */
+/* ************ Operasi Add ************ */
 void addNewDokter(DatabaseDokter *db_dokter, Pengguna p);
 /* Menambahkan dokter baru ke database berdasarkan data Pengguna */
 /* I.S. db_dokter terdefinisi */
 /* F.S. Dokter baru ditambahkan ke database. Jika kapasitas penuh, diperbesar secara dinamis */
 
+/* *** Skema Searching *** */
 int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username);
 /* Mengirim indeks dokter dengan username yang sesuai, atau IDX_UNDEFF jika tidak ditemukan */
 
@@ -56,6 +57,27 @@ int searchDokterById(DatabaseDokter *db_dokter, int id_dokter);
 int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user);
 /* Mengirim indeks linear ruangan tempat dokter berada berdasarkan pengguna saat ini,
    atau IDX_UNDEFF jika tidak ditemukan */
+
+/* *** Skema Sorting *** */
+void swapDokter(Dokter *a, Dokter *b);
+/* Menukar posisi dua elemen Dokter yang ditunjuk oleh pointer a dan b */
+/* I.S. a dan b menunjuk ke elemen Dokter yang valid */
+/* F.S. Isi kedua elemen Dokter tersebut bertukar */
+
+/* *** Skema Sorting *** */
+void sortDokter(Dokter arr[], int n, int mode, int ascending);
+/* Mengurutkan array arr yang berisi Dokter sebanyak n elemen */
+/* mode = 1 untuk mengurutkan berdasarkan ID */
+/* mode != 1 untuk mengurutkan berdasarkan nama (username) */
+/* ascending = 1 untuk urutan menaik, 0 untuk urutan menurun */
+/* I.S. arr terdefinisi dengan n elemen valid */
+/* F.S. arr terurut sesuai dengan mode dan arah pengurutan yang dipilih */
+
+/* *** Operasi Salin *** */
+void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan);
+/* Proses : Menyalin seluruh isi database dokter dari 'asal' ke 'tujuan' */
+/* I.S. 'asal' terdefinisi, 'tujuan' bisa kosong */
+/* F.S. 'tujuan' menjadi salinan identik dari 'asal', termasuk jumlah dan isi dokter */
 
 /* ************ Dealokasi ************ */
 void freeDatabaseDokter(DatabaseDokter *db_dokter);

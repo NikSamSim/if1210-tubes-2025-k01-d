@@ -1,4 +1,4 @@
-#include "fitur_User.h"
+#include "user_management.h"
 
 void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
@@ -204,45 +204,6 @@ void help(Pengguna *current_user,
     }
 }
 
-void logout(boolean *status_login, Pengguna *current_user)
-{
-    if (*status_login == TRUE)
-    {
-        current_user->id = 0;
-        strcpy(current_user->password, "");
-        strcpy(current_user->role, "");
-        strcpy(current_user->username, "");
-        *status_login = FALSE;
-        printf("Sampai jumpa!\n");
-    }
-    else
-    {
-        printf("Logout gagal!\n");
-        printf("Anda belum login, silahkan login terlebih dahulu!\n");
-    }
-}
-
-void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager, boolean *status)
-{
-    char simpanFile;
-    while (TRUE)
-    {
-        printf("Apakah Anda mau melakukan penyimpanan file yang sudah diubah? (y/n) ");
-        scanf(" %c", &simpanFile);
-        if (simpanFile == 'y' || simpanFile == 'n')
-            break;
-    }
-    if (simpanFile == 'y')
-    {
-        saveFiles(d, db_pengguna, db_pasien, db_dokter, db_penyakit, dob, db_penggunaOP, manager);
-        *status = FALSE;
-    }
-    else
-    {
-        *status = FALSE;
-    }
-}
-
 void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna)
 {
     if (*status_pengguna == TRUE)
@@ -315,242 +276,20 @@ void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna)
     }
 }
 
-int bandingkanNama(const char *a, const char *b)
+void logout(boolean *status_login, Pengguna *current_user)
 {
-    while (*a && *b)
+    if (*status_login == TRUE)
     {
-        if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9')
-        {
-            int num1 = 0;
-            int num2 = 0;
-
-            while (*a >= '0' && *a <= '9')
-            {
-                num1 = num1 * 10 + (*a - '0');
-                a++;
-            }
-
-            while (*b >= '0' && *b <= '9')
-            {
-                num2 = num2 * 10 + (*b - '0');
-                b++;
-            }
-
-            if (num1 != num2)
-            {
-                return num1 - num2;
-            }
-        }
-        else
-        {
-            if (*a != *b)
-            {
-                if (*a > *b)
-                {
-                    return 1;
-                }
-                else
-                {
-                    return -1;
-                }
-            }
-
-            a++;
-            b++;
-        }
-    }
-
-    return *a - *b;
-}
-
-void swap(Pengguna *a, Pengguna *b)
-{
-    Pengguna temp;
-    temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-void swapDokter(Dokter *a, Dokter *b)
-{
-    Dokter temp;
-    temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-void sort(Pengguna arr[], int n, int mode, int ascending)
-{
-    int i;
-    int j;
-    int hasil;
-
-    for (i = 0; i < n - 1; i++)
-    {
-        for (j = 0; j < n - i - 1; j++)
-        {
-            if (mode == 1)
-            {
-                hasil = arr[j].id - arr[j + 1].id;
-            }
-            else
-            {
-                hasil = bandingkanNama(arr[j].username, arr[j + 1].username);
-            }
-
-            if ((ascending && hasil > 0) || (!ascending && hasil < 0))
-            {
-                swap(&arr[j], &arr[j + 1]);
-            }
-        }
-    }
-}
-
-void sortDokter(Dokter arr[], int n, int mode, int ascending)
-{
-    int i;
-    int j;
-    int hasil;
-
-    for (i = 0; i < n - 1; i++)
-    {
-        for (j = 0; j < n - i - 1; j++)
-        {
-            if (mode == 1)
-            {
-                hasil = arr[j].data->id - arr[j + 1].data->id;
-            }
-            else
-            {
-                hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
-            }
-
-            if ((ascending && hasil > 0) || (!ascending && hasil < 0))
-            {
-                swapDokter(&arr[j], &arr[j + 1]);
-            }
-        }
-    }
-}
-
-void deskripsiSort(int mode, int order, const char *tipe)
-{
-    printf("\nMenampilkan %s dengan ", tipe);
-
-    if (mode == 1)
-    {
-        printf("ID terurut ");
+        current_user->id = 0;
+        strcpy(current_user->password, "");
+        strcpy(current_user->role, "");
+        strcpy(current_user->username, "");
+        *status_login = FALSE;
+        printf("Sampai jumpa!\n");
     }
     else
     {
-        printf("nama terurut ");
+        printf("Logout gagal!\n");
+        printf("Anda belum login, silahkan login terlebih dahulu!\n");
     }
-
-    if (order == 1)
-    {
-        printf("ascending...\n");
-    }
-    else
-    {
-        printf("descending...\n");
-    }
-}
-
-void lihatDenah(Denah d, boolean *status_login)
-{
-    printf("\n------------- DENAH RUANGAN RUMAH SAKIT NIMONS -------------\n");
-    if (*status_login == FALSE)
-    {
-        printf("--------------------- Login Diperlukan ---------------------\n");
-        printf("     LOGIN TERLEBIH DAHULU UNTUK MELIHAT DENAH RUANGAN\n");
-        printf("       Gunakan perintah -LOGIN- untuk melakukan login\n");
-    }
-    else
-    {
-        printf("\n     ");
-        for (int j = 0; j < d.kolom; j++)
-        {
-            printf(" %d    ", j + 1);
-        }
-        printf("\n");
-        printf("   +");
-        for (int j = 0; j < d.kolom; j++)
-            printf("-----+");
-        for (int i = 0; i < d.baris; i++)
-        {
-            printf("\n %c |", 'A' + i);
-            for (int j = 0; j < d.kolom; j++)
-            {
-                printf(" %c%d  |", 'A' + i, j + 1);
-            }
-            printf("\n   +");
-            for (int j = 0; j < d.kolom; j++)
-                printf("-----+");
-        }
-        printf("\n");
-    }
-    printf("------------------------------------------------------------\n");
-}
-
-void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_login)
-{
-    char kode[10] = "";
-    scanf("%s", kode);
-    if (*status_login == FALSE)
-    {
-        printf("\n---------------------- DETAIL RUANGAN ----------------------\n");
-        printf("--------------------- Login Diperlukan ---------------------\n");
-        printf("     LOGIN TERLEBIH DAHULU UNTUK MELIHAT DETAIL RUANGAN\n");
-        printf("       Gunakan perintah -LOGIN- untuk melakukan login\n");
-    }
-    else
-    {
-        int row = kode[0] - 'A';
-        int col = atoi(&kode[1]) - 1;
-
-        if (row >= d.baris || col >= d.kolom)
-        {
-            printf("Kode ruangan tidak valid.\n");
-            return;
-        }
-
-        Ruangan r = d.grid[row][col];
-        printf("\n-------------------- DETAIL RUANGAN %s --------------------\n", kode);
-        printf("Kapasitas  : %d\n", d.kapasitas_ruangan);
-        if (r.dokter != NULL && r.dokter->data->id != 0)
-        {
-            printf("Dokter     : Dr. %s\n", r.dokter->data->username);
-        }
-        else
-        {
-            printf("Dokter     : -\n");
-        }
-
-        printf("Pasien di dalam ruangan:\n");
-        if (r.pasien.size == 0 || r.pasien.idxHead->infoint == 0)
-        {
-            printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
-        }
-        else
-        {
-            // Menampilkan pasien yang ada di dalam ruangan
-            LinkedListInt *curr = r.pasien.idxHead;
-            int nomor = 1;
-            while (curr != NULL && curr->infoint != 0)
-            {
-                int id = curr->infoint;
-                for (int j = 0; j < db_pengguna.jumlah; j++)
-                {
-                    if (db_pengguna.pengguna[j].id == id)
-                    {
-                        printf("  %d. %s\n", nomor, db_pengguna.pengguna[j].username);
-                        break;
-                    }
-                }
-                curr = curr->next;
-                nomor++;
-            }
-        }
-    }
-    printf("------------------------------------------------------------\n");
 }

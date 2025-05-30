@@ -58,6 +58,16 @@ int searchPasienById(DatabasePasien *db_pasien, int id_pasien)
     return IDX_UNDEFF;
 }
 
+boolean searchPasienByPenyakit(DatabasePasien *db_pasien, char penyakit[])
+{
+    for (int i = 0; i < db_pasien->jumlah; i++)
+    {
+        if (strcmp(db_pasien->pasien[i].riwayat_penyakit, penyakit) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
 {
     for (int row = 0; row < denah_rs.baris; row++)
@@ -127,6 +137,54 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
         }
     }
     return IDX_UNDEFF;
+}
+
+void sortingPenyakitAss(DatabasePasien *databaseSementara)
+{
+    for (int i = 0; i < databaseSementara->jumlah - 1; i++)
+    {
+        for (int j = 0; j < databaseSementara->jumlah - i - 1; j++)
+        {
+            if (strcmp(databaseSementara->pasien[j].data->username,
+                       databaseSementara->pasien[j + 1].data->username) > 0)
+            {
+                // Tukar
+                Pasien temp = databaseSementara->pasien[j];
+                databaseSementara->pasien[j] = databaseSementara->pasien[j + 1];
+                databaseSementara->pasien[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void sortingPenyakitDes(DatabasePasien *databaseSementara)
+{
+    for (int i = 0; i < databaseSementara->jumlah - 1; i++)
+    {
+        for (int j = 0; j < databaseSementara->jumlah - i - 1; j++)
+        {
+            if (strcmp(databaseSementara->pasien[j].data->username,
+                       databaseSementara->pasien[j + 1].data->username) < 0)
+            {
+                // Tukar
+                Pasien temp = databaseSementara->pasien[j];
+                databaseSementara->pasien[j] = databaseSementara->pasien[j + 1];
+                databaseSementara->pasien[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan)
+{
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->pasien = (Pasien *)malloc(sizeof(Pasien) * tujuan->kapasitas);
+
+    for (int i = 0; i < asal->jumlah; i++)
+    {
+        tujuan->pasien[i] = asal->pasien[i];
+    }
 }
 
 void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien)

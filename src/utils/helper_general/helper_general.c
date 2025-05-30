@@ -24,26 +24,6 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
     }
 }
 
-int lastIdxUser(DatabasePengguna *db_pengguna)
-{
-    if (isDatabaseUserEmpty(db_pengguna))
-    {
-        return -1;
-    }
-    else
-    {
-        int max = db_pengguna->pengguna[0].id;
-        for (int i = 1; i < db_pengguna->jumlah; i++)
-        {
-            if (max < db_pengguna->pengguna[i].id)
-            {
-                max = db_pengguna->pengguna[i].id;
-            }
-        }
-        return max;
-    }
-}
-
 void parseCSVField(char *dest, FILE *fp, char delimiter)
 {
     int i = 0;
@@ -83,4 +63,75 @@ int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
         }
     }
     return -1;
+}
+
+int bandingkanNama(const char *a, const char *b)
+{
+    while (*a && *b)
+    {
+        if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9')
+        {
+            int num1 = 0;
+            int num2 = 0;
+
+            while (*a >= '0' && *a <= '9')
+            {
+                num1 = num1 * 10 + (*a - '0');
+                a++;
+            }
+
+            while (*b >= '0' && *b <= '9')
+            {
+                num2 = num2 * 10 + (*b - '0');
+                b++;
+            }
+
+            if (num1 != num2)
+            {
+                return num1 - num2;
+            }
+        }
+        else
+        {
+            if (*a != *b)
+            {
+                if (*a > *b)
+                {
+                    return 1;
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+
+            a++;
+            b++;
+        }
+    }
+
+    return *a - *b;
+}
+
+void deskripsiSort(int mode, int order, const char *tipe)
+{
+    printf("\nMenampilkan %s dengan ", tipe);
+
+    if (mode == 1)
+    {
+        printf("ID terurut ");
+    }
+    else
+    {
+        printf("nama terurut ");
+    }
+
+    if (order == 1)
+    {
+        printf("ascending...\n");
+    }
+    else
+    {
+        printf("descending...\n");
+    }
 }

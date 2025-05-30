@@ -102,6 +102,52 @@ int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user)
     return IDX_UNDEFF;
 }
 
+void swapDokter(Dokter *a, Dokter *b)
+{
+    Dokter temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void sortDokter(Dokter arr[], int n, int mode, int ascending)
+{
+    int i;
+    int j;
+    int hasil;
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = 0; j < n - i - 1; j++)
+        {
+            if (mode == 1)
+            {
+                hasil = arr[j].data->id - arr[j + 1].data->id;
+            }
+            else
+            {
+                hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
+            }
+
+            if ((ascending && hasil > 0) || (!ascending && hasil < 0))
+            {
+                swapDokter(&arr[j], &arr[j + 1]);
+            }
+        }
+    }
+}
+
+void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan)
+{
+    tujuan->kapasitas = asal->kapasitas;
+    tujuan->jumlah = asal->jumlah;
+    tujuan->dokter = (Dokter *)malloc(sizeof(Dokter) * tujuan->kapasitas);
+    for (int i = 0; i < asal->jumlah; i++)
+    {
+        tujuan->dokter[i] = asal->dokter[i];
+    }
+}
+
 void freeDatabaseDokter(DatabaseDokter *db_dokter)
 {
     free(db_dokter->dokter);
