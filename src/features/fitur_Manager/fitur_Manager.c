@@ -111,7 +111,7 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna current_user)
     int i;
     int count = 0;
 
-    printf("Sort berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n3. Aura\n>>> Pilihan: ");
     scanf("%d", &mode);
 
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
