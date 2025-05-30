@@ -27,7 +27,6 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
-int binarySearchIdPasien(DatabasePasien *db_pasien, int lengthArr, int target);
 int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target);
 
 /***** PENGGUNA : DATABASE *****/
