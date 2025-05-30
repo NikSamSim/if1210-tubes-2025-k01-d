@@ -186,13 +186,12 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
                         break;
 
                     int indeks_obat = searchObat(dbObat, obatId);
-                    if (indeks_obat == 0)
+                    if (indeks_obat == IDX_UNDEFF)
                     {
-                        printf("Obat dengan ID %d tidak ditemukan.", obatId);
+                        printf("Obat dengan ID %d tidak ditemukan.\n", obatId);
                     }
                     else
                     {
-                        printf("%d\n", obatId);
                         Obat obat_diminum = dbObat->data[indeks_obat];
                         push(&s_obat_diminum, obat_diminum);
                     }
@@ -214,7 +213,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
                 current_pasien->nyawa -= kesalahan;
                 if (dbPasien->pasien[indeks_pasien].nyawa <= 0)
                 {
-                    printf("Pasien dengan ID %d tidak memiliki nyawa yang cukup! Pasien dikeluarkan dari rumah sakit", current_pasien->data->id);
+                    printf("Pasien dengan ID %d tidak memiliki nyawa yang cukup! Pasien dikeluarkan dari rumah sakit.\n", current_pasien->data->id);
                     deletePasien(d, dbUser, dbPasien, current_pasien, indeks_pasien);
                 }
             }
