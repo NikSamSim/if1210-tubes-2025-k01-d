@@ -158,7 +158,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
                 else if (substring == 16)
                 {
                     temp_aura = atoi(temp);
-                    printf("%d\n", temp_aura);
                 }
                 else
                 {
@@ -212,11 +211,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
             {
                 temp[j++] = c;
             }
-        }
-
-        if (substring != 16)
-        {
-            printf("Peringatan: baris dengan ID %d hanya memiliki %d kolom\n", p.id, substring);
         }
 
         addNewUser(db_pengguna, p);
