@@ -29,7 +29,7 @@ int lastIdxUser(DatabasePengguna *db_pengguna)
 {
     if (isDatabaseUserEmpty(db_pengguna))
     {
-        return -1;
+        return IDX_UNDEFF;
     }
     else
     {
@@ -83,5 +83,5 @@ int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
             return i;
         }
     }
-    return -1;
+    return IDX_UNDEFF;
 }

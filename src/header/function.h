@@ -94,11 +94,11 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
 /***** MANAGER : FITUR *****/
 void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user);
 void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna current_user);
-void lihatDokter(DatabaseDokter *db_dokter, Pengguna current_user);
-void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user);
+void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
+void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser);
+void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login);
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 

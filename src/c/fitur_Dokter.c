@@ -16,7 +16,7 @@ void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Peng
     scanf("%s", password);
 
     int found = caseInsensitiveChecker(&db_pengguna, username);
-    if (found != -1)
+    if (found != IDX_UNDEFF)
     {
         printf("Mohon maaf, Anda tidak dapat menambahkan Dokter dengan username %s karena username telah digunakan!\n", username);
     }
@@ -84,7 +84,7 @@ void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, b
         return;
     }
 
-    if (ruanganDokter(db_dokter, indeks_dokter) != -1)
+    if (ruanganDokter(db_dokter, indeks_dokter) != IDX_UNDEFF)
     {
         printf("Dokter %s sudah menempati ruangan %s!\n", username, ruanganDokterStr(d, db_dokter, indeks_dokter));
         if (isRuanganDitempatiDokterLain(d, row, col, username))

@@ -127,12 +127,12 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
-            lihatPasien(&db_pengguna, &db_pasien, current_user);
+            lihatPasien(&db_pengguna, &db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
-            lihatDokter(&db_dokter, current_user);
+            lihatDokter(&db_dokter, &current_user, &status_login);
             clearInputBuffer();
         }
         // F08 - Cari User
@@ -143,12 +143,12 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
-            cariPasien(&db_pasien, &current_user);
+            cariPasien(&db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
-            cariDokter(&db_dokter, &current_user);
+            cariDokter(&db_dokter, &current_user, &status_login);
             clearInputBuffer();
         }
         // F09 - Lihat Antrian

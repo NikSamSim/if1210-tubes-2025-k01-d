@@ -23,7 +23,7 @@ char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i)
 {
     static char ruanganStr[20];
     int ruang = ruanganDokter(db_dokter, i);
-    if (ruang == -1)
+    if (ruang == IDX_UNDEFF)
     {
         strcpy(ruanganStr, "-");
     }

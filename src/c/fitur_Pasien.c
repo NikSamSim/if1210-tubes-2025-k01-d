@@ -64,7 +64,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
 
     int idx = searchPasien(db_pasien, current_user->username);
 
-    if (idx == -1)
+    if (idx == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
@@ -158,7 +158,7 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
 
     int idx = searchPasien(db_pasien, current_user->username);
 
-    if (idx == -1)
+    if (idx == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
@@ -272,7 +272,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 
     int idx_pasien = searchPasien(db_pasien, current_user->username);
 
-    if (idx_pasien == -1)
+    if (idx_pasien == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
@@ -398,7 +398,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     pasien->trombosit = trombosit;
 
     printf("\nBerikut adalah daftar dokter yang tersedia:\n");
-    int pilihan_dokter = -1, count = 0;
+    int pilihan_dokter = IDX_UNDEFF, count = 0;
     int ruangan_tersedia[100][2];
     for (int i = 0; i < d->baris; i++)
     {
@@ -468,7 +468,7 @@ void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Databa
 
     int idx = searchPasien(db_pengguna_pasien, current_user->username);
 
-    if (idx == -1)
+    if (idx == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
@@ -518,7 +518,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
 
     int idx = searchPasien(db_pengguna_pasien, current_user->username);
 
-    if (idx == -1)
+    if (idx == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;

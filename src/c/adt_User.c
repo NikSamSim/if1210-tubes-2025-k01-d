@@ -41,7 +41,7 @@ int searchUser(DatabasePengguna *db_pengguna, const char *username)
             return i;
         }
     }
-    return -1;
+    return IDX_UNDEFF;
 }
 
 void deleteUser(DatabasePengguna *db_pengguna, int idx)

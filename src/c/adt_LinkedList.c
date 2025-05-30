@@ -42,7 +42,7 @@ int indexofLinkedListInt(LinkedListInt *L, int value)
     }
     else
     {
-        return -1;
+        return IDX_UNDEFF;
     }
 }
 

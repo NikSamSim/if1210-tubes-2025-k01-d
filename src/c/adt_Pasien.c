@@ -44,7 +44,7 @@ int searchPasien(DatabasePasien *db_pasien, const char *username)
             return i;
         }
     }
-    return -1;
+    return IDX_UNDEFF;
 }
 
 int searchPasienById(DatabasePasien *db_pasien, int id_pasien)

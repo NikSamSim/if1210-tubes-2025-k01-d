@@ -179,7 +179,7 @@ int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit)
             return i;
         }
     }
-    return -1;
+    return IDX_UNDEFF;
 }
 
 void printPenyakit(DatabasePenyakit db_pengguna)
@@ -257,7 +257,7 @@ void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 
 void freeDatabasePenyakit(DatabasePenyakit *db_pengguna)
 {
-    free(db_pengguna->data) ;
+    free(db_pengguna->data);
     db_pengguna->data = NULL;
     db_pengguna->jumlah = 0;
     db_pengguna->kapasitas = 0;

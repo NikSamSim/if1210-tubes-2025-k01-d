@@ -70,7 +70,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
         Obat obat = getObatById(db_penggunaO, obat_id);
 
         int idx = searchPenyakitDiMapById(db_penggunaOP, penyakit_id);
-        if (idx == -1)
+        if (idx == IDX_UNDEFF)
         {
             idx = db_penggunaOP->nEff;
             if (idx >= MAX_MAP)
