@@ -1,17 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "adt/boolean/boolean.h"
-#include "adt/list_User/list_User.h"
-#include "adt/list_Pasien/list_Pasien.h"
-#include "adt/list_Dokter/list_Dokter.h"
-#include "adt/list_Penyakit/list_Penyakit.h"
-#include "list_Inventory/list_Inventory.h"
-#include "adt/map_PenyakitObat/map_PenyakitObat.h"
-#include "adt/stack_Obat/stack_Obat.h"
-#include "adt/queue_Pasien/queue_Pasien.h"
-#include "adt/matrix_Denah/matrix_Denah.h"
-#include "adt/struct_Manager/struct_Manager.h"
+#include "header/adt.h"
+#include "header/boolean.h"
+#include "header/functioh.h"
 
 int main(int argc, char *argv[])
 {
@@ -109,7 +101,7 @@ int main(int argc, char *argv[])
         // F04 - Lupa Password
         else if (strcmp(perintah, "LUPA_PASSWORD") == 0)
         {
-            lupaPassword(&db_pengguna, &status_login);
+            lupaPassword(&db_pengguna, &status_login, current_user);
             clearInputBuffer();
         }
         // F05 - Menu & Help
