@@ -5,7 +5,7 @@
 
 #include "function.h"
 #include "adt.h"
-#include "Boolean.h"
+#include "boolean.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
