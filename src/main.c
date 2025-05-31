@@ -225,11 +225,11 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_FINANSIAL") == 0)
         {
-            cancelAntrian(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
+            lihatFinansial(&current_user, &status_login);
         }
         else if (strcmp(perintah, "GACHA_GAMING") == 0)
         {
-            cancelAntrian(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
+            gachaGaming(&current_user, &status_login);
         }
         // B06 - Mainin Antrian
         else if (strcmp(perintah, "SKIP_ANTRIAN") == 0)
