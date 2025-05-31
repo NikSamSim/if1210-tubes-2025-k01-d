@@ -324,10 +324,10 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *sta
     int i;
     int count = 0;
 
-    printf("Sort berdasarkan?\n1. ID\n2. Nama\n3. Aura\n>>> Pilihan: ");
+    printf("Sort berdasarkan?\n1. ID\n2. Nama\n3. Aura\n4. Biaya\n.>>> Pilihan: ");
     scanf("%d", &mode);
 
-    if (mode < 1 || mode > 3)
+    if (mode < 1 || mode > 4)
     {
         printf("Masukan tidak valid!\n");
         return;
@@ -351,11 +351,11 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *sta
     sortDokter(temp, count, mode, order == 1);
     deskripsiSort(mode, order, "dokter");
 
-    printf("ID  | Nama     | Aura\n");
-    printf("------------------------\n");
+    printf("ID  | Nama     | Aura | Biaya\n");
+    printf("-----------------------------\n");
 
     for (i = 0; i < count; i++)
     {
-        printf("%-3d | %-8s | %-4d\n", temp[i].data->id, temp[i].data->username, temp[i].aura);
+        printf("%-3d | %-8s | %-4d | %-4d\n", temp[i].data->id, temp[i].data->username, temp[i].aura, temp[i].biaya);
     }
 }
