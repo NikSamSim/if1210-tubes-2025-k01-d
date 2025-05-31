@@ -27,11 +27,15 @@ void validasiAkses(Pengguna *current_user, boolean *status_login, const char *ro
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
-<<<<<<< HEAD
 int randomNumber(int batas_bawah, int batas_atas);
-=======
 int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target);
->>>>>>> origin/style/comments
+
+/***** UTILS FOR FINANCE *****/
+unsigned int nextRandom();
+int randomNumber(int batas_bawah, int batas_atas);
+void lihatDompet(Pengguna *current_user, boolean *status_login);
+void lihatFinansial(Pengguna *current_user, boolean *status_login);
+void gachaGaming(Pengguna *current_user, boolean *status_login);
 
 /***** PENGGUNA : DATABASE *****/
 void createDatabaseUser(DatabasePengguna *db_pengguna);
@@ -73,23 +77,13 @@ void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_
 void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien);
 
 /***** PASIEN : FITUR *****/
-<<<<<<< HEAD
-void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
-void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
-void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePenyakit *dpy, DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
-void minumPenawar(DatabasePasien *dp, Pengguna *current_user, boolean *status_login);
-void daftarCheckup(Denah *d, DatabasePengguna *db, DatabasePasien *dp, Manager *manager, Pengguna *current_user, boolean *status_login);
-void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-=======
 void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_pengguna, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, Manager *manager, boolean *status_login);
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
 void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
->>>>>>> origin/style/comments
 
 /***** DOKTER : DATABASE *****/
 void createDatabaseDokter(DatabaseDokter *db_dokter);
@@ -107,18 +101,6 @@ void diagnosisPasien(Denah *denahRumahSakit, DatabaseDokter *db_dokter, Database
 void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, MapObatPenyakit *m, boolean *status_login);
 
 /***** MANAGER : FITUR *****/
-<<<<<<< HEAD
-void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Pengguna *current_user);
-void lihatUser(DatabasePengguna *db, DatabasePasien *dp);
-void lihatPasien(DatabasePengguna *db, DatabasePasien *dp, Pengguna current_user);
-void lihatDokter(DatabaseDokter *dd, Pengguna current_user);
-void cariPasien(DatabasePasien *dp, Pengguna *current_user);
-void cariUser(DatabasePengguna *db, DatabasePasien *dp, Pengguna *currentUser);
-void cariDokter(DatabaseDokter *dd, Pengguna *currentUser);
-void tambahDokter(DatabasePengguna *db, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
-void assignDokter(Denah *d, DatabaseDokter *dd, Pengguna *current_user, boolean *status_login);
-void lihatFinansial(Pengguna *current_user, boolean *status_login);
-=======
 void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user);
 void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
@@ -128,7 +110,6 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
 void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login);
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
->>>>>>> origin/style/comments
 
 /***** OBAT : DATABASE *****/
 void createDatabaseObat(DatabaseObat *db_pengguna);

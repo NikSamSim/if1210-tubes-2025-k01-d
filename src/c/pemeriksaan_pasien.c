@@ -20,7 +20,7 @@
    - Jika pasien sudah terdaftar: tidak terjadi perubahan, hanya menampilkan pesan
 */
 /* Proses : Mendaftarkan pasien (yang sedang login) ke dalam antrian check-up sesuai ruangan dokter pada denah */
-void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, Manager *manager, boolean *status_login)
 {
     validasiAkses(current_user, status_login, "pasien");
 
@@ -161,7 +161,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
             Ruangan *r = &d->grid[i][j];
             if (r->dokter != NULL)
             {
-                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->pasien.size + r->antrian.size, r->dokter->aura);
+                printf("%d. Dr. %s - Ruangan %c%d (Antrian: %d orang) - Aura %d - Biaya %d\n", count + 1, r->dokter->data->username, 'A' + i, j + 1, r->pasien.size + r->antrian.size, r->dokter->aura, r->dokter->biaya);
                 ruangan_tersedia[count][0] = i;
                 ruangan_tersedia[count][1] = j;
                 count++;
@@ -183,10 +183,23 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     int col = ruangan_tersedia[pilihan_dokter - 1][1];
     Ruangan *ruangan = &d->grid[row][col];
 
+    if (current_user->banarich < ruangan->dokter->biaya)
+    {
+        printf("Maaf Banarich kamu tidak cukup!\n");
+        printf("Silakan pilih dokter lain atau mainkan mesin gacha!\n");
+        return;
+    }
+
     if (ruangan->pasien.size < d->kapasitas_ruangan)
     {
         enqueue(&ruangan->pasien, pasien->data->id);
         pasien->status_checkup = 1;
+
+        // Menangani proses pembayaran
+        current_user->banarich -= ruangan->dokter->biaya;
+        ruangan->dokter->data->banarich += ruangan->dokter->biaya * 0.2;
+        manager->data.banarich += ruangan->dokter->biaya * 0.8;
+
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
         printf("Posisi antrian Anda: %d\n", ruangan->pasien.size);

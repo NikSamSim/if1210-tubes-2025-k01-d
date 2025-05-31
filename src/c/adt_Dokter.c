@@ -75,6 +75,7 @@ void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura)
     *(dokter_baru.data) = p;
     dokter_baru.ruang = -1;
     dokter_baru.aura = aura;
+    dokter_baru.biaya = randomNumber(3, 10);
 
     db_dokter->dokter[db_dokter->jumlah++] = dokter_baru;
 }

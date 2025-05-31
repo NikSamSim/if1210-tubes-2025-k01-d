@@ -185,7 +185,7 @@ int main(int argc, char *argv[])
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
         {
-            daftarCheckup(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
+            daftarCheckup(&d, &db_pengguna, &db_pasien, &current_user, &manager, &status_login);
             clearInputBuffer();
         }
         // F15 - Antrian Saya! (Belum Ada)
@@ -218,6 +218,19 @@ int main(int argc, char *argv[])
             while (getchar() != '\n')
                 ;
             break;
+        }
+        // B04 - Banarich
+        else if (strcmp(perintah, "LIHAT_DOMPET") == 0)
+        {
+            lihatDompet(&current_user, &status_login);
+        }
+        else if (strcmp(perintah, "LIHAT_FINANSIAL") == 0)
+        {
+            cancelAntrian(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
+        }
+        else if (strcmp(perintah, "GACHA_GAMING") == 0)
+        {
+            cancelAntrian(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
         }
         // B06 - Mainin Antrian
         else if (strcmp(perintah, "SKIP_ANTRIAN") == 0)
