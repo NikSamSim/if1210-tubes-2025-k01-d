@@ -1,3 +1,8 @@
+/* File     : adt_Queue.h */
+/* ADT Queue untuk menyimpan antrean ID pasien dalam bentuk linked list dinamis */
+/* Implementasi dalam bahasa C menggunakan pointer dan linked list integer */
+/* Menyediakan operasi dasar seperti enqueue, dequeue, copy, dan manipulasi posisi */
+
 #include "function.h"
 #include "adt.h"
 #include "Boolean.h"
@@ -5,6 +10,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* ************ Konstruktor ************ */
+
+/* I.S. sembarang */
+/* F.S. Terbentuk queue kosong, idxHead dan idxTail bernilai NULL, size = 0 */
 void createQueue(Queue *q)
 {
     q->idxHead = NULL;
@@ -12,13 +21,10 @@ void createQueue(Queue *q)
     q->size = 0;
 }
 
-void freeQueue(Queue *q)
-{
-    freeLinkedListInt(q->idxHead);
-    free(q->idxHead);
-    free(q->idxTail);
-}
+/* ************ Predikat ************ */
 
+/* Mengembalikan nilai elemen paling depan dari queue */
+/* Jika queue kosong, mengembalikan IDX_UNDEFF */
 int headQueue(Queue *q)
 {
     if (q->idxHead != NULL)
@@ -31,6 +37,8 @@ int headQueue(Queue *q)
     }
 }
 
+/* Mengembalikan nilai elemen paling belakang dari queue */
+/* Jika queue kosong, mengembalikan IDX_UNDEFF */
 int tailQueue(Queue *q)
 {
     if (q->idxTail != NULL)
@@ -43,16 +51,21 @@ int tailQueue(Queue *q)
     }
 }
 
+/* Mengembalikan true jika queue kosong */
 boolean isQueueEmpty(Queue *q)
 {
     return q->idxHead == NULL;
 }
 
+/* Mengembalikan jumlah elemen dalam queue */
 int sizeQueue(Queue *q)
 {
     return q->size;
 }
 
+/* ************ Operasi Tambah/Hapus ************ */
+
+/* Menambahkan elemen bernilai value ke bagian belakang queue */
 void enqueue(Queue *q, int value)
 {
     LinkedListInt *newNode;
@@ -70,6 +83,8 @@ void enqueue(Queue *q, int value)
     q->size++;
 }
 
+/* Menghapus dan mengembalikan elemen di bagian depan queue */
+/* Jika queue kosong, mengembalikan IDX_UNDEFF */
 int dequeue(Queue *q)
 {
     if (isQueueEmpty(q))
@@ -91,6 +106,10 @@ int dequeue(Queue *q)
     }
 }
 
+/* ************ Operasi Lain ************ */
+
+/* Mengembalikan indeks (0-based) dari value dalam queue */
+/* Jika tidak ditemukan, mengembalikan IDX_UNDEFF */
 int indexofQueue(Queue *q, int value)
 {
     if (isQueueEmpty(q))
@@ -103,13 +122,14 @@ int indexofQueue(Queue *q, int value)
     }
 }
 
-void copyQueue(Queue *qIn, Queue *qOut)
+/* Menyalin isi queue qIn ke qOut (deep copy) */
+void copyQueue(Queue qIn, Queue *qOut)
 {
     qOut->idxHead = NULL;
     qOut->idxTail = NULL;
     qOut->size = 0;
 
-    LinkedListInt *curr = qIn->idxHead;
+    LinkedListInt *curr = qIn.idxHead;
     while (curr != NULL)
     {
         LinkedListInt *newNode = (LinkedListInt *)malloc(sizeof(LinkedListInt));
@@ -133,6 +153,7 @@ void copyQueue(Queue *qIn, Queue *qOut)
     }
 }
 
+/* Memindahkan elemen dengan nilai value ke posisi pertama dalam queue jika ditemukan */
 void moveFirst(Queue *Q, int value)
 {
     LinkedListInt *prev = NULL;
@@ -155,4 +176,15 @@ void moveFirst(Queue *Q, int value)
 
     curr->next = Q->idxHead;
     Q->idxHead = curr;
+}
+
+/* ************ Destruktor ************ */
+
+/* I.S. Queue mungkin kosong atau terisi */
+/* F.S. Semua node dalam queue dibebaskan dari memori */
+void freeQueue(Queue *q)
+{
+    freeLinkedListInt(q->idxHead);
+    free(q->idxHead);
+    free(q->idxTail);
 }

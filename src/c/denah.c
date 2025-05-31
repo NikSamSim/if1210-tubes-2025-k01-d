@@ -1,3 +1,6 @@
+/* File: fitur_Denah.c */
+/* Berisi fungsi untuk menampilkan denah ruangan rumah sakit Nimons serta detail isi ruangan termasuk dokter dan pasien yang sedang menempatinya */
+
 #include "function.h"
 #include "adt.h"
 #include "Boolean.h"
@@ -5,6 +8,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* *** Lihat Denah *** */
+
+/* Menampilkan denah rumah sakit dalam bentuk grid berdasarkan ukuran denah */
+/* I.S. status_login TRUE/FALSE */
+/* F.S. Jika TRUE, menampilkan layout ruangan dengan kode ruangan (contoh: A1, B2, dst)
+        Jika FALSE, menampilkan peringatan untuk login terlebih dahulu */
 void lihatDenah(Denah d, boolean *status_login)
 {
     printf("\n------------- DENAH RUANGAN RUMAH SAKIT NIMONS -------------\n");
@@ -41,8 +50,15 @@ void lihatDenah(Denah d, boolean *status_login)
     printf("------------------------------------------------------------\n");
 }
 
-void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
+/* *** Lihat Detail Ruangan *** */
+
+/* Menampilkan detail informasi ruangan tertentu berdasarkan input kode ruangan */
+/* I.S. status_login TRUE/FALSE, user memasukkan kode ruangan seperti A1 atau C3 */
+/* F.S. Jika TRUE, tampilkan dokter dan daftar pasien pada ruangan tersebut
+        Jika FALSE, tampilkan peringatan login terlebih dahulu */
+void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_login)
 {
+    printf("Masukkan nomor ruangan (conth. A1): ");
     char kode[10] = "";
     scanf("%s", kode);
     if (*status_login == FALSE)
@@ -76,7 +92,7 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
         }
 
         printf("Pasien di dalam ruangan:\n");
-        if (r.jumlah_pasien == 0 || r.pasien.idxHead->infoint == 0)
+        if (r.pasien.size == 0 || r.pasien.idxHead->infoint == 0)
         {
             printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
         }
@@ -88,11 +104,11 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
             while (curr != NULL && curr->infoint != 0)
             {
                 int id = curr->infoint;
-                for (int j = 0; j < db.jumlah; j++)
+                for (int j = 0; j < db_pengguna.jumlah; j++)
                 {
-                    if (db.pengguna[j].id == id)
+                    if (db_pengguna.pengguna[j].id == id)
                     {
-                        printf("  %d. %s\n", nomor, db.pengguna[j].username);
+                        printf("  %d. %s\n", nomor, db_pengguna.pengguna[j].username);
                         break;
                     }
                 }
@@ -104,7 +120,12 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db, boolean *status_login)
     printf("------------------------------------------------------------\n");
 }
 
-void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Pengguna *current_user)
+/* Menampilkan seluruh antrian pasien di setiap ruangan */
+
+/* I.S. current_user memiliki role "manager" */
+/* F.S. Menampilkan isi dan antrian semua ruangan, termasuk nama dokter dan pasien yang berada di dalam/antri */
+/* Proses : Menampilkan data antrian pasien pada setiap ruangan yang ada */
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user)
 {
     if (strcmp(current_user->role, "manager") != 0)
     {
@@ -150,7 +171,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
 
                     // Pasien di dalam ruangan
                     printf("Pasien di dalam ruangan:\n");
-                    if (r.jumlah_pasien == 0)
+                    if (r.pasien.size == 0)
                     {
                         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
                     }
@@ -159,19 +180,19 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
 
                         Queue pasien_diruangan;
                         createQueue(&pasien_diruangan);
-                        copyQueue(&r.pasien, &pasien_diruangan);
+                        copyQueue(r.pasien, &pasien_diruangan);
                         int posisi = 1;
                         while (!isQueueEmpty(&pasien_diruangan))
                         {
                             int id_pasien = dequeue(&pasien_diruangan);
-                            int indeks_pasien = searchPasienById(&dp, id_pasien);
+                            int indeks_pasien = searchPasienById(&db_pasien, id_pasien);
                             if (indeks_pasien == IDX_UNDEFF)
                             {
                                 printf("%d. -\n", posisi);
                             }
                             else
                             {
-                                printf("%d. %s\n", posisi, dp.pasien[indeks_pasien].data->username);
+                                printf("%d. %s\n", posisi, db_pasien.pasien[indeks_pasien].data->username);
                             }
                             posisi++;
                         }
@@ -179,7 +200,7 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
 
                     // Antrian pasien
                     printf("Pasien di antrian:\n");
-                    if (r.jumlah_antrian == 0)
+                    if (r.antrian.size == 0)
                     {
                         printf("  Tidak ada pasien di antrian saat ini.\n");
                     }
@@ -187,19 +208,19 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
                     {
                         Queue pasien_diluar;
                         createQueue(&pasien_diluar);
-                        copyQueue(&r.antrian, &pasien_diluar);
+                        copyQueue(r.antrian, &pasien_diluar);
                         int posisi = 1;
                         while (!isQueueEmpty(&pasien_diluar))
                         {
                             int id_pasien = dequeue(&pasien_diluar);
-                            int indeks_pasien = searchPasienById(&dp, id_pasien);
+                            int indeks_pasien = searchPasienById(&db_pasien, id_pasien);
                             if (indeks_pasien == IDX_UNDEFF)
                             {
                                 printf("%d. -\n", posisi);
                             }
                             else
                             {
-                                printf("%d. %s\n", posisi, dp.pasien[indeks_pasien].data->username);
+                                printf("%d. %s\n", posisi, db_pasien.pasien[indeks_pasien].data->username);
                             }
                             posisi++;
                         }
@@ -210,4 +231,3 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db, DatabasePasien dp, Penggu
     }
     printf("------------------------------------------------------------\n");
 }
-

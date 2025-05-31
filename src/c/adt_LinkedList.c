@@ -1,3 +1,8 @@
+/* File     : adt_LinkedList.c */
+/* ADT LinkedListInt untuk menyimpan bilangan bulat (int) secara dinamis */
+/* Representasi menggunakan pointer (linked list satu arah) */
+/* Menyediakan operasi dasar seperti insert, delete, get, set, dan free */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -5,6 +10,10 @@
 #include "boolean.h"
 #include "function.h"
 
+/* ********** Konstruktor ********** */
+
+/* I.S. sembarang */
+/* F.S. Terbentuk node baru dengan info = info dan next = NULL */
 void createLinkedListInt(LinkedListInt **L, int info)
 {
     *L = (LinkedListInt *)malloc(sizeof(LinkedListInt));
@@ -12,22 +21,17 @@ void createLinkedListInt(LinkedListInt **L, int info)
     (*L)->next = NULL;
 }
 
+/* ********** Predikat ********** */
+
+/* Mengembalikan true jika L kosong (NULL) */
 boolean isLinkedListIntEmpty(LinkedListInt *L)
 {
     return L == NULL;
 }
 
-void freeLinkedListInt(LinkedListInt *L)
-{
-    LinkedListInt *temp;
-    while (L != NULL)
-    {
-        temp = L;
-        L = L->next;
-        free(temp);
-    }
-}
-
+/* ********** Operasi Search ********** */
+/* Mengembalikan indeks pertama dari elemen bernilai value */
+/* Jika tidak ditemukan, mengembalikan -1 */
 int indexofLinkedListInt(LinkedListInt *L, int value)
 {
     int idx = 0;
@@ -42,10 +46,13 @@ int indexofLinkedListInt(LinkedListInt *L, int value)
     }
     else
     {
-        return -1;
+        return IDX_UNDEFF;
     }
 }
 
+/* ********** Operasi Akses ********** */
+
+/* Mengembalikan panjang linked list */
 int lengthLinkedListInt(LinkedListInt *L)
 {
     int length = 0;
@@ -57,6 +64,8 @@ int lengthLinkedListInt(LinkedListInt *L)
     return length;
 }
 
+/* Mengembalikan nilai elemen pada indeks idx */
+/* Jika tidak ada elemen, mengembalikan 0 */
 int getElementAtLinkedListInt(LinkedListInt *L, int idx)
 {
     while (L != NULL && idx--)
@@ -73,6 +82,7 @@ int getElementAtLinkedListInt(LinkedListInt *L, int idx)
     }
 }
 
+/* Mengubah nilai elemen pada indeks idx menjadi value */
 void setElementAtLinkedListInt(LinkedListInt *L, int idx, int value)
 {
     while (L != NULL && idx--)
@@ -85,6 +95,9 @@ void setElementAtLinkedListInt(LinkedListInt *L, int idx, int value)
     }
 }
 
+/* ********** Operasi Insert ********** */
+
+/* Menambahkan elemen di awal linked list */
 void insertFirstLinkedListInt(LinkedListInt **L, int value)
 {
     LinkedListInt *newNode;
@@ -93,6 +106,7 @@ void insertFirstLinkedListInt(LinkedListInt **L, int value)
     *L = newNode;
 }
 
+/* Menambahkan elemen di akhir linked list */
 void insertLastLinkedListInt(LinkedListInt **L, int value)
 {
     LinkedListInt *newNode;
@@ -112,6 +126,8 @@ void insertLastLinkedListInt(LinkedListInt **L, int value)
     }
 }
 
+/* Menambahkan elemen di indeks tertentu jika valid */
+/* Jika idx = 0, sama seperti insertFirst */
 void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
 {
     if (idx == 0)
@@ -135,6 +151,9 @@ void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
     }
 }
 
+/* ********** Operasi Delete ********** */
+
+/* Menghapus elemen pertama dan mengembalikannya melalui *value */
 void deleteFirstLinkedListInt(LinkedListInt **L, int *value)
 {
     if (!isLinkedListIntEmpty(*L))
@@ -146,6 +165,7 @@ void deleteFirstLinkedListInt(LinkedListInt **L, int *value)
     }
 }
 
+/* Menghapus elemen terakhir dan mengembalikannya melalui *value */
 void deleteLastLinkedListInt(LinkedListInt **L, int *value)
 {
     if (!isLinkedListIntEmpty(*L))
@@ -169,6 +189,8 @@ void deleteLastLinkedListInt(LinkedListInt **L, int *value)
         }
     }
 }
+
+/* Menghapus elemen pada indeks idx dan mengembalikannya melalui *value */
 void deleteAtLinkedListInt(LinkedListInt **L, int idx, int *value)
 {
     if (L == NULL || *L == NULL)
@@ -203,5 +225,20 @@ void deleteAtLinkedListInt(LinkedListInt **L, int idx, int *value)
         }
         temp->next = toDelete->next;
         free(toDelete);
+    }
+}
+
+/* ********** Destruktor ********** */
+
+/* I.S. L mungkin kosong atau terisi */
+/* F.S. Semua node di L dibebaskan dari memori */
+void freeLinkedListInt(LinkedListInt *L)
+{
+    LinkedListInt *temp;
+    while (L != NULL)
+    {
+        temp = L;
+        L = L->next;
+        free(temp);
     }
 }
