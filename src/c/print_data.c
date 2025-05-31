@@ -127,9 +127,9 @@ void sortDokter(Dokter arr[], int n, int mode, int ascending)
             else if (mode == 2)
                 hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
             else if (mode == 3) // aura
-                hasil = arr[j + 1].aura - arr[j].aura;
+                hasil = arr[j].aura - arr[j + 1].aura;
             else //biaya
-                hasil = arr[j + 1].biaya - arr[j].biaya;
+                hasil = arr[j].biaya - arr[j + 1].biaya;
             if ((ascending && hasil > 0) || (!ascending && hasil < 0))
                 swapDokter(&arr[j], &arr[j + 1]);
         }
