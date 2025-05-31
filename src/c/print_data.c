@@ -126,9 +126,10 @@ void sortDokter(Dokter arr[], int n, int mode, int ascending)
                 hasil = arr[j].data->id - arr[j + 1].data->id;
             else if (mode == 2)
                 hasil = bandingkanNama(arr[j].data->username, arr[j + 1].data->username);
-            else // aura
+            else if (mode == 3) // aura
                 hasil = arr[j + 1].aura - arr[j].aura;
-
+            else //biaya
+                hasil = arr[j + 1].biaya - arr[j].biaya;
             if ((ascending && hasil > 0) || (!ascending && hasil < 0))
                 swapDokter(&arr[j], &arr[j + 1]);
         }
@@ -151,9 +152,13 @@ void deskripsiSort(int mode, int order, const char *tipe)
     {
         printf("nama terurut ");
     }
-    else
+    else if (mode == 3)
     {
         printf("aura terurut ");
+    }
+    else
+    {
+        printf("biaya terurut ");
     }
 
     if (order == 1)

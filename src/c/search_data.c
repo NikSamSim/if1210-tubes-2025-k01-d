@@ -598,11 +598,11 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
         if (indexData != -1)
         {
             printf("Menampilkan Dokter dengan nomor ID %d...\n", ID);
-            printf("+-----+----------------+----------------------+\n");
-            printf("| ID  | Nama           | Penyakit             |\n");
-            printf("+-----+----------------+----------------------+\n");
-            printf("| %-3d | %-14s | %-20s |\n", db_penggunaDummy.dokter[indexData].data->id, db_penggunaDummy.dokter[indexData].data->username, "-");
-            printf("+-----+----------------+----------------------+\n");
+            printf("+-----+----------------+-----------------+\n");
+            printf("| ID  | Nama           | Aura   | Biaya  |\n");
+            printf("+-----+----------------+-----------------+\n");
+            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_penggunaDummy.dokter[indexData].data->id, db_penggunaDummy.dokter[indexData].data->username, db_dokter->dokter[indexData].aura, db_dokter->dokter[indexData].biaya);
+            printf("+-----+----------------+-----------------+\n");
         }
         else
         {
@@ -622,11 +622,11 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
             if (indexCari != IDX_UNDEFF)
             {
                 printf("Menampilkan Dokter dengan nama %s... \n", nama);
-                printf("+-----+----------------+----------------------+\n");
-                printf("| ID  | Nama           | Penyakit             |\n");
-                printf("+-----+----------------+----------------------+\n");
-                printf("| %-3d | %-14s | %-20s |\n", db_dokter->dokter[indexCari].data->id, db_dokter->dokter[indexCari].data->username, "-");
-                printf("+-----+----------------+----------------------+\n");
+                printf("+-----+----------------+-----------------+\n");
+                printf("| ID  | Nama           | Aura   | Biaya  |\n");
+                printf("+-----+----------------+-----------------+\n");
+                printf("| %-3d | %-14s | %-6d | %-6d |\n", db_dokter->dokter[indexCari].data->id, db_dokter->dokter[indexCari].data->username, db_dokter->dokter[indexCari].aura, db_dokter->dokter[indexCari].biaya);
+                printf("+-----+----------------+-----------------+\n");
             }
             else
             {
