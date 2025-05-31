@@ -21,6 +21,24 @@
 
 typedef int adb_dokterress;
 
+/* ********** Definisi ADT Pengguna ********** */
+typedef struct
+{
+    int id;
+    char username[50];
+    char password[50];
+    char role[10];
+    int banarich;
+} Pengguna;
+
+/* ********** Definisi ADT DatabasePengguna ********** */
+typedef struct
+{
+    Pengguna *pengguna;
+    int jumlah;
+    int kapasitas;
+} DatabasePengguna;
+
 /* ********** Definisi ADT Obat ********** */
 typedef struct
 {
@@ -35,6 +53,14 @@ typedef struct
     int jumlah;
     int kapasitas;
 } ListObat;
+
+/* ********** Definisi ADT DatabaseObat ********** */
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} DatabaseObat;
 
 /* ********** Definisi ADT Linked List ********** */
 typedef struct LinkedListInt
@@ -57,31 +83,6 @@ typedef struct
     Obat *data[MAX_STACK];
     int idx_top;
 } Stack;
-
-/* ********** Definisi ADT Pengguna ********** */
-typedef struct
-{
-    int id;
-    char username[50];
-    char password[50];
-    char role[10];
-    int banarich;
-} Pengguna;
-
-/* ********** Definisi ADT DatabasePengguna ********** */
-typedef struct
-{
-    Pengguna *pengguna;
-    int jumlah;
-    int kapasitas;
-} DatabasePengguna;
-
-typedef struct
-{
-    Obat *data;
-    int jumlah;
-    int kapasitas;
-} DatabaseObat;
 
 /* ********** Definisi ADT Penyakit ********** */
 typedef struct

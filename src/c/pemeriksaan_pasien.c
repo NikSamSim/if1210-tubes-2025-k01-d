@@ -200,8 +200,9 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 
         // Menangani proses pembayaran
         current_user->banarich -= ruangan->dokter->biaya;
-        ruangan->dokter->data->banarich += ruangan->dokter->biaya * 0.2;
-        manager->data.banarich += ruangan->dokter->biaya * 0.8;
+        int biaya_rs = ruangan->dokter->biaya * 0.2;
+        ruangan->dokter->data->banarich += (ruangan->dokter->biaya - biaya_rs);
+        manager->data.banarich += biaya_rs;
 
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
