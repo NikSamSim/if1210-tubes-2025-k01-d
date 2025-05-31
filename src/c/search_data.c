@@ -617,20 +617,18 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
         scanf("%s", nama);
 
         int indexCari = searchDokterByUsername(db_dokter, nama);
-        for (int i = 0; i < db_dokter->jumlah; i++)
-
-            if (indexCari != IDX_UNDEFF)
-            {
-                printf("Menampilkan Dokter dengan nama %s... \n", nama);
-                printf("+-----+----------------+-----------------+\n");
-                printf("| ID  | Nama           | Aura   | Biaya  |\n");
-                printf("+-----+----------------+-----------------+\n");
-                printf("| %-3d | %-14s | %-6d | %-6d |\n", db_dokter->dokter[indexCari].data->id, db_dokter->dokter[indexCari].data->username, db_dokter->dokter[indexCari].aura, db_dokter->dokter[indexCari].biaya);
-                printf("+-----+----------------+-----------------+\n");
-            }
-            else
-            {
-                printf("Tidak ditemukan Dokter dengan nama %s\n", nama);
-            }
+        if (indexCari != IDX_UNDEFF)
+        {
+            printf("Menampilkan Dokter dengan nama %s... \n", nama);
+            printf("+-----+----------------+-----------------+\n");
+            printf("| ID  | Nama           | Aura   | Biaya  |\n");
+            printf("+-----+----------------+-----------------+\n");
+            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_dokter->dokter[indexCari].data->id, db_dokter->dokter[indexCari].data->username, db_dokter->dokter[indexCari].aura, db_dokter->dokter[indexCari].biaya);
+            printf("+-----+----------------+-----------------+\n");
+        }
+        else
+        {
+            printf("Tidak ditemukan Dokter dengan nama %s\n", nama);
+        }
     }
 }
