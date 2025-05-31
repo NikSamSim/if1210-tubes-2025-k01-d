@@ -7,6 +7,7 @@
 #include <dirent.h>
 #include "adt.h"
 #include "function.h"
+#include "boolean.h"
 
 int doesFolderExist(const char *nama_folder)
 {
