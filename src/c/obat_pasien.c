@@ -180,17 +180,17 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
         printf("%d. %s\n", i + 1, inventory->data[i].nama);
     }
 
-    printf("Pilih obat untuk diminum: ");
     int x;
-    scanf("%d", &x);
-    x--;
-
-    if (x < 0 || x > inventory->jumlah - 1)
+    do
     {
-        printf("Masukan tidak valid!\n");
-        clearInputBuffer();
-        return;
-    }
+        printf("Pilih obat untuk diminum: ");
+        scanf("%d", &x);
+        if (x < 0 || x > inventory->jumlah - 1){
+            printf("Pilihan nomor tidak tersedia!\n");
+            clearInputBuffer();
+        }
+    } while (x < 0 || x > inventory->jumlah - 1);
+    x--;
 
     // Jika pilihan obat benar
     if (x >= 0 && x < inventory->jumlah)
@@ -227,10 +227,6 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
             printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
         }
         clearInputBuffer();
-    }
-    else
-    {
-        printf("Pilihan nomor tidak tersedia!\n");
     }
 }
 
