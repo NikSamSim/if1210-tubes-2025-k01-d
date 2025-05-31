@@ -92,7 +92,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
         char temp[MAX_CAPACITY];
         Pasien pas;
         int is_pasien = 0;
-        int temp_aura;
+        int temp_aura = 0;
 
         for (int k = 0;; k++)
         {
