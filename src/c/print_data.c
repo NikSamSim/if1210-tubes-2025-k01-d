@@ -175,7 +175,11 @@ void deskripsiSort(int mode, int order, const char *tipe)
 /*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
 void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
+
     int mode;
     int order;
     int i;
@@ -244,7 +248,10 @@ void lihatUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Penggun
 /* Proses : Menampilkan data pasien yang ada di database */
 void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     int mode;
     int order;
@@ -307,7 +314,10 @@ void lihatPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengg
 /* Proses : Menampilkan data dokter yang ada di database */
 void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     int mode;
     int order;

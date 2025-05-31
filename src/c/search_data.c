@@ -259,9 +259,12 @@ void sortingDatabasePasien(DatabasePasien *db_pengguna)
 /* F.S. Menampilkan data pengguna yang ditemukan sesuai kriteria pencarian */
 /* Proses : Menerima input kriteria pencarian dan menampilkan hasil pencarian pengguna */
 /* Mencari pengguna berdasarkan ID atau Nama */
-void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *currentUser, boolean *status_login)
+void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(currentUser, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     int basis_pencarian;
     printf("Cari berdasarkan?\n");
@@ -373,7 +376,10 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
 /* Mencari pasien berdasarkan ID, Nama, atau Penyakit */
 void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     int basis_pencarian;
     printf("Cari berdasarkan?\n");
@@ -554,9 +560,12 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
 /* F.S. Menampilkan data dokter yang ditemukan sesuai kriteria pencarian */
 /* Proses : Menerima input kriteria pencarian dan menampilkan hasil pencarian dokter */
 /* Mencari dokter berdasarkan ID atau Nama */
-void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login)
+void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(currentUser, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     int basis_pencarian;
     printf("Cari berdasarkan?\n");

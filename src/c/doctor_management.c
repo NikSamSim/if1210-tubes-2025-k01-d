@@ -21,7 +21,11 @@
 /* Proses : Menambahkan dokter baru ke database pengguna dan database dokter */
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
+
     char username[MAX_CAPACITY];
     char password[MAX_CAPACITY];
     printf("Username: ");
@@ -97,7 +101,10 @@ boolean isRuanganDitempatiDokterLain(Denah *d, int row, int col, const char *use
 /* Proses : Menugaskan dokter ke ruangan tertentu dalam denah rumah sakit */
 void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     char username[MAX_CAPACITY];
     char ruanganStr[10];

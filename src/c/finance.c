@@ -51,14 +51,20 @@ void lihatDompet(Pengguna *current_user, boolean *status_login)
 
 void lihatFinansial(Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "manager");
+    if (!validasiAkses(current_user, status_login, "manager"))
+    {
+        return;
+    }
 
     printf("Banarich milik rumah sakit saat ini adalah %d Banarich.\n", current_user->banarich);
 }
 
 void gachaGaming(Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int r = randomNumber(5, 20);
     current_user->banarich += r;

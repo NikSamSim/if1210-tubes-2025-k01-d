@@ -13,7 +13,10 @@ Proses : Menampilkan posisi pasien pada antrian check-up dokter yang sedang berj
 */
 void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int indeks_pasien = searchPasienById(&db_pengguna_pasien, current_user->id);
     if (indeks_pasien == IDX_UNDEFF)
@@ -58,7 +61,10 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *cu
    Proses : Memindahkan pasien ke posisi depan antrian luar ruangan dokter. */
 void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int idx = searchPasienByUsername(db_pengguna_pasien, current_user->username);
 
@@ -111,7 +117,10 @@ void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Databa
    Proses : Membatalkan pendaftaran pasien dalam antrian luar ruangan dokter. */
 void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int idx = searchPasienByUsername(db_pengguna_pasien, current_user->username);
 

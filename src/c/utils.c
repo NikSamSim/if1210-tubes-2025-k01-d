@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "function.h"
+#include "boolean.h"
 #include "adt.h"
 
 /* Membersihkan input buffer dari karakter '\n' atau EOF */
@@ -21,19 +22,21 @@ void clearInputBuffer()
 /* I.S. current_user sudah terdefinisi, status_login dan role diberikan */
 /* F.S. Jika belum login atau role tidak cocok, menampilkan pesan dan mengembalikan kontrol */
 /* Proses: Membandingkan status login dan role dengan yang diharapkan */
-void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
+int validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
 {
     if (!status_login)
     {
         printf("Anda belum login!\n");
-        return;
+        return FALSE;
     }
 
     if (strcmp(current_user->role, role) != 0)
     {
         printf("Anda tidak memiliki akses ke fitur ini!\n");
-        return;
+        return FALSE;
     }
+
+    return TRUE;
 }
 
 /* Parsing field CSV dari file dengan delimiter tertentu */

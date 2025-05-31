@@ -28,7 +28,10 @@
 /* Proses : Dokter memberikan obat kepada pasien berdasarkan penyakit yang telah didiagnosis */
 void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, MapObatPenyakit *m, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "dokter");
+    if (!validasiAkses(current_user, status_login, "dokter"))
+    {
+        return;
+    }
 
     int indeks_dokter = searchDokterById(db_dokter, current_user->id);
 
@@ -136,7 +139,10 @@ void printNyawa(int nyawa)
  * */
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_pengguna, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int idx = searchPasienByUsername(db_pasien, current_user->username);
 
@@ -237,7 +243,10 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
  *          serta menambah nyawa pasien jika masih kurang dari maksimum (3). */
 void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int idx = searchPasienByUsername(db_pasien, current_user->username);
 
@@ -282,7 +291,10 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
  *          pasien keluar dari antrian dan dapat pulang. Jika belum sembuh, diberikan informasi obat yang harus diminum. */
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int indeks_pasien = searchPasienByUsername(db_pasien, current_user->username);
     if (indeks_pasien == IDX_UNDEFF)

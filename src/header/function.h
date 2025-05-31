@@ -23,7 +23,7 @@ void fiturManager();
 
 /***** UTILS *****/
 void clearInputBuffer();
-void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
+int validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);

@@ -22,7 +22,10 @@
 /* Proses : Mendaftarkan pasien (yang sedang login) ke dalam antrian check-up sesuai ruangan dokter pada denah */
 void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, Manager *manager, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "pasien");
+    if (!validasiAkses(current_user, status_login, "pasien"))
+    {
+        return;
+    }
 
     int idx_pasien = searchPasienByUsername(db_pasien, current_user->username);
 
@@ -247,7 +250,10 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 /* Proses : Dokter memanggil pasien dari antrian dan menentukan diagnosis berdasarkan gejala pasien */
 void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penggunaP, Pengguna *current_user, boolean *status_login)
 {
-    validasiAkses(current_user, status_login, "dokter");
+    if (!validasiAkses(current_user, status_login, "dokter"))
+    {
+        return;
+    }
 
     int indeks_dokter = searchDokterById(db_dokter, current_user->id);
 
