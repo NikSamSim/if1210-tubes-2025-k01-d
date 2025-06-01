@@ -9,6 +9,8 @@
 #include "function.h"
 #include "boolean.h"
 
+/* Mengecek apakah folder dengan nama `nama_folder` ada di direktori saat ini */
+/* Mengembalikan 1 jika folder ada, 0 jika tidak */
 int doesFolderExist(const char *nama_folder)
 {
     DIR *dir = opendir(nama_folder);
@@ -20,6 +22,9 @@ int doesFolderExist(const char *nama_folder)
     return 0;
 }
 
+/* Membuat folder baru dengan nama `nama_folder` jika belum ada */
+/* I.S. Folder dengan nama `nama_folder` mungkin belum ada */
+/* F.S. Folder dengan nama `nama_folder` dibuat di direktori saat ini */
 void makeFolder(const char *nama_folder)
 {
     char perintah[MAX_CAPACITY];
@@ -27,6 +32,9 @@ void makeFolder(const char *nama_folder)
     system(perintah);
 }
 
+/* Membaca semua data dari folder `nama_folder_buka` dan memuatnya ke struktur data program */
+/* I.S. Struktur data mungkin kosong */
+/* F.S. Semua data dari file dimuat ke dalam Denah, database pengguna, pasien, dokter, obat, penyakit, map obat-penyakit, dan manager */
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager)
 {
     if (!doesFolderExist(nama_folder_buka))
@@ -42,6 +50,9 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, 
     loadConfig(nama_folder_buka, d, db_dokter, db_pengguna, db_pasien, dob, m, db_penyakit);
 }
 
+/* Menyimpan seluruh data dari program ke dalam folder hasil penyimpanan */
+/* I.S. Struktur data terisi oleh data program */
+/* F.S. Data disimpan ke file-file sesuai format dalam folder tertentu */
 void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager)
 {
     char nama_folder_tutup[MAX_CAPACITY];
@@ -504,9 +515,9 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna)
     fclose(file);
 }
 
+/* Menulis seluruh isi DatabasePenyakit ke dalam file eksternal .csv */
 /* I.S. DatabasePenyakit terdefinisi dan berisi data penyakit */
 /* F.S. File .csv berisi representasi data dari DatabasePenyakit tersimpan */
-/* Proses: Menulis seluruh isi DatabasePenyakit ke dalam file eksternal .csv */
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 {
     char filename[100];
@@ -561,11 +572,11 @@ void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
     fclose(fp);
 }
 
-/* ************ Pemrosesan File obat_penyakit.csv ************ */
+/* ************ Pemrosesan file obat_penyakit.csv ************ */
 
+/* Membaca file eksternal .csv dan menghubungkan obat dengan penyakit sesuai file */
 /* I.S. file .csv berisi data relasi obat-penyakit tersedia dan valid */
 /* F.S. Relasi antara penyakit dan obat dalam DatabasePenyakit terisi */
-/* Proses: Membaca file eksternal .csv dan menghubungkan obat dengan penyakit sesuai file */
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP)
 {
     char filename[100];
@@ -652,9 +663,9 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
     fclose(fp);
 }
 
+/* Menulis semua relasi penyakit-obat dari DatabasePenyakit ke dalam file eksternal */
 /* I.S. DatabasePenyakit berisi relasi antara obat dan penyakit */
 /* F.S. File .csv berisi representasi relasi tersebut tersimpan */
-/* Proses: Menulis semua relasi penyakit-obat dari DatabasePenyakit ke dalam file eksternal */
 void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup)
 {
     char filename[100];
@@ -698,9 +709,9 @@ int ambilAngka(const char *str, int *index)
     return result;
 }
 
+/* Membaca file config.txt dan mengisi struktur Denah berdasarkan isi file */
 /* I.S. file config.txt tersedia dan berisi konfigurasi denah rumah sakit */
 /* F.S. Denah terisi sesuai dengan informasi dari file */
-/* Proses: Membaca file config.txt dan mengisi struktur Denah berdasarkan isi file */
 void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, DatabasePengguna *dbUser, DatabasePasien *dbPasien, DatabaseObat *dbObat, MapObatPenyakit *m, DatabasePenyakit *dpy)
 {
     char config_file_name[150];
@@ -922,9 +933,9 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
     fclose(fp);
 }
 
+/* Menulis informasi dari Denah ke dalam file config.txt */
 /* I.S. Struktur Denah terdefinisi dan berisi informasi konfigurasi */
 /* F.S. File config.txt berisi representasi konfigurasi dari Denah */
-/* Proses: Menulis informasi dari Denah ke dalam file config.txt */
 void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
 {
     char filename[100];
@@ -950,23 +961,28 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 {
                     fprintf(fp, "0");
                 }
-                else if (isQueueEmpty(&d->grid[i][j].pasien))
-                {
-                    fprintf(fp, "0 ");
-                }
                 else
                 {
-                    if (!isQueueEmpty(&d->grid[i][j].pasien))
+                    if (isQueueEmpty(&d->grid[i][j].pasien))
                     {
-                        for (int k = 0; k < d->grid[i][j].pasien.size; k++)
+                        fprintf(fp, "0 ");
+                    }
+                    else
+                    {
+                        while (!isQueueEmpty(&d->grid[i][j].pasien))
                         {
                             int id_pasien = dequeue(&d->grid[i][j].pasien);
                             fprintf(fp, "%d ", id_pasien);
                         }
                     }
-                    if (!isQueueEmpty(&d->grid[i][j].antrian))
+
+                    if (isQueueEmpty(&d->grid[i][j].antrian))
                     {
-                        for (int k = 0; k < d->grid[i][j].antrian.size; k++)
+                        fprintf(fp, "0 ");
+                    }
+                    else
+                    {
+                        while (!isQueueEmpty(&d->grid[i][j].antrian))
                         {
                             int id_pasien = dequeue(&d->grid[i][j].antrian);
                             fprintf(fp, "%d ", id_pasien);

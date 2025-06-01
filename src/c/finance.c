@@ -94,6 +94,11 @@ void gachaGaming(Pengguna *current_user, boolean *status_login)
     printf("Mesin Gacha X 2.0 Alpha mengeluarkan %d Banarich.\n", r);
 }
 
+/* Helper
+ * I.S. : Pasien telah menyelesaikan checkup dengan seorang dokter, dan data pengguna, dokter, serta manager tersedia.
+ * F.S. : Saldo banarich pasien berkurang sesuai biaya checkup, lalu dibagi ke saldo dokter (80%) dan manager (20%).
+ * Proses : Melakukan transaksi pembayaran checkup dari pasien kepada dokter dan manager sesuai pembagian yang telah ditentukan.
+ */
 void pembayaranCheckup(DatabasePengguna *db_pengguna, Dokter *dokter, Manager *manager, Pengguna *current_user, int indeks_dokter_dbpengguna)
 {
     current_user->banarich -= dokter->biaya;

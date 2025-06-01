@@ -212,7 +212,6 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "EXIT") == 0)
         {
             keluarProgram(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &db_penggunaOP, &manager, &status_login);
-            printf("\nTekan ENTER untuk melanjutkan...");
             while (getchar() != '\n')
                 ;
             break;
