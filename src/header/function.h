@@ -10,7 +10,7 @@
 
 /* *** ADT Dokter *** */
 void createDatabaseDokter(DatabaseDokter *db_dokter);
-void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura);
+void addNewDokter(DatabaseDokter *db_dokter, Pengguna *p, int aura);
 int ruanganDokter(DatabaseDokter *db_dokter, int i);
 char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i);
 int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username);
@@ -142,8 +142,8 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup);
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP);
 void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup);
-void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok, DatabasePengguna *db_penggunaUser, DatabasePasien *db_penggunaPasien, DatabaseObat *db_penggunaObat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
-void saveConfig(Denah *d, DatabasePasien *db_penggunaPasien, char *nama_folder_tutup);
+void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok, DatabasePengguna *db_penggunaUser, DatabasePasien *db_penyakitasien, DatabaseObat *db_penggunaObat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
+void saveConfig(Denah *d, DatabasePasien *db_penyakitasien, char *nama_folder_tutup);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);
 void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager);
 
@@ -153,7 +153,7 @@ int randomNumber(int batas_bawah, int batas_atas);
 void lihatDompet(Pengguna *current_user, boolean *status_login);
 void lihatFinansial(Pengguna *current_user, Manager *manager, boolean *status_login);
 void gachaGaming(Pengguna *current_user, boolean *status_login);
-void pembayaranCheckup(DatabasePengguna *db_pengguna, Dokter *dokter, Manager *manager, Pengguna *current_user, int indeks_dokter_dbpengguna);
+void pembayaranCheckup(Dokter *dokter, Manager *manager, Pengguna *current_user);
 
 /* *** Modul Interface *** */
 void clearScreen();
@@ -180,8 +180,8 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Pemeriksaan Pasien *** */
-void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, Manager *manager, boolean *status_login);
-void diagnosisPasien(Denah *denahRumahSakit, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penggunaP, Pengguna *current_user, boolean *status_login);
+void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, Manager *manager, boolean *status_login);
+void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul User Management *** */
 void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Pengguna *current_user);

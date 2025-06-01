@@ -20,7 +20,7 @@
    - Jika pasien sudah terdaftar: tidak terjadi perubahan, hanya menampilkan pesan
 */
 /* Proses : Mendaftarkan pasien (yang sedang login) ke dalam antrian check-up sesuai ruangan dokter pada denah */
-void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, Manager *manager, boolean *status_login)
+void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, Manager *manager, boolean *status_login)
 {
     if (!validasiAkses(current_user, status_login, "pasien"))
     {
@@ -200,8 +200,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         pasien->status_checkup = 1;
 
         // Menangani proses pembayaran
-        int indeks_dokter_dbpengguna = searchUserByUsername(db_pengguna, ruangan->dokter->data->username);
-        pembayaranCheckup(db_pengguna, ruangan->dokter, manager, current_user, indeks_dokter_dbpengguna);
+        pembayaranCheckup(ruangan->dokter, manager, current_user);
 
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
@@ -218,8 +217,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         pasien->status_checkup = 1;
 
         // Menangani proses pembayaran
-        int indeks_dokter_dbpengguna = searchUserByUsername(db_pengguna, ruangan->dokter->data->username);
-        pembayaranCheckup(db_pengguna, ruangan->dokter, manager, current_user, indeks_dokter_dbpengguna);
+        pembayaranCheckup(ruangan->dokter, manager, current_user);
 
         int posisi_total = ruangan->pasien.size + ruangan->antrian.size;
         printf("\nPendaftaran check-up berhasil!\n");
@@ -244,7 +242,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
    - Jika antrian kosong: tidak ada perubahan, hanya menampilkan pesan
 */
 /* Proses : Dokter memanggil pasien dari antrian dan menentukan diagnosis berdasarkan gejala pasien */
-void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penggunaP, Pengguna *current_user, boolean *status_login)
+void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, Pengguna *current_user, boolean *status_login)
 {
     if (!validasiAkses(current_user, status_login, "dokter"))
     {
@@ -305,9 +303,9 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
     printf("--------------------------------------------------\n");
 
     boolean terdiagnosis = FALSE;
-    for (int i = 0; i < db_penggunaP->jumlah; i++)
+    for (int i = 0; i < db_penyakit->jumlah; i++)
     {
-        Penyakit penyakit = db_penggunaP->data[i];
+        Penyakit penyakit = db_penyakit->data[i];
         boolean kondisi_cocok = TRUE;
 
         if (!(pasien->suhu_tubuh >= penyakit.suhu_tubuh_min && pasien->suhu_tubuh <= penyakit.suhu_tubuh_max))

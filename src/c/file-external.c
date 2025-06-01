@@ -134,7 +134,8 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
                         {
                             memset(&pas, 0, sizeof(Pasien));
                             pas.data = malloc(sizeof(Pengguna));
-                            *(pas.data) = p;
+                            pas.data = &db_pengguna->pengguna[count_user];
+                            ;
                             is_pasien = 1;
 
                             createListObat(&pas.inventory);
@@ -201,7 +202,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
-            addNewDokter(db_dokter, p, temp_aura);
+            addNewDokter(db_dokter, &db_pengguna->pengguna[count_user], temp_aura);
         }
         else if (strcmp(p.role, "manager") == 0)
         {

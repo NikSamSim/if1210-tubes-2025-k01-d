@@ -99,10 +99,9 @@ void gachaGaming(Pengguna *current_user, boolean *status_login)
  * F.S. : Saldo banarich pasien berkurang sesuai biaya checkup, lalu dibagi ke saldo dokter (80%) dan manager (20%).
  * Proses : Melakukan transaksi pembayaran checkup dari pasien kepada dokter dan manager sesuai pembagian yang telah ditentukan.
  */
-void pembayaranCheckup(DatabasePengguna *db_pengguna, Dokter *dokter, Manager *manager, Pengguna *current_user, int indeks_dokter_dbpengguna)
+void pembayaranCheckup(Dokter *dokter, Manager *manager, Pengguna *current_user)
 {
     current_user->banarich -= dokter->biaya;
     dokter->data->banarich += dokter->biaya * 0.8;
-    db_pengguna->pengguna[indeks_dokter_dbpengguna].banarich += dokter->biaya * 0.8;
     manager->data->banarich += dokter->biaya * 0.2;
 }

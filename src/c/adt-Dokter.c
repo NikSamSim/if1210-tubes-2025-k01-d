@@ -51,7 +51,7 @@ char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i)
 /* Menambahkan dokter baru ke database berdasarkan data Pengguna */
 /* I.S. db_dokter terdefinisi */
 /* F.S. Dokter baru ditambahkan ke database. Jika kapasitas penuh, diperbesar secara dinamis */
-void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura)
+void addNewDokter(DatabaseDokter *db_dokter, Pengguna *p, int aura)
 {
     if (db_dokter->jumlah >= db_dokter->kapasitas)
     {
@@ -72,7 +72,7 @@ void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura)
         fprintf(stderr, "Gagal malloc untuk dokter_baru.data\n");
         exit(EXIT_FAILURE);
     }
-    *(dokter_baru.data) = p;
+    dokter_baru.data = p;
     dokter_baru.ruang = -1;
     dokter_baru.aura = aura;
     dokter_baru.biaya = randomNumber(20, 50);

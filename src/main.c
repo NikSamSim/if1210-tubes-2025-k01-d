@@ -185,7 +185,7 @@ int main(int argc, char *argv[])
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
         {
-            daftarCheckup(&d, &db_pengguna, &db_pasien, &db_dokter, &current_user, &manager, &status_login);
+            daftarCheckup(&d, &db_pasien, &db_dokter, &current_user, &manager, &status_login);
         }
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)

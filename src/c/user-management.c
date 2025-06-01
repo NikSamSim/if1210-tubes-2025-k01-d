@@ -219,7 +219,7 @@ void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengg
 /* Mengembalikan 1 jika terdapat data manager, 0 jika tidak */
 int hitungManager(Manager *manager)
 {
-    return (strlen(manager->data.username) > 0) ? 1 : 0;
+    return (strlen(manager->data->username) > 0) ? 1 : 0;
 }
 
 /* Helper */

@@ -49,7 +49,8 @@ void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Peng
         strcpy(p.role, "dokter");
         addNewUser(db_pengguna, p);
 
-        addNewDokter(db_dokter, p, 0);
+        int idx_new_doctor = db_pengguna->jumlah - 1;
+        addNewDokter(db_dokter, &db_pengguna->pengguna[idx_new_doctor], 0);
         printf("\nDokter %s berhasil ditambahkan!\n", username);
         clearInputBuffer();
     }
