@@ -45,6 +45,7 @@ void freeListObat(ListObat *l);
 
 /* *** ADT MapObatPenyakit *** */
 void createMapObatPenyakit(MapObatPenyakit *map);
+void freeMapObatPenyakit(MapObatPenyakit *m);
 
 /* *** ADT Obat *** */
 void createDatabaseObat(DatabaseObat *db_pengguna);
@@ -132,7 +133,7 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
 void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Exit *** */
-void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager, boolean *status);
+void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager, boolean *status);
 
 /* *** Modul File External *** */
 void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager);
@@ -141,12 +142,12 @@ void loadObat(const char *folder_name, DatabaseObat *db_pengguna);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup);
-void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *db_penggunaOP);
-void saveObatPenyakit(MapObatPenyakit *db_penggunaOP, const char *nama_folder_tutup);
+void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *map_obat_penyakit);
+void saveObatPenyakit(MapObatPenyakit *map_obat_penyakit, const char *nama_folder_tutup);
 void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok, DatabasePengguna *db_penggunaUser, DatabasePasien *db_penyakitasien, DatabaseObat *db_penggunaObat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
 void saveConfig(Denah *d, DatabasePasien *db_penyakitasien, char *nama_folder_tutup);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);
-void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager);
+void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager);
 
 /* *** Modul Finance *** */
 unsigned int nextRandom();

@@ -68,17 +68,17 @@ int sizeQueue(Queue *q)
 /* Menambahkan elemen id ke bagian belakang queue */
 void enqueue(Queue *q, int id)
 {
-    LinkedListInt *newNode;
-    createLinkedListInt(&newNode, id);
+    LinkedListInt *new_node;
+    createLinkedListInt(&new_node, id);
     if (isQueueEmpty(q))
     {
-        q->idx_head = newNode;
-        q->idx_tail = newNode;
+        q->idx_head = new_node;
+        q->idx_tail = new_node;
     }
     else
     {
-        q->idx_tail->next = newNode;
-        q->idx_tail = newNode;
+        q->idx_tail->next = new_node;
+        q->idx_tail = new_node;
     }
     q->size++;
 }
@@ -132,19 +132,19 @@ void copyQueue(Queue q_in, Queue *q_out)
     LinkedListInt *curr = q_in.idx_head;
     while (curr != NULL)
     {
-        LinkedListInt *newNode = (LinkedListInt *)malloc(sizeof(LinkedListInt));
-        newNode->infoint = curr->infoint;
-        newNode->next = NULL;
+        LinkedListInt *new_node = (LinkedListInt *)malloc(sizeof(LinkedListInt));
+        new_node->infoint = curr->infoint;
+        new_node->next = NULL;
 
         if (q_out->idx_tail == NULL)
         {
-            q_out->idx_head = newNode;
-            q_out->idx_tail = newNode;
+            q_out->idx_head = new_node;
+            q_out->idx_tail = new_node;
         }
         else
         {
-            q_out->idx_tail->next = newNode;
-            q_out->idx_tail = newNode;
+            q_out->idx_tail->next = new_node;
+            q_out->idx_tail = new_node;
         }
 
         q_out->size++;

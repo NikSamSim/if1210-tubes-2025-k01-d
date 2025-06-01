@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
     DatabaseDokter db_dokter;
     DatabaseObat dob;
     DatabasePenyakit db_penyakit;
-    MapObatPenyakit db_penggunaOP;
+    MapObatPenyakit map_obat_penyakit;
 
     // Inisialisasi Variabel Objek
     Manager manager;
@@ -42,14 +42,14 @@ int main(int argc, char *argv[])
     createDatabaseObat(&dob);
     createDatabasePenyakit(&db_penyakit);
 
-    // initMapObatPenyakit(&db_penggunaOP);
+    // initMapObatPenyakit(&map_obat_penyakit);
     createDatabaseUser(&db_pengguna);
     createDatabasePasien(&db_pasien);
     createDatabaseDokter(&db_dokter);
 
     // D03 - Load
     printf("Loading...\n");
-    loadFiles(nama_folder_buka, &d, &db_pengguna, &db_pasien, &db_dokter, &dob, &db_penyakit, &db_penggunaOP, &manager);
+    loadFiles(nama_folder_buka, &d, &db_pengguna, &db_pasien, &db_dokter, &dob, &db_penyakit, &map_obat_penyakit, &manager);
     printf("\n");
 
     nimonsHi();
@@ -175,12 +175,12 @@ int main(int argc, char *argv[])
         // F12 - Ngobatin
         else if (strcmp(perintah, "NGOBATIN") == 0)
         {
-            ngobatin(&current_user, &d, &db_dokter, &db_penyakit, &db_pasien, &db_penggunaOP, &status_login);
+            ngobatin(&current_user, &d, &db_dokter, &db_penyakit, &db_pasien, &map_obat_penyakit, &status_login);
         }
         // F13 - Aku boleh pulang ga, dok 🥹 ?
         else if (strcmp(perintah, "PULANGDOK") == 0)
         {
-            pulangDok(&d, &db_penggunaOP, &db_penyakit, &db_pasien, &current_user, &status_login);
+            pulangDok(&d, &map_obat_penyakit, &db_penyakit, &db_pasien, &current_user, &status_login);
         }
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
@@ -195,7 +195,7 @@ int main(int argc, char *argv[])
         // F16 - Minum Obat
         else if (strcmp(perintah, "MINUM_OBAT") == 0)
         {
-            minumObat(&d, &db_penggunaOP, &db_pengguna, &db_penyakit, &db_pasien, &current_user, &status_login);
+            minumObat(&d, &map_obat_penyakit, &db_pengguna, &db_penyakit, &db_pasien, &current_user, &status_login);
         }
         // F17 - Minum Penawar
         else if (strcmp(perintah, "PENAWAR") == 0)
@@ -205,13 +205,13 @@ int main(int argc, char *argv[])
         // D04 - Save
         else if (strcmp(perintah, "SAVE") == 0)
         {
-            saveFiles(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &db_penggunaOP, &manager);
+            saveFiles(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &map_obat_penyakit, &manager);
             clearInputBuffer();
         }
         // F18 - Exit
         else if (strcmp(perintah, "EXIT") == 0)
         {
-            keluarProgram(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &db_penggunaOP, &manager, &status_login);
+            keluarProgram(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &map_obat_penyakit, &manager, &status_login);
             while (getchar() != '\n')
                 ;
             break;
@@ -274,6 +274,7 @@ int main(int argc, char *argv[])
     freeDatabaseDokter(&db_dokter);
     freeDatabaseObat(&dob);
     freeDatabasePenyakit(&db_penyakit);
+    freeMapObatPenyakit(&map_obat_penyakit);
 
     return 0;
 }
