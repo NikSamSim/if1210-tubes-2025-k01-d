@@ -316,14 +316,29 @@ void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login)
     }
 
     char asal[10], tujuan[10];
-    printf("Masukkan kode ruangan asal (contoh: A1): ");
-    scanf("%s", asal);
-    printf("Masukkan kode ruangan tujuan (contoh: B2): ");
-    scanf("%s", tujuan);
-    int row_asal = asal[0] - 'A';
-    int col_asal = atoi(&asal[1]) - 1;
-    int row_tujuan = tujuan[0] - 'A';
-    int col_tujuan = atoi(&tujuan[1]) - 1;
+    int row_asal, col_asal, row_tujuan, col_tujuan;
+    do
+    {
+        printf("Masukkan kode ruangan asal (contoh: A1): ");
+        scanf("%s", asal);
+        row_asal = asal[0] - 'A';
+        col_asal = atoi(&asal[1]) - 1;
+        if (row_asal < 0 || row_asal >= d->baris || col_asal < 0 || col_asal >= d->kolom)
+        {
+            printf("Kode ruangan asal tidak valid. Silakan masukkan ulang.\n");
+        }
+    } while (row_asal < 0 || row_asal >= d->baris || col_asal < 0 || col_asal >= d->kolom);
+    do
+    {
+        printf("Masukkan kode ruangan tujuan (contoh: B2): ");
+        scanf("%s", tujuan);
+        row_tujuan = tujuan[0] - 'A';
+        col_tujuan = atoi(&tujuan[1]) - 1;
+        if (row_tujuan < 0 || row_tujuan >= d->baris || col_tujuan < 0 || col_tujuan >= d->kolom)
+        {
+            printf("Kode ruangan tujuan tidak valid. Silakan masukkan ulang.\n");
+        }
+    } while (row_tujuan < 0 || row_tujuan >= d->baris || col_tujuan < 0 || col_tujuan >= d->kolom);
 
     if (d->grid[row_asal][col_asal].dokter == NULL)
     {
@@ -341,9 +356,11 @@ void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login)
     d->grid[row_tujuan][col_tujuan].dokter->ruang = row_tujuan * d->kolom + col_tujuan;
 
     copyQueue(d->grid[row_asal][col_asal].pasien, &d->grid[row_tujuan][col_tujuan].pasien);
+    freeQueue(&d->grid[row_asal][col_asal].pasien);
     createQueue(&d->grid[row_asal][col_asal].pasien);
 
     copyQueue(d->grid[row_asal][col_asal].antrian, &d->grid[row_tujuan][col_tujuan].antrian);
+    freeQueue(&d->grid[row_asal][col_asal].antrian);
     createQueue(&d->grid[row_asal][col_asal].antrian);
 
     printf("Dr. %s berhasil dipindahkan dari ruangan %s ke ruangan %s.\n", d->grid[row_tujuan][col_tujuan].dokter->data->username, asal, tujuan);
