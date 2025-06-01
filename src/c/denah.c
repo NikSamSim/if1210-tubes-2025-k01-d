@@ -356,11 +356,9 @@ void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login)
     d->grid[row_tujuan][col_tujuan].dokter->ruang = row_tujuan * d->kolom + col_tujuan;
 
     copyQueue(d->grid[row_asal][col_asal].pasien, &d->grid[row_tujuan][col_tujuan].pasien);
-    freeQueue(&d->grid[row_asal][col_asal].pasien);
     createQueue(&d->grid[row_asal][col_asal].pasien);
 
     copyQueue(d->grid[row_asal][col_asal].antrian, &d->grid[row_tujuan][col_tujuan].antrian);
-    freeQueue(&d->grid[row_asal][col_asal].antrian);
     createQueue(&d->grid[row_asal][col_asal].antrian);
 
     printf("Dr. %s berhasil dipindahkan dari ruangan %s ke ruangan %s.\n", d->grid[row_tujuan][col_tujuan].dokter->data->username, asal, tujuan);
