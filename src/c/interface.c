@@ -193,15 +193,20 @@ void fiturManager()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|      LIHAT_FINANSIAL      |  |           HELP            |  |      LUPA_PASSWORD        |\n");
+    printf("\t\t\t\t\t|      LIHAT_FINANSIAL      |  |         UBAH_DENAH        |  |       PINDAH_DOKTER       |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|           LOGOUT          |  |            SAVE           |  |            EXIT           |\n");
+    printf("\t\t\t\t\t|           HELP            |  |      LUPA_PASSWORD        |  |           LOGOUT          |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
+    printf("\t\t\t\t\t                +---------------------------+  +---------------------------+               \n");
+    printf("\t\t\t\t\t                |                           |  |                           |                \n");
+    printf("\t\t\t\t\t                |            SAVE           |  |            EXIT           |                \n");
+    printf("\t\t\t\t\t                |                           |  |                           |                \n");
+    printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
 }
 
 /* Menampilkan gambar nimons yang mengucapkan selamat tinggal */
