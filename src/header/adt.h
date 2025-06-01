@@ -28,7 +28,7 @@ typedef struct
     char username[50];
     char password[50];
     char role[10];
-    int banarich;
+    float banarich;
 } Pengguna;
 
 /* ********** Definisi ADT DatabasePengguna ********** */
@@ -72,8 +72,8 @@ typedef struct LinkedListInt
 /* ********** Definisi ADT Queue ********** */
 typedef struct
 {
-    LinkedListInt *idxHead;
-    LinkedListInt *idxTail;
+    LinkedListInt *idx_head;
+    LinkedListInt *idx_tail;
     int size;
 } Queue;
 
@@ -202,4 +202,5 @@ typedef struct
     int kapasitas_antrian;
     Ruangan **grid;
 } Denah;
+
 #endif

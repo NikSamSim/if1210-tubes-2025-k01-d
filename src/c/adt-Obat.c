@@ -52,20 +52,6 @@ int searchObat(DatabaseObat *db_obat, int id_obat)
     return IDX_UNDEFF;
 }
 
-/* Mencetak daftar obat yang tersimpan pada db_obat */
-void printObat(DatabaseObat db_pengguna)
-{
-    printf("\n");
-    printf("=========== DAFTAR OBAT ===========\n");
-    printf("| %-5s | %-20s |\n", "ID", "Nama Obat");
-    printf("------------------------------------\n");
-    for (int i = 0; i < db_pengguna.jumlah; i++)
-    {
-        printf("| %-5d | %-4s |\n", db_pengguna.data[i].id, db_pengguna.data[i].nama);
-    }
-    printf("------------------------------------\n\n");
-}
-
 /* ************ Destruktor ************ */
 
 /* Membebaskan memori dinamis yang digunakan oleh database obat */

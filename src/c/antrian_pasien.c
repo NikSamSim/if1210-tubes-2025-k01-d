@@ -153,7 +153,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, Data
         int col = ruangan_antrian_pasien % denah_rs->kolom;
         int indeks_pasien_dilist = posisi_pasien - 1;
         int id_pasien_dihapus;
-        deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_dilist, &id_pasien_dihapus);
+        deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idx_head, indeks_pasien_dilist, &id_pasien_dihapus);
         denah_rs->grid[row][col].antrian.size--;
 
         char ruanganStr[10];

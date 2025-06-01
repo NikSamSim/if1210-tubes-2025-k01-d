@@ -24,14 +24,21 @@ void createLinkedListInt(LinkedListInt **L, int info)
 /* ********** Predikat ********** */
 
 /* Mengembalikan true jika L kosong (NULL) */
+/* I.S. Parameter L terdefinisi (bisa NULL atau bukan).
+   F.S. Menghasilkan TRUE jika linked list kosong (L == NULL), FALSE jika tidak kosong.
+*/
 boolean isLinkedListIntEmpty(LinkedListInt *L)
 {
     return L == NULL;
 }
 
 /* ********** Operasi Search ********** */
+
 /* Mengembalikan indeks pertama dari elemen bernilai value */
-/* Jika tidak ditemukan, mengembalikan -1 */
+/* I.S. L terdefinisi (bisa NULL).
+   F.S. Menghasilkan indeks pertama dari node yang memiliki
+       infoint = value, atau -1 jika tidak ditemukan.
+ */
 int indexofLinkedListInt(LinkedListInt *L, int value)
 {
     int idx = 0;
@@ -53,6 +60,9 @@ int indexofLinkedListInt(LinkedListInt *L, int value)
 /* ********** Operasi Akses ********** */
 
 /* Mengembalikan panjang linked list */
+/* I.S. L terdefinisi (bisa NULL).
+   F.S. Menghasilkan panjang (jumlah node) linked list.
+*/
 int lengthLinkedListInt(LinkedListInt *L)
 {
     int length = 0;
@@ -66,6 +76,10 @@ int lengthLinkedListInt(LinkedListInt *L)
 
 /* Mengembalikan nilai elemen pada indeks idx */
 /* Jika tidak ada elemen, mengembalikan 0 */
+/* I.S. L terdefinisi (bisa NULL), idx >= 0.
+   F.S. Menghasilkan nilai infoint pada indeks ke-idx dalam
+        linked list, atau 0 jika indeks di luar jangkauan.
+*/
 int getElementAtLinkedListInt(LinkedListInt *L, int idx)
 {
     while (L != NULL && idx--)
@@ -98,6 +112,11 @@ void setElementAtLinkedListInt(LinkedListInt *L, int idx, int value)
 /* ********** Operasi Insert ********** */
 
 /* Menambahkan elemen di awal linked list */
+/* I.S. L terdefinisi (bisa NULL), idx >= 0.
+   F.S. Jika indeks idx valid, nilai infoint pada node ke-idx
+        diubah menjadi value. Jika idx tidak valid (di luar
+        jangkauan), tidak ada perubahan.
+*/
 void insertFirstLinkedListInt(LinkedListInt **L, int value)
 {
     LinkedListInt *newNode;
@@ -107,6 +126,10 @@ void insertFirstLinkedListInt(LinkedListInt **L, int value)
 }
 
 /* Menambahkan elemen di akhir linked list */
+/* I.S. L terdefinisi (bisa NULL).
+   F.S. Menambahkan node baru dengan nilai infoint = value di
+        akhir linked list L.
+*/
 void insertLastLinkedListInt(LinkedListInt **L, int value)
 {
     LinkedListInt *newNode;
@@ -127,7 +150,13 @@ void insertLastLinkedListInt(LinkedListInt **L, int value)
 }
 
 /* Menambahkan elemen di indeks tertentu jika valid */
-/* Jika idx = 0, sama seperti insertFirst */
+/* I.S. L terdefinisi (bisa NULL), idx >= 0.
+   F.S. Menyisipkan node baru dengan infoint = value pada
+        posisi idx di linked list L. Jika idx = 0, node baru
+        ditambahkan di awal. Jika idx > panjang list, tidak ada
+        perubahan.
+
+*/
 void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
 {
     if (idx == 0)
@@ -154,6 +183,10 @@ void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
 /* ********** Operasi Delete ********** */
 
 /* Menghapus elemen pertama dan mengembalikannya melalui *value */
+/* I.S. L terdefinisi dan tidak kosong.
+   F.S. Node pertama dihapus, nilai infoint-nya disimpan ke
+        value, dan L menunjuk ke node berikutnya.
+*/
 void deleteFirstLinkedListInt(LinkedListInt **L, int *value)
 {
     if (!isLinkedListIntEmpty(*L))
@@ -166,6 +199,11 @@ void deleteFirstLinkedListInt(LinkedListInt **L, int *value)
 }
 
 /* Menghapus elemen terakhir dan mengembalikannya melalui *value */
+/* I.S. L terdefinisi dan tidak kosong.
+   F.S. Node terakhir dihapus, nilai infoint-nya disimpan ke
+        value, dan node sebelumnya menjadi ujung baru linked
+        list.
+*/
 void deleteLastLinkedListInt(LinkedListInt **L, int *value)
 {
     if (!isLinkedListIntEmpty(*L))
@@ -191,6 +229,12 @@ void deleteLastLinkedListInt(LinkedListInt **L, int *value)
 }
 
 /* Menghapus elemen pada indeks idx dan mengembalikannya melalui *value */
+/* I.S. L terdefinisi (bisa NULL), idx >= 0.
+   F.S. Menghapus node pada posisi idx di linked list L jika
+        ada, nilai infoint node yang dihapus disimpan ke value.
+        Jika idx di luar jangkauan atau list kosong, tidak ada
+        perubahan.
+*/
 void deleteAtLinkedListInt(LinkedListInt **L, int idx, int *value)
 {
     if (L == NULL || *L == NULL)
