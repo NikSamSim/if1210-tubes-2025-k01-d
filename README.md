@@ -1,5 +1,5 @@
 # 🏥 Nimons Hospital!
-> This project is C-based application that simulate an administration and management system of hospital. It support management for various type of user including the Patient, Doctor, and also Manager. Feature that involve interaction between different type of users is also included. Enjoy!
+This project is C-based application that simulate an administration and management system of hospital. It support management for various type of user including the Patient, Doctor, and also Manager. Feature that involve interaction between different type of users is also included. Enjoy!
 
 ## Features
 - Login
@@ -24,6 +24,30 @@
 - Lihat Antrian	
 - Load
 - Save
+
+## Directory Structure
+```
+├── src/
+│   ├── c/                           # C files containing implementation of ADT and related features
+│   │   ├── adt_Dokter.c
+│   │   ├── denah.c
+│   │   └── ... (other c files)
+│   ├── file/                        # .csv and .txt file required to run the the program
+│   │   ├── config.txt
+│   │   ├── user.csv
+│   │   └── ... (other .csv/.txt files)
+│   └── header/                      # Declaration of ADT and functions
+│       ├── adt.h
+│       ├── boolean.h
+│       └── function.h
+│   ├── main.c                       # Driver of the project
+|   └── makefile                     # makefile file for compiling the project
+├── doc                              # Documentation of the project
+|   ├── F00-Rancangan Implementasi.pdf
+|   ├── IF1210_FormAsistensiTB_1_K01-D.pdf
+|   ├── IF1210_FormAsistensiTB_2_K01-D.pdf
+└── └── ... (other .pdf files)
+```
 
 ## Installation
 ### Prerequisite

@@ -1,10 +1,21 @@
+/* File : utils.h */
+/* Berisi fungsi-fungsi helper umum seperti validasi, parsing CSV, case insensitive checking, dan utilities lain */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+<<<<<<< HEAD:src/utils/helper_general.c
+=======
+#include "function.h"
+>>>>>>> origin/main:src/c/utils.c
 #include "boolean.h"
 #include "adt.h"
 #include "functioh.h"
 
+/* Membersihkan input buffer dari karakter '\n' atau EOF */
+/* I.S. buffer input mungkin mengandung karakter '\n' atau sisa input */
+/* F.S. buffer input dibersihkan hingga mencapai newline atau EOF */
+/* Proses: Membaca dan membuang karakter hingga '\n' atau EOF */
 void clearInputBuffer()
 {
     int c;
@@ -12,21 +23,38 @@ void clearInputBuffer()
         ;
 }
 
-void validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
+/* Validasi akses berdasarkan role pengguna */
+/* I.S. current_user sudah terdefinisi, status_login dan role diberikan */
+/* F.S. Jika belum login atau role tidak cocok, menampilkan pesan dan mengembalikan kontrol */
+/* Proses: Membandingkan status login dan role dengan yang diharapkan */
+int validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
 {
     if (!status_login)
     {
         printf("Anda belum login!\n");
-        return;
+        return FALSE;
     }
 
     if (strcmp(current_user->role, role) != 0)
     {
         printf("Anda tidak memiliki akses ke fitur ini!\n");
+<<<<<<< HEAD:src/utils/helper_general.c
         return;
     }
 }
 
+=======
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+/* Parsing field CSV dari file dengan delimiter tertentu */
+/* I.S. fp pada posisi awal field, delimiter dan dest terdefinisi */
+/* F.S. dest berisi string hasil baca hingga delimiter, newline, atau EOF */
+/* Proses: Membaca karakter hingga delimiter atau newline */
+>>>>>>> origin/main:src/c/utils.c
 void parseCSVField(char *dest, FILE *fp, char delimiter)
 {
     int i = 0;
@@ -38,6 +66,10 @@ void parseCSVField(char *dest, FILE *fp, char delimiter)
     dest[i] = '\0';
 }
 
+/* Mengubah seluruh karakter string ke lowercase */
+/* I.S. s adalah string dengan campuran huruf besar dan kecil */
+/* F.S. s berisi string dengan semua huruf kecil */
+/* Proses: Melakukan iterasi karakter dan mengubah huruf kapital menjadi kecil */
 void toLower(char *s)
 {
     for (int i = 0; s[i] != '\0'; i++)
@@ -49,6 +81,10 @@ void toLower(char *s)
     }
 }
 
+/* Mencari index pengguna berdasarkan username (case insensitive) */
+/* I.S. db_pengguna terdefinisi dan username diberikan */
+/* F.S. Mengembalikan indeks pengguna jika ditemukan, -1 jika tidak */
+/* Proses: Membandingkan username dalam database dengan username input tanpa case sensitivity */
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
 {
     char copy_username[MAX_CAPACITY];
@@ -65,6 +101,7 @@ int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username)
             return i;
         }
     }
+<<<<<<< HEAD:src/utils/helper_general.c
     return -1;
 }
 
@@ -138,3 +175,7 @@ void deskripsiSort(int mode, int order, const char *tipe)
         printf("descending...\n");
     }
 }
+=======
+    return IDX_UNDEFF;
+}
+>>>>>>> origin/main:src/c/utils.c

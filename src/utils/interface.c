@@ -1,10 +1,17 @@
+<<<<<<< HEAD:src/utils/interface.c
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "boolean.h"
+=======
+/* File : interface.c */
+/* Berisi fungsi-fungsi yang menangani tampilan program */
+
+>>>>>>> origin/main:src/c/interface.c
 #include "adt.h"
 #include "functioh.h"
 
+/* Membersihkan layar konsol */
 void clearScreen()
 {
 #ifdef _WIN32
@@ -14,6 +21,7 @@ void clearScreen()
 #endif
 }
 
+/* Menampilkan tulisan "Nimons Hospital" */
 void nimonsHospital()
 {
     printf("=========================================================================================================================================================================\n");
@@ -69,11 +77,13 @@ void nimonsHi()
            "\n");
 }
 
+/* Menampilkan perintah ke pengguna untuk memasukkan commang */
 void perintahPage()
 {
     printf("Silakan masukkan perintah Anda\n");
 }
 
+/* Menampilkan fungsi-fungsi yang dapat diakses ketika pengguna belum login */
 void fiturBelumLogin()
 {
     printf("\n");
@@ -90,12 +100,13 @@ void fiturBelumLogin()
     printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
 }
 
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai pasien */
 void fiturPasien()
 {
     printf("\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|        LIHAT_AKUN         |  |        LIHAT_DENAH        |  |      LIHAT_RUANGAN        |\n");
+    printf("\t\t\t\t\t|        LIHAT_AKUN         |  |        LIHAT_DENAH        |  |       LIHAT_RUANGAN       |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
@@ -107,41 +118,19 @@ void fiturPasien()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|     CANCEL_ANTRIAN        |  |        MINUM_OBAT         |  |         PULANGDOK         |\n");
+    printf("\t\t\t\t\t|      CANCEL_ANTRIAN       |  |        MINUM_OBAT         |  |         PULANGDOK         |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|          PENAWAR          |  |      LUPA_PASSWORD        |  |           HELP            |\n");
+    printf("\t\t\t\t\t|          PENAWAR          |  |        GACHA_GAMING       |  |        LIHAT_DOMPET       |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|           LOGOUT          |  |            SAVE           |  |           EXIT            |\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
-}
-
-void fiturDokter()
-{
-    printf("\n");
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|        LIHAT_AKUN         |  |        LIHAT_DENAH        |  |      LIHAT_RUANGAN        |\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
-
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|         DIAGNOSIS         |  |          NGOBATIN         |  |           HELP            |\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
-
-    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
-    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|      LUPA_PASSWORD        |  |           LOGOUT          |  |            SAVE           |\n");
+    printf("\t\t\t\t\t|      LUPA_PASSWORD        |  |           LOGOUT          |  |           EXIT            |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
@@ -152,6 +141,36 @@ void fiturDokter()
     printf("\t\t\t\t\t                               +---------------------------+                               \n\n");
 }
 
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai dokter */
+void fiturDokter()
+{
+    printf("\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t|        LIHAT_AKUN         |  |        LIHAT_DENAH        |  |       LIHAT_RUANGAN       |\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
+
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t|         DIAGNOSIS         |  |          NGOBATIN         |  |        LIHAT_DOMPET       |\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
+
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t|           HELP            |  |      LUPA_PASSWORD        |  |           LOGOUT          |\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
+
+    printf("\t\t\t\t\t                +---------------------------+  +---------------------------+               \n");
+    printf("\t\t\t\t\t                |                           |  |                           |                \n");
+    printf("\t\t\t\t\t                |            SAVE           |  |            EXIT           |                \n");
+    printf("\t\t\t\t\t                |                           |  |                           |                \n");
+    printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
+}
+
+/* Menampilkan fitur-fitur yang dapat diakses jika pengguna login sebagai manager */
 void fiturManager()
 {
     printf("\n");
@@ -181,10 +200,15 @@ void fiturManager()
 
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
-    printf("\t\t\t\t\t|           HELP            |  |      LUPA_PASSWORD        |  |           LOGOUT          |\n");
+    printf("\t\t\t\t\t|      LIHAT_FINANSIAL      |  |         UBAH_DENAH        |  |       PINDAH_DOKTER       |\n");
     printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
     printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
 
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t|           HELP            |  |      LUPA_PASSWORD        |  |           LOGOUT          |\n");
+    printf("\t\t\t\t\t|                           |  |                           |  |                           |\n");
+    printf("\t\t\t\t\t+---------------------------+  +---------------------------+  +---------------------------+\n\n");
     printf("\t\t\t\t\t                +---------------------------+  +---------------------------+               \n");
     printf("\t\t\t\t\t                |                           |  |                           |                \n");
     printf("\t\t\t\t\t                |            SAVE           |  |            EXIT           |                \n");
@@ -192,6 +216,7 @@ void fiturManager()
     printf("\t\t\t\t\t                +---------------------------+  +---------------------------+                \n\n");
 }
 
+/* Menampilkan gambar nimons yang mengucapkan selamat tinggal */
 void nimonsBye()
 {
     printf("\n\t\t\t\t\t⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣤⣤⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
@@ -227,6 +252,8 @@ void nimonsBye()
 
     );
 }
+
+/* Menampilkan gambar nimons yang mengucapkan selamat atas kesembuhan */
 void nimonsLove()
 {
     printf("\n\t\t\t\t\t    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⠤⠤⠖⠒⠒⠒⠒⠒⠶⠤⢤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
@@ -260,6 +287,7 @@ void nimonsLove()
            "\n");
 }
 
+/* Menampilkan tulisan "Thank You" */
 void thankYou()
 {
     printf(
@@ -272,7 +300,7 @@ void thankYou()
         "\t\t\t;    |.';  ;  :  |  |,--.  ,--.--.    ,--.'|'   ||  '  /           /___/ \\.  : | /   /   |  .--. |  | :  \n"
         "\t\t\t`----'  |  |  |  :  '   | /       \\  |   |  ,\"' |'  |  :            .  \\  \\ ,' '.   ; ,. :,'_ /| :  . |  \n"
         "\t\t\t    '   :  ;  |  |   /' :.--.  .-. | |   | /  | ||  |   \\            \\  ;  `  ,''   | |: :|  ' | |  . .  \n"
-        "\t\t\t    |   |  '  '  :  | | | \\__\\/ : . . |   | |  | |'  : |. \\            \\  \\    ' '   | .; :|  | ' |  | |  \n"
+        "\t\t\t    |   |  '  '  :  | | | \\__\\/ : . .|   | |  | |'  : |. \\            \\  \\    ' '   | .; :|  | ' |  | |  \n"
         "\t\t\t    '   :  |  |  |  ' | : ,\" .--.; | |   | |  |/ |  | ' \\ \\            '  \\   | |   :    |:  | : ;  ; |  \n"
         "\t\t\t    ;   |.'   |  :  :_:,'/  /  ,.  | |   | |--'  '  : |--'              \\  ;  ;  \\   \\  / '  :  `--'   \\ \n"
         "\t\t\t    '---'     |  | ,'   ;  :   .'   \\|   |/      ;  |,'                  :  \\  \\  `----'  :  ,      .-./ \n"

@@ -127,12 +127,12 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_PASIEN") == 0)
         {
-            lihatPasien(&db_pengguna, &db_pasien, current_user);
+            lihatPasien(&db_pengguna, &db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "LIHAT_DOKTER") == 0)
         {
-            lihatDokter(&db_dokter, current_user);
+            lihatDokter(&db_dokter, &current_user, &status_login);
             clearInputBuffer();
         }
         // F08 - Cari User
@@ -143,18 +143,18 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "CARI_PASIEN") == 0)
         {
-            cariPasien(&db_pasien, &current_user);
+            cariPasien(&db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         else if (strcmp(perintah, "CARI_DOKTER") == 0)
         {
-            cariDokter(&db_dokter, &current_user);
+            cariDokter(&db_dokter, &current_user, &status_login);
             clearInputBuffer();
         }
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
         {
-            lihatSeluruhAntrian(d, db_pengguna, db_pasien, &current_user);
+            lihatSeluruhAntrian(d, db_pengguna, db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         // F10 - Tambah Dokter
@@ -185,8 +185,7 @@ int main(int argc, char *argv[])
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
         {
-            daftarCheckup(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
-            clearInputBuffer();
+            daftarCheckup(&d, &db_pasien, &db_dokter, &current_user, &manager, &status_login);
         }
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)
@@ -213,11 +212,33 @@ int main(int argc, char *argv[])
         else if (strcmp(perintah, "EXIT") == 0)
         {
             keluarProgram(&d, &db_pengguna, &db_pasien, &db_dokter, &db_penyakit, &dob, &db_penggunaOP, &manager, &status_login);
-            clearInputBuffer();
-            printf("\nTekan ENTER untuk melanjutkan...");
             while (getchar() != '\n')
                 ;
             break;
+        }
+        // B02 - Denah Dinamis
+        else if (strcmp(perintah, "UBAH_DENAH") == 0)
+        {
+            ubahDenah(&d, &db_dokter, &current_user, &status_login);
+            clearInputBuffer();
+        }
+        else if (strcmp(perintah, "PINDAH_DOKTER") == 0)
+        {
+            pindahDokter(&d, &current_user, &status_login);
+            clearInputBuffer();
+        }
+        // B04 - Banarich
+        else if (strcmp(perintah, "LIHAT_DOMPET") == 0)
+        {
+            lihatDompet(&current_user, &status_login);
+        }
+        else if (strcmp(perintah, "LIHAT_FINANSIAL") == 0)
+        {
+            lihatFinansial(&current_user, &manager, &status_login);
+        }
+        else if (strcmp(perintah, "GACHA_GAMING") == 0)
+        {
+            gachaGaming(&current_user, &status_login);
         }
         // B06 - Mainin Antrian
         else if (strcmp(perintah, "SKIP_ANTRIAN") == 0)

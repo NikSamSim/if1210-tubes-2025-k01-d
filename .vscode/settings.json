@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "boolean.h": "c"
+        "boolean.h": "c",
+        "string.h": "c"
     }
 }

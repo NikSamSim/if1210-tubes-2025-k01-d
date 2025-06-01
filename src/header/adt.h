@@ -21,46 +21,17 @@
 
 typedef int adb_dokterress;
 
-typedef struct
-{
-    int id;
-    char nama[100];
-} Obat;
-
-typedef struct
-{
-    Obat *data;
-    int jumlah;
-    int kapasitas;
-} ListObat;
-
-typedef struct LinkedListInt
-{
-    int infoint;
-    struct LinkedListInt *next;
-} LinkedListInt;
-
-typedef struct
-{
-    LinkedListInt *idxHead;
-    LinkedListInt *idxTail;
-    int size;
-} Queue;
-
-typedef struct
-{
-    Obat *data[MAX_STACK];
-    int idx_top;
-} Stack;
-
+/* ********** Definisi ADT Pengguna ********** */
 typedef struct
 {
     int id;
     char username[50];
     char password[50];
     char role[10];
+    float banarich;
 } Pengguna;
 
+/* ********** Definisi ADT DatabasePengguna ********** */
 typedef struct
 {
     Pengguna *pengguna;
@@ -68,6 +39,22 @@ typedef struct
     int kapasitas;
 } DatabasePengguna;
 
+/* ********** Definisi ADT Obat ********** */
+typedef struct
+{
+    int id;
+    char nama[100];
+} Obat;
+
+/* ********** Definisi ADT ListObat ********** */
+typedef struct
+{
+    Obat *data;
+    int jumlah;
+    int kapasitas;
+} ListObat;
+
+/* ********** Definisi ADT DatabaseObat ********** */
 typedef struct
 {
     Obat *data;
@@ -75,26 +62,29 @@ typedef struct
     int kapasitas;
 } DatabaseObat;
 
+/* ********** Definisi ADT Linked List ********** */
+typedef struct LinkedListInt
+{
+    int infoint;
+    struct LinkedListInt *next;
+} LinkedListInt;
+
+/* ********** Definisi ADT Queue ********** */
 typedef struct
 {
-    Pengguna *data;
-    char riwayat_penyakit[50];
-    float suhu_tubuh;
-    int tekanan_darah_sistolik;
-    int tekanan_darah_diastolik;
-    int detak_jantung;
-    float saturasi_oksigen;
-    int kadar_gula_darah;
-    float berat_badan;
-    int tinggi_badan;
-    int kadar_kolesterol;
-    int trombosit;
-    Stack perut;
-    ListObat inventory;
-    int nyawa;
-    int status_checkup;
-} Pasien;
+    LinkedListInt *idx_head;
+    LinkedListInt *idx_tail;
+    int size;
+} Queue;
 
+/* ********** Definisi ADT Stack ********** */
+typedef struct
+{
+    Obat *data[MAX_STACK];
+    int idx_top;
+} Stack;
+
+/* ********** Definisi ADT Penyakit ********** */
 typedef struct
 {
     int id_penyakit;
@@ -121,6 +111,7 @@ typedef struct
     int trombosit_max;
 } Penyakit;
 
+/* ********** Definisi ADT DatabasePenyakit ********** */
 typedef struct
 {
     Penyakit *data;
@@ -128,18 +119,42 @@ typedef struct
     int kapasitas;
 } DatabasePenyakit;
 
+/* ********** Definisi ADT MapEntry ********** */
 typedef struct
 {
     int id_penyakit;
     ListObat list_obat;
 } MapEntry;
 
+/* ********** Definisi ADT Map ********** */
 typedef struct
 {
     MapEntry data[MAX_MAP];
     int nEff;
 } MapObatPenyakit;
 
+/* ************ Definisi ADT Pasien ************ */
+typedef struct
+{
+    Pengguna *data;
+    char riwayat_penyakit[50];
+    float suhu_tubuh;
+    int tekanan_darah_sistolik;
+    int tekanan_darah_diastolik;
+    int detak_jantung;
+    float saturasi_oksigen;
+    int kadar_gula_darah;
+    float berat_badan;
+    int tinggi_badan;
+    int kadar_kolesterol;
+    int trombosit;
+    Stack perut;
+    ListObat inventory;
+    int nyawa;
+    int status_checkup;
+} Pasien;
+
+/* ************ Definisi ADT Database Pasien ************ */
 typedef struct
 {
     Pasien *pasien;
@@ -147,13 +162,16 @@ typedef struct
     int kapasitas;
 } DatabasePasien;
 
+/* ********** Definisi ADT Dokter ********** */
 typedef struct
 {
     Pengguna *data;
     int ruang;
     int aura;
+    int biaya;
 } Dokter;
 
+/* ********** Definisi ADT DatabaseDokter ********** */
 typedef struct
 {
     Dokter *dokter;
@@ -161,11 +179,13 @@ typedef struct
     int kapasitas;
 } DatabaseDokter;
 
+/* ********** Definisi ADT Manager ********** */
 typedef struct adt
 {
-    Pengguna data;
+    Pengguna *data;
 } Manager;
 
+/* ********** Definisi ADT Ruangan ********** */
 typedef struct
 {
     Dokter *dokter;
@@ -173,6 +193,7 @@ typedef struct
     Queue pasien;
 } Ruangan;
 
+/* ********** Definisi ADT Matrix Denah ********** */
 typedef struct
 {
     int baris;
