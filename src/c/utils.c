@@ -22,7 +22,7 @@ void clearInputBuffer()
 /* I.S. current_user sudah terdefinisi, status_login dan role diberikan */
 /* F.S. Jika belum login atau role tidak cocok, menampilkan pesan dan mengembalikan kontrol */
 /* Proses: Membandingkan status login dan role dengan yang diharapkan */
-int validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
+boolean validasiAkses(Pengguna *current_user, boolean *status_login, const char *role)
 {
     if (!status_login)
     {

@@ -198,7 +198,7 @@ void logout(boolean *status_login, Pengguna *current_user);
 
 /* *** Modul Utils *** */
 void clearInputBuffer();
-int validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
+boolean validasiAkses(Pengguna *current_user, boolean *status_login, const char *role);
 void toLower(char *s);
 int caseInsensitiveChecker(DatabasePengguna **db_pengguna, const char *username);
 void parseCSVField(char *dest, FILE *fp, char delimiter);
