@@ -182,7 +182,7 @@ typedef struct
 /* ********** Definisi ADT Manager ********** */
 typedef struct adt
 {
-    Pengguna data;
+    Pengguna *data;
 } Manager;
 
 /* ********** Definisi ADT Ruangan ********** */

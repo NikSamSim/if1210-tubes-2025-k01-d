@@ -95,6 +95,7 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
     char buffer[1024];
     fgets(buffer, sizeof(buffer), file); // skip header
 
+    int count_user = 0;
     while (fgets(buffer, sizeof(buffer), file))
     {
         Pengguna p;
@@ -204,8 +205,10 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
         }
         else if (strcmp(p.role, "manager") == 0)
         {
-            manager->data = p;
+            manager->data = &db_pengguna->pengguna[count_user];
         }
+
+        count_user++;
     }
 
     fclose(file);

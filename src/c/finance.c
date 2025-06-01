@@ -75,7 +75,7 @@ void lihatFinansial(Pengguna *current_user, Manager *manager, boolean *status_lo
         return;
     }
 
-    printf("Banarich milik rumah sakit saat ini adalah %.2f Banarich.\n", manager->data.banarich);
+    printf("Banarich milik rumah sakit saat ini adalah %.2f Banarich.\n", current_user->banarich);
 }
 
 /* Memberikan fitur gacha bagi pasien untuk mendapatkan Banarich secara acak.
@@ -104,5 +104,5 @@ void pembayaranCheckup(DatabasePengguna *db_pengguna, Dokter *dokter, Manager *m
     current_user->banarich -= dokter->biaya;
     dokter->data->banarich += dokter->biaya * 0.8;
     db_pengguna->pengguna[indeks_dokter_dbpengguna].banarich += dokter->biaya * 0.8;
-    manager->data.banarich += dokter->biaya * 0.2;
+    manager->data->banarich += dokter->biaya * 0.2;
 }
