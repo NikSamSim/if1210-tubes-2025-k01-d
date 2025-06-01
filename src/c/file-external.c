@@ -769,14 +769,14 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
         }
 
         idx = 0;
-        int dokterId = ambilAngka(line, &idx);
-        int indeks_dokter = searchDokterById(dbDok, dokterId);
+        int id_dokter = ambilAngka(line, &idx);
+        int indeks_dokter = searchDokterById(dbDok, id_dokter);
 
-        if (dokterId != 0)
+        if (id_dokter != 0)
         {
             if (indeks_dokter == IDX_UNDEFF)
             {
-                printf("Dokter dengan ID %d tidak ditemukan.\n", dokterId);
+                printf("Dokter dengan ID %d tidak ditemukan.\n", id_dokter);
             }
             else
             {
@@ -896,14 +896,14 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
                 createStack(&s_obat_diminum);
                 while (line[idx] != '\0' && count < MAX_CAPACITY)
                 {
-                    int obatId = ambilAngka(line, &idx);
-                    if (obatId == 0)
+                    int id_obat = ambilAngka(line, &idx);
+                    if (id_obat == 0)
                         break;
 
-                    int indeks_obat = searchObat(dbObat, obatId);
+                    int indeks_obat = searchObat(dbObat, id_obat);
                     if (indeks_obat == IDX_UNDEFF)
                     {
-                        printf("Obat dengan ID %d tidak ditemukan.\n", obatId);
+                        printf("Obat dengan ID %d tidak ditemukan.\n", id_obat);
                     }
                     else
                     {
