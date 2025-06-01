@@ -218,6 +218,17 @@ int main(int argc, char *argv[])
                 ;
             break;
         }
+        // B02 - Denah Dinamis
+        else if (strcmp(perintah, "UBAH_DENAH") == 0)
+        {
+            ubahDenah(&d, &db_dokter, &current_user);
+            clearInputBuffer();
+        }
+        else if (strcmp(perintah, "PINDAH_DOKTER") == 0)
+        {
+            pindahDokter(&d, &current_user);
+            clearInputBuffer();
+        }
         // B04 - Banarich
         else if (strcmp(perintah, "LIHAT_DOMPET") == 0)
         {

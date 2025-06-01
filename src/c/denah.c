@@ -231,3 +231,105 @@ void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien d
     }
     printf("------------------------------------------------------------\n");
 }
+
+void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user)
+{
+    if (strcmp(current_user->role, "manager") != 0)
+    {
+        printf("\n--------------------- UBAH DENAH RUANGAN ---------------------\n");
+        printf("---------------------- ANDA BUKAN MANAGER! ----------------------\n");
+        return;
+    }
+    int baris_baru, kolom_baru;
+    printf("Masukkan ukuran ruangan (conth. 3 4): ");
+    scanf("%d %d", &baris_baru, &kolom_baru);
+    for (int i = baris_baru; i < d->baris; i++)
+    {
+        for (int j = 0; j < d->kolom; j++)
+        {
+            if (d->grid[i][j].dokter != NULL)
+            {
+                printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
+                return;
+            }
+        }
+    }
+    for (int i = 0; i < baris_baru; i++)
+    {
+        for (int j = kolom_baru; j < d->kolom; j++)
+        {
+            if (d->grid[i][j].dokter != NULL)
+            {
+                printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
+                return;
+            }
+        }
+    }
+
+    Ruangan **grid_baru = malloc(sizeof(Ruangan *) * baris_baru);
+    for (int i = 0; i < baris_baru; i++) 
+    {
+        grid_baru[i] = malloc(sizeof(Ruangan) * kolom_baru);
+        for (int j = 0; j < kolom_baru; j++)
+        {
+            if (i < d->baris && j < d->kolom)
+            {
+                grid_baru[i][j] = d->grid[i][j];
+            }
+            else
+            {
+                grid_baru[i][j].dokter = NULL;
+                createQueue(&grid_baru[i][j].pasien);
+                createQueue(&grid_baru[i][j].antrian);
+            }
+        }
+    }
+    for (int i = 0; i < d->baris; i++) free(d->grid[i]);
+    free(d->grid);
+
+    d->grid = grid_baru;
+    d->baris = baris_baru;
+    d->kolom = kolom_baru;
+
+    printf("Denah rumah sakit berhasil diubah menjadi %d baris dan %d kolom.\n", baris_baru, kolom_baru);
+}
+
+void pindahDokter(Denah *d, Pengguna *current_user)
+{
+    if (strcmp(current_user->role, "manager") != 0)
+    {
+        printf("\n--------------------- PINDAH DOKTER ---------------------\n");
+        printf("---------------------- ANDA BUKAN MANAGER! ----------------------\n");
+        return;
+    }
+    char asal[10], tujuan[10];
+    printf("Masukkan kode ruangan asal (contoh: A1): ");
+    scanf("%s", asal);
+    printf("Masukkan kode ruangan tujuan (contoh: B2): ");
+    scanf("%s", tujuan);
+    int row_asal = asal[0] - 'A';
+    int col_asal = atoi(&asal[1]) - 1;
+    int row_tujuan = tujuan[0] - 'A';
+    int col_tujuan = atoi(&tujuan[1]) - 1;
+
+    if (d->grid[row_asal][col_asal].dokter == NULL) {
+        printf("Pemindahan gagal. Ruangan %s Kosong.\n", asal);
+        return;
+    }
+    if (d->grid[row_tujuan][col_tujuan].dokter != NULL) {
+        printf("Pemindahan gagal. Ruangan %s Sudah ditempati.\n", tujuan);
+        return;
+    }
+    
+    d->grid[row_tujuan][col_tujuan].dokter = d->grid[row_asal][col_asal].dokter;
+    d->grid[row_asal][col_asal].dokter = NULL;
+    d->grid[row_tujuan][col_tujuan].dokter->ruang = row_tujuan * d->kolom + col_tujuan;
+
+    copyQueue(d->grid[row_asal][col_asal].pasien, &d->grid[row_tujuan][col_tujuan].pasien);
+    createQueue(&d->grid[row_asal][col_asal].pasien);
+
+    copyQueue(d->grid[row_asal][col_asal].antrian, &d->grid[row_tujuan][col_tujuan].antrian);
+    createQueue(&d->grid[row_asal][col_asal].antrian);
+
+    printf("Dr. %s berhasil dipindahkan dari ruangan %s ke ruangan %s.\n", d->grid[row_tujuan][col_tujuan].dokter->data->username, asal, tujuan);
+}

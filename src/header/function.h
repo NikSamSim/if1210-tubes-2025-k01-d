@@ -110,6 +110,8 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
 void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login);
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
+void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user);
+void pindahDokter(Denah *d, Pengguna *current_user);
 
 /***** OBAT : DATABASE *****/
 void createDatabaseObat(DatabaseObat *db_pengguna);
