@@ -269,10 +269,6 @@ int main(int argc, char *argv[])
     thankYou();
     nimonsBye();
 
-    freeDatabaseDokter(&db_dokter);
-    freeDatabasePasien(&db_pasien);
-    freeDatabasePengguna(&db_pengguna);
-
     freeDatabasePengguna(&db_pengguna);
     freeDatabasePasien(&db_pasien);
     freeDatabaseDokter(&db_dokter);

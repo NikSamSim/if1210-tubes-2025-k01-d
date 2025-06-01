@@ -184,7 +184,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     // Loop hingga masukan benar
     do
     {
-        printf("Pilih obat untuk diminum (-1 untuk batal): ");
+        printf("\nPilih obat untuk diminum (-1 untuk batal): ");
         scanf("%d", &x);
         if (x == IDX_UNDEFF)
         {
@@ -338,6 +338,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
         int col = idx_ruangan_pasien % d->kolom;
         d->grid[row][col].dokter->aura++;
         dequeue(&d->grid[row][col].pasien);
+        current_pasien->status_checkup = 0;
         printf("Selamat! Anda sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;

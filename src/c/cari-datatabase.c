@@ -281,6 +281,12 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
         return;
     }
 
+    if (basis_pencarian < 1 || basis_pencarian > 2)
+    {
+        printf("Masukan tidak valid!\n");
+        return;
+    }
+
     // Pencarian berdasarkan ID
     if (basis_pencarian == 1)
     {
@@ -390,6 +396,12 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
     printf(">>> Pilihan: ");
     scanf("%d", &basis_pencarian);
     printf("\n");
+
+    if (basis_pencarian < 1 || basis_pencarian > 3)
+    {
+        printf("Masukan tidak valid!\n");
+        return;
+    }
 
     if (basis_pencarian < 1 || basis_pencarian > 3)
     {
@@ -575,6 +587,12 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
     printf(">>> Pilihan: ");
     scanf("%d", &basis_pencarian);
     printf("\n");
+
+    if (basis_pencarian < 1 || basis_pencarian > 2)
+    {
+        printf("Masukan tidak valid!\n");
+        return;
+    }
 
     if (basis_pencarian < 1 || basis_pencarian > 2)
     {
