@@ -119,10 +119,10 @@ void setElementAtLinkedListInt(LinkedListInt *L, int idx, int value)
 */
 void insertFirstLinkedListInt(LinkedListInt **L, int value)
 {
-    LinkedListInt *newNode;
-    createLinkedListInt(&newNode, value);
-    newNode->next = *L;
-    *L = newNode;
+    LinkedListInt *new_node;
+    createLinkedListInt(&new_node, value);
+    new_node->next = *L;
+    *L = new_node;
 }
 
 /* Menambahkan elemen di akhir linked list */
@@ -132,11 +132,11 @@ void insertFirstLinkedListInt(LinkedListInt **L, int value)
 */
 void insertLastLinkedListInt(LinkedListInt **L, int value)
 {
-    LinkedListInt *newNode;
-    createLinkedListInt(&newNode, value);
+    LinkedListInt *new_node;
+    createLinkedListInt(&new_node, value);
     if (isLinkedListIntEmpty(*L))
     {
-        *L = newNode;
+        *L = new_node;
     }
     else
     {
@@ -145,7 +145,7 @@ void insertLastLinkedListInt(LinkedListInt **L, int value)
         {
             temp = temp->next;
         }
-        temp->next = newNode;
+        temp->next = new_node;
     }
 }
 
@@ -155,7 +155,6 @@ void insertLastLinkedListInt(LinkedListInt **L, int value)
         posisi idx di linked list L. Jika idx = 0, node baru
         ditambahkan di awal. Jika idx > panjang list, tidak ada
         perubahan.
-
 */
 void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
 {
@@ -165,8 +164,8 @@ void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
     }
     else
     {
-        LinkedListInt *newNode;
-        createLinkedListInt(&newNode, value);
+        LinkedListInt *new_node;
+        createLinkedListInt(&new_node, value);
         LinkedListInt *temp = *L;
         for (int i = 0; i < idx - 1 && temp != NULL; i++)
         {
@@ -174,8 +173,8 @@ void insertAtLinkedListInt(LinkedListInt **L, int value, int idx)
         }
         if (temp != NULL)
         {
-            newNode->next = temp->next;
-            temp->next = newNode;
+            new_node->next = temp->next;
+            temp->next = new_node;
         }
     }
 }

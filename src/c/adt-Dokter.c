@@ -22,13 +22,20 @@ void createDatabaseDokter(DatabaseDokter *db_dokter)
 
 /* ************ Getter ************ */
 
-/* Mengembalikan indeks linear ruangan tempat dokter ke-i berada */
+/*I.S. db_dokter terdefinisi dan indeks i valid.
+  F.S. Mengembalikan ruangan dokter dari dokter ke-i di DatabaseDokter
+*/
 int ruanganDokter(DatabaseDokter *db_dokter, int i)
 {
     return db_dokter->dokter[i].ruang;
 }
 
-/* Mengembalikan string posisi ruangan dokter ke-i dalam format 'A1', 'B3', dst, atau "-" jika belum punya ruangan */
+/* I.S. Denah ruangan d, database dokter db_dokter, dan indeks
+       dokter i tersedia.
+  F.S. Mengembalikan representasi string dari ruangan dokter
+       (misal "A1", "B2"), atau "-" jika dokter belum memiliki
+       ruangan.
+ */
 char *ruanganDokterStr(Denah *d, DatabaseDokter *db_dokter, int i)
 {
     static char ruanganStr[20];
@@ -83,6 +90,9 @@ void addNewDokter(DatabaseDokter *db_dokter, Pengguna *p, int aura)
 /* *** Skema Searching *** */
 
 /* Mengirim indeks dokter dengan username yang sesuai, atau IDX_UNDEFF jika tidak ditemukan */
+/* I.S. db_dokter berisi data dokter, dan username    adalah string yang dicari.
+F.S. Mengembalikan indeks dokter dengan username yang cocok. Jika tidak ditemukan, mengembalikan IDX_UNDEFF.
+*/
 int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username)
 {
     for (int i = 0; i < db_dokter->jumlah; i++)
@@ -108,8 +118,10 @@ int searchDokterById(DatabaseDokter *db_dokter, int id_dokter)
     return IDX_UNDEFF;
 }
 
-/* Mengirim indeks linear ruangan tempat dokter berada berdasarkan pengguna saat ini,
-   atau IDX_UNDEFF jika tidak ditemukan */
+/*
+I.S. db_pengguna_dokter berisi data dokter, dan id_dokter adalah ID yang dicari.
+F.S. Mengembalikan indeks dokter dengan ID yang cocok. Jika tidak ditemukan, mengembalikan IDX_UNDEFF.
+*/
 int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user)
 {
     for (int r = 0; r < denah_rs->baris; r++)

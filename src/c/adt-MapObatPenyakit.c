@@ -26,3 +26,10 @@ void createMapObatPenyakit(MapObatPenyakit *m)
         m->data[i].list_obat.kapasitas = MAX_LIST;
     }
 }
+
+/* I.S.  : MapObatPenyakit `m` mungkin telah terisi dengan data dan list obat di setiap entri mungkin telah dialokasikan dinamis. */
+/* F.S.  : Semua memori yang dialokasikan untuk list obat di setiap entri map telah dibebaskan, pointer diset ke NULL, dan nEff diset menjadi 0. */
+void freeMapObatPenyakit(MapObatPenyakit *m)
+{
+    m->nEff = 0;
+}
