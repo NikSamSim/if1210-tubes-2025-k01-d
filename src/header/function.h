@@ -50,7 +50,6 @@ void createMapObatPenyakit(MapObatPenyakit *map);
 /* *** ADT Obat *** */
 void createDatabaseObat(DatabaseObat *db_pengguna);
 Obat getObatById(DatabaseObat *db_pengguna, int id);
-void printObat(DatabaseObat db_pengguna);
 void printListObat(ListObat *lo);
 int searchObat(DatabaseObat *db_obat, int id_obat);
 void freeDatabaseObat(DatabaseObat *db_pengguna);
@@ -129,7 +128,9 @@ void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, b
 /* *** Modul Denah *** */
 void lihatDenah(Denah d, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_login);
-void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user);
+void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
+void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
+void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Exit *** */
 void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *db_penggunaOP, Manager *manager, boolean *status);

@@ -154,7 +154,7 @@ int main(int argc, char *argv[])
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
         {
-            lihatSeluruhAntrian(d, db_pengguna, db_pasien, &current_user);
+            lihatSeluruhAntrian(d, db_pengguna, db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         // F10 - Tambah Dokter
@@ -216,6 +216,17 @@ int main(int argc, char *argv[])
             while (getchar() != '\n')
                 ;
             break;
+        }
+        // B02 - Denah Dinamis
+        else if (strcmp(perintah, "UBAH_DENAH") == 0)
+        {
+            ubahDenah(&d, &db_dokter, &current_user, &status_login);
+            clearInputBuffer();
+        }
+        else if (strcmp(perintah, "PINDAH_DOKTER") == 0)
+        {
+            pindahDokter(&d, &current_user, &status_login);
+            clearInputBuffer();
         }
         // B04 - Banarich
         else if (strcmp(perintah, "LIHAT_DOMPET") == 0)
