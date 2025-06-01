@@ -192,10 +192,10 @@ void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengg
 void help(Pengguna *current_user,
           Manager *manager,
           DatabaseDokter *db_dokter,
-          DatabasePasien *db_pengguna_pasien);
+          DatabasePasien *db_pasien);
 int hitungManager(Manager *manager);
 int hitungDokter(DatabaseDokter *db_dokter);
-int hitungPasien(DatabasePasien *db_pengguna_pasien);
+int hitungPasien(DatabasePasien *db_pasien);
 void logout(boolean *status_login, Pengguna *current_user);
 
 /* *** Modul Utils *** */
