@@ -144,7 +144,8 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
         return;
     }
 
-    int idx = searchPasienByUsername(db_pasien, current_user->username);
+    int idx = searchPasienById(db_pasien, current_user->id);
+    printf("%d, id %d, %s\n", idx, db_pasien->pasien[idx].data->id, db_pasien->pasien[idx].data->username);
 
     if (idx == IDX_UNDEFF)
     {
@@ -153,11 +154,6 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     }
 
     Pasien *current_pasien = &db_pasien->pasien[idx];
-    if (db_pasien->pasien[idx].nyawa <= 0)
-    {
-        deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
-        return;
-    }
 
     ListObat *inventory = &current_pasien->inventory;
     Stack *perut = &current_pasien->perut;

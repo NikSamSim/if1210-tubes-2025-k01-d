@@ -64,8 +64,8 @@ int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
 int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
 void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
-void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien);
-void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien);
+void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const int indeks_pasien);
+void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, const int indeks_pasien);
 void freeRiwayatPenyakit(Pasien *p);
 void freeDatabasePasien(DatabasePasien *db_pasien);
 
