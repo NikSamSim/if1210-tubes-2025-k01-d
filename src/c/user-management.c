@@ -231,9 +231,9 @@ int hitungDokter(DatabaseDokter *db_dokter)
 
 /* Helper */
 /* Mengembalikan jumlah total pasien dalam database */
-int hitungPasien(DatabasePasien *db_pengguna_pasien)
+int hitungPasien(DatabasePasien *db_pasien)
 {
-    return db_pengguna_pasien->jumlah;
+    return db_pasien->jumlah;
 }
 
 /* Helper */
@@ -256,7 +256,8 @@ void helpGuest()
     printf("\n=========== HELP ===========\n\n");
     printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n");
     printf("    1. LOGIN   : Masuk ke dalam akun yang sudah terdaftar\n");
-    printf("    2. REGISTER: Membuat akun baru\n\n");
+    printf("    2. REGISTER: Membuat akun baru\n");
+    printf("    3. EXIT    : Keluar dari program\n\n");
     helpFootnote();
 }
 
@@ -330,20 +331,17 @@ void helpPasien(char *username)
     printf("    4. LIHAT_AKUN     : Menampilkan informasi detail akun kamu (nama, role, dll.)\n");
     printf("    5. LIHAT_DENAH    : Menampilkan denah rumah sakit dalam bentuk grid\n");
     printf("    6. LIHAT_RUANGAN  : Menampilkan detail ruangan tertentu\n");
-    printf("    7. DAFTAR_CHECKUP : Mendaftarkan diri untuk pemeriksaan check-up\n");
-    printf("    8. ANTRIAN        : Melihat status antrian kamu (dokter, ruangan, posisi)\n");
-    printf("    9. SKIP_ANTRIAN   : Meminta untuk melewati giliran dalam antrian\n");
-    printf("   10. CANCEL_ANTRIAN : Membatalkan pendaftaran antrian kamu (keluar dari antrian)\n");
-    printf("   11. MINUM_OBAT     : Meminum obat yang ada di inventory sesuai urutan dokter\n");
-    printf("   12. PULANGDOK      : Memeriksa apakah kamu sudah boleh pulang setelah obat selesai\n");
-    printf("   13. PENAWAR        : Mengeluarkan obat terakhir dari perut kembali ke inventory\n");
-    printf("   14. GACHA_GAMING   : Bermain mini-game gacha untuk hadiah\n");
-    printf("   15. LIHAT_DOMPET   : Menampilkan saldo dan riwayat transaksi dompet kamu\n");
-    printf("   16. LUPA_PASSWORD  : Mengganti password jika lupa, dengan memverifikasi kode unik\n");
-    printf("   17. HELP           : Menampilkan daftar command dan deskripsi singkat\n");
-    printf("   18. LOGOUT         : Keluar dari akun (akhiri sesi login)\n");
-    printf("   19. SAVE           : Menyimpan perubahan data ke file eksternal\n");
-    printf("   20. EXIT           : Keluar dari program\n\n");
+    printf("    7. SKIP_ANTRIAN   : Meminta untuk melewati giliran dalam antrian\n");
+    printf("    8. CANCEL_ANTRIAN : Membatalkan pendaftaran antrian kamu (keluar dari antrian)\n");
+    printf("    9. MINUM_OBAT     : Meminum obat yang ada di inventory sesuai urutan dokter\n");
+    printf("   10. PULANGDOK      : Memeriksa apakah kamu sudah boleh pulang setelah obat selesai\n");
+    printf("   11. PENAWAR        : Mengeluarkan obat terakhir dari perut kembali ke inventory\n");
+    printf("   12. GACHA_GAMING   : Bermain mini-game gacha untuk hadiah\n");
+    printf("   13. LIHAT_DOMPET   : Menampilkan saldo dan riwayat transaksi dompet kamu\n");
+    printf("   14. LUPA_PASSWORD  : Mengganti password jika lupa, dengan memverifikasi kode unik\n");
+    printf("   15. HELP           : Menampilkan daftar command dan deskripsi singkat\n");
+    printf("   16. SAVE           : Menyimpan perubahan data ke file eksternal\n");
+    printf("   17. EXIT           : Keluar dari program\n\n");
     helpFootnote();
 }
 
@@ -353,7 +351,7 @@ void helpPasien(char *username)
 void help(Pengguna *current_user,
           Manager *manger,
           DatabaseDokter *db_dokter,
-          DatabasePasien *db_pengguna_pasien)
+          DatabasePasien *db_pasien)
 {
     if (strcmp(current_user->role, "") == 0)
     {
@@ -361,7 +359,7 @@ void help(Pengguna *current_user,
     }
     else if (strcmp(current_user->role, "manager") == 0)
     {
-        helpManager(current_user->username, manger, db_dokter, db_pengguna_pasien);
+        helpManager(current_user->username, manger, db_dokter, db_pasien);
     }
     else if (strcmp(current_user->role, "dokter") == 0)
     {
