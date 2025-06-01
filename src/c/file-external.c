@@ -770,17 +770,18 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *dbDok, Databas
 
         idx = 0;
         int dokterId = ambilAngka(line, &idx);
+        int indeks_dokter = searchDokterById(dbDok, dokterId);
 
         if (dokterId != 0)
         {
-            for (int j = 0; j < dbDok->jumlah; j++)
+            if (indeks_dokter == IDX_UNDEFF)
             {
-                if (dbDok->dokter[j].data->id == dokterId)
-                {
-                    d->grid[x][y].dokter = &dbDok->dokter[j];
-                    dbDok->dokter[j].ruang = i;
-                    break;
-                }
+                printf("Dokter dengan ID %d tidak ditemukan.\n", dokterId);
+            }
+            else
+            {
+                d->grid[x][y].dokter = &dbDok->dokter[indeks_dokter];
+                dbDok->dokter[indeks_dokter].ruang = i;
             }
         }
 
@@ -967,30 +968,16 @@ void saveConfig(Denah *d, DatabasePasien *dbPasien, char *nama_folder_tutup)
                 }
                 else
                 {
-                    if (isQueueEmpty(&d->grid[i][j].pasien))
+                    while (!isQueueEmpty(&d->grid[i][j].pasien))
                     {
-                        fprintf(fp, "0 ");
-                    }
-                    else
-                    {
-                        while (!isQueueEmpty(&d->grid[i][j].pasien))
-                        {
-                            int id_pasien = dequeue(&d->grid[i][j].pasien);
-                            fprintf(fp, "%d ", id_pasien);
-                        }
+                        int id_pasien = dequeue(&d->grid[i][j].pasien);
+                        fprintf(fp, "%d ", id_pasien);
                     }
 
-                    if (isQueueEmpty(&d->grid[i][j].antrian))
+                    while (!isQueueEmpty(&d->grid[i][j].antrian))
                     {
-                        fprintf(fp, "0 ");
-                    }
-                    else
-                    {
-                        while (!isQueueEmpty(&d->grid[i][j].antrian))
-                        {
-                            int id_pasien = dequeue(&d->grid[i][j].antrian);
-                            fprintf(fp, "%d ", id_pasien);
-                        }
+                        int id_pasien = dequeue(&d->grid[i][j].antrian);
+                        fprintf(fp, "%d ", id_pasien);
                     }
                 }
             }

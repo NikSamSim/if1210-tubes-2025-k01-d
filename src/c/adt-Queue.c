@@ -65,11 +65,11 @@ int sizeQueue(Queue *q)
 
 /* ************ Operasi Tambah/Hapus ************ */
 
-/* Menambahkan elemen bernilai value ke bagian belakang queue */
-void enqueue(Queue *q, int value)
+/* Menambahkan elemen id ke bagian belakang queue */
+void enqueue(Queue *q, int id)
 {
     LinkedListInt *newNode;
-    createLinkedListInt(&newNode, value);
+    createLinkedListInt(&newNode, id);
     if (isQueueEmpty(q))
     {
         q->idx_head = newNode;
@@ -94,7 +94,7 @@ int dequeue(Queue *q)
     else
     {
         LinkedListInt *temp = q->idx_head;
-        int value = temp->infoint;
+        int id = temp->infoint;
         q->idx_head = q->idx_head->next;
         if (q->size == 1)
         {
@@ -102,7 +102,7 @@ int dequeue(Queue *q)
         }
         free(temp);
         q->size--;
-        return value;
+        return id;
     }
 }
 

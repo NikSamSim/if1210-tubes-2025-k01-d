@@ -333,12 +333,32 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
 
     if (current_pasien->nyawa == 3 && length > 0)
     {
+        // Mengatur ulang informasi pasien
+        current_pasien->suhu_tubuh = 0;
+        current_pasien->tekanan_darah_sistolik = 0;
+        current_pasien->tekanan_darah_diastolik = 0;
+        current_pasien->detak_jantung = 0;
+        current_pasien->saturasi_oksigen = 0;
+        current_pasien->kadar_gula_darah = 0;
+        current_pasien->tinggi_badan = 0;
+        current_pasien->kadar_kolesterol = 0;
+        current_pasien->trombosit = 0;
+        current_pasien->status_checkup = 0;
         freeStack(&current_pasien->perut);
+        freeRiwayatPenyakit(current_pasien);
+
+        // Menentukan row dan col ruangan
         int row = idx_ruangan_pasien / d->kolom;
         int col = idx_ruangan_pasien % d->kolom;
+
+        // Menambahkan aura dokter
         d->grid[row][col].dokter->aura++;
+
+        // Mengatur ulang antrian
+        int id_pasien_masuk = dequeue(&d->grid[row][col].antrian);
+        enqueue(&d->grid[row][col].pasien, id_pasien_masuk);
         dequeue(&d->grid[row][col].pasien);
-        current_pasien->status_checkup = 0;
+
         printf("Selamat! Anda sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;

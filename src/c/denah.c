@@ -325,7 +325,7 @@ void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login)
         col_asal = atoi(&asal[1]) - 1;
         if (row_asal < 0 || row_asal >= d->baris || col_asal < 0 || col_asal >= d->kolom)
         {
-            printf("Kode ruangan asal tidak valid. Silakan masukkan ulang.\n");
+            printf("Kode ruangan asal tidak valid. Silakan masukkan ulang.\n\n");
         }
     } while (row_asal < 0 || row_asal >= d->baris || col_asal < 0 || col_asal >= d->kolom);
     do
