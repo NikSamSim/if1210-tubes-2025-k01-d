@@ -37,7 +37,6 @@ void deleteAtLinkedListInt(LinkedListInt **L, int idx, int *value);
 void createListObat(ListObat *l);
 boolean isListObatEmpty(ListObat *l);
 boolean isIdxListObatValid(ListObat *l, int idx);
-void printListObat(ListObat *lo);
 void insertFirstListObat(ListObat *l, Obat val);
 void insertAtListObat(ListObat *l, Obat *val, int idx);
 void insertLastListObat(ListObat *l, Obat *val);
@@ -50,7 +49,6 @@ void createMapObatPenyakit(MapObatPenyakit *map);
 /* *** ADT Obat *** */
 void createDatabaseObat(DatabaseObat *db_pengguna);
 Obat getObatById(DatabaseObat *db_pengguna, int id);
-void printListObat(ListObat *lo);
 int searchObat(DatabaseObat *db_obat, int id_obat);
 void freeDatabaseObat(DatabaseObat *db_pengguna);
 

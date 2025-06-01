@@ -175,61 +175,58 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     }
 
     printf("\n============ DAFTAR OBAT ============\n");
-    printListObat(inventory);
+    for (int i = 0; i < inventory->jumlah; i++)
+    {
+        printf("%d. %s\n", i + 1, inventory->data[i].nama);
+    }
 
     int x;
+    // Loop hingga masukan benar
     do
     {
         printf("Pilih obat untuk diminum (-1 untuk batal): ");
         scanf("%d", &x);
-        if (x < 0 || x > inventory->jumlah - 1)
+        if (x == IDX_UNDEFF)
         {
-            printf("Pilihan nomor tidak tersedia!\n");
-            clearInputBuffer();
+            printf("Aksi minum obat dibatalkan!\n");
+            return;
         }
     } while (x < 0 || x > inventory->jumlah);
     x--;
 
     // Jika pilihan obat benar
-    if (x == IDX_UNDEFF)
+    Obat obat_diminum = current_pasien->inventory.data[x];
+    printf("%s\n", obat_diminum.nama);
+
+    push(perut, obat_diminum);
+    printf("\nGLEKGLEKGLEK... ");
+    printf("Obat %s\n", inventory->data[x].nama);
+    printf("berhasil diminum!!!\n");
+    Obat obat_dihapus;
+    deleteAtListObat(inventory, &obat_dihapus, x);
+
+    int indeks_penyakit = searchPenyakitByNama(db_penyakit, current_pasien->riwayat_penyakit);
+    int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
+    ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
+
+    int indeks_obat_diperut = lengthStack(&current_pasien->perut) - 1;
+
+    // Penyakit dan obatnya pasti ditemukan
+    if (obat_dihapus.id != list_obat_dokter->data[indeks_obat_diperut].id)
     {
-        printf("Aksi minum obat dibatalkan!\n");
+        printf("\nGawat! Anda salah minum obat!\n");
+        current_pasien->nyawa--;
+        printf("Sisa nyawa: ");
+        printNyawa(current_pasien->nyawa);
     }
-    else
+
+    if (current_pasien->nyawa == 0)
     {
-        Obat obat_diminum = current_pasien->inventory.data[x];
-        printf("%s\n", obat_diminum.nama);
-
-        push(perut, obat_diminum);
-        printf("\nGLEKGLEKGLEK... ");
-        printf("Obat %s\n", inventory->data[x].nama);
-        printf("berhasil diminum!!!\n");
-        Obat obat_dihapus;
-        deleteAtListObat(inventory, &obat_dihapus, x);
-
-        int indeks_penyakit = searchPenyakitByNama(db_penyakit, current_pasien->riwayat_penyakit);
-        int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
-        ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
-
-        int indeks_obat_diperut = lengthStack(&current_pasien->perut) - 1;
-
-        // Penyakit dan obatnya pasti ditemukan
-        if (obat_dihapus.id != list_obat_dokter->data[indeks_obat_diperut].id)
-        {
-            printf("\nGawat! Anda salah minum obat!\n");
-            current_pasien->nyawa--;
-            printf("Sisa nyawa: ");
-            printNyawa(current_pasien->nyawa);
-        }
-
-        if (current_pasien->nyawa == 0)
-        {
-            deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
-            logout(status_login, current_user);
-            printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
-        }
-        clearInputBuffer();
+        deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
+        logout(status_login, current_user);
+        printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
     }
+    clearInputBuffer();
 }
 
 /* *** Prosedur pasien minum penawar untuk mengeluarkan obat dari perut *** */
@@ -348,7 +345,10 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
 
     printf("Maaf, tapi kamu masih belum bisa pulang!\n");
     printf("\nUrutan peminuman obat yang diharapkan:\n");
-    printListObat(list_obat_dokter);
+    for (int i = 0; i < list_obat_dokter->jumlah; i++)
+    {
+        printf("%d. %s\n", i + 1, list_obat_dokter->data[i].nama);
+    }
 
     printf("\nUrutan obat yang kamu minum:\n");
     if (isStackEmpty(&current_pasien->perut))

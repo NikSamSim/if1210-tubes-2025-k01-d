@@ -134,19 +134,6 @@ void deleteAtListObat(ListObat *l, Obat *val, int idx)
 
 /* ************ Operasi lain ************ */
 
-/* Mencetak list obat ke layar */
-/* I.S. lo terdefinisi.
-   F.S. Menampilkan seluruh nama obat dalam list ke layar,
-       dalam format bernomor urut mulai dari 1.
-*/
-void printListObat(ListObat *lo)
-{
-    for (int i = 0; i < lo->jumlah; i++)
-    {
-        printf("%d. %s\n", i + 1, lo->data[i].nama);
-    }
-}
-
 /* ************ Destruktor ************ */
 
 /* Dealokasi memori yang digunakan list */
