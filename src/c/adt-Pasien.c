@@ -164,24 +164,10 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 
 /* ************ Skema Delete ************ */
 
-/* Menghapus pasien dari database dan pengguna terkait di database pengguna */
-/* I.S. db_pengguna, db_pasien terdefinisi, indeks_pasien valid */
-/* F.S. Pasien di indeks_pasien dan pengguna terkait dihapus dari database */
-void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien)
-{
-    int indeks_pengguna_dihapus = searchUserByUsername(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
-    deleteUser(db_pengguna, indeks_pengguna_dihapus);
-    for (int i = indeks_pasien; i < db_pasien->jumlah - 1; i++)
-    {
-        db_pasien->pasien[i] = db_pasien->pasien[i + 1];
-    }
-    db_pasien->jumlah--;
-}
-
 /* Menghapus pasien dari ruangan/antrian dan database */
 /* I.S. semua parameter valid dan pasien mungkin berada di ruangan atau antrian */
 /* F.S. Pasien dihapus dari ruangan/antrian dan database */
-void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien)
+void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, const int indeks_pasien)
 {
     int idx_ruangan_pasien = indeksRuanganPasien(denah_rs, current_pasien);
     int row = idx_ruangan_pasien / denah_rs->kolom;
@@ -221,7 +207,8 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
         // else: Pasien tidak berada di luar antrian, tidak dilakukan proses penghapusan dari antrian
     }
 
-    deletePasienFromDatabase(db_pengguna, db_pasien, indeks_pasien);
+    int indeks_pengguna_dihapus = searchUserByUsername(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
+    deleteUser(db_pengguna, indeks_pengguna_dihapus);
 }
 
 /* ************ Destruktor ************ */
