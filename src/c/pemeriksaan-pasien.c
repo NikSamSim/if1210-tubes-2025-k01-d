@@ -189,7 +189,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
 
     if (current_user->banarich < ruangan->dokter->biaya)
     {
-        printf("Maaf Banarich kamu tidak cukup!\n");
+        printf("\nMaaf Banarich kamu tidak cukup!\n");
         printf("Silakan pilih dokter lain atau mainkan mesin gacha!\n");
         return;
     }

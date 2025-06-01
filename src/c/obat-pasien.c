@@ -103,11 +103,11 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
     {
         printf("Pasien memiliki penyakit %s\n", namaPenyakit);
         printf("Obat yang harus diberikan:\n");
-        for (int j = 0; j < m->data[indeks_penyakit_map].list_obat.jumlah; j++)
+        copyListObat(m->data[indeks_penyakit_map].list_obat, &pasien->inventory);
+        for (int j = 0; j < pasien->inventory.jumlah; j++)
         {
-            printf("%d. %s\n", j + 1, m->data[indeks_penyakit_map].list_obat.data[j].nama);
+            printf("%d. %s\n", j + 1, pasien->inventory.data[j].nama);
         }
-        pasien->inventory = m->data[indeks_penyakit_map].list_obat;
     }
 }
 
@@ -196,7 +196,6 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
 
     // Jika pilihan obat benar
     Obat obat_diminum = current_pasien->inventory.data[x];
-    printf("%s\n", obat_diminum.nama);
 
     push(perut, obat_diminum);
     printf("\nGLEKGLEKGLEK... ");
@@ -206,13 +205,25 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     deleteAtListObat(inventory, &obat_dihapus, x);
 
     int indeks_penyakit = searchPenyakitByNama(db_penyakit, current_pasien->riwayat_penyakit);
+    if (indeks_penyakit == IDX_UNDEFF)
+    {
+        printf("Penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+    }
+
     int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
-    ListObat *list_obat_dokter = &m->data[indeks_penyakit_map].list_obat;
+    if (indeks_penyakit_map == IDX_UNDEFF)
+    {
+        printf("Obat untuk penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+    }
+
+    ListObat list_obat_dokter;
+    createListObat(&list_obat_dokter);
+    copyListObat(m->data[indeks_penyakit_map].list_obat, &list_obat_dokter);
 
     int indeks_obat_diperut = lengthStack(&current_pasien->perut) - 1;
 
     // Penyakit dan obatnya pasti ditemukan
-    if (obat_dihapus.id != list_obat_dokter->data[indeks_obat_diperut].id)
+    if (obat_dihapus.id != list_obat_dokter.data[indeks_obat_diperut].id)
     {
         printf("\nGawat! Anda salah minum obat!\n");
         current_pasien->nyawa--;
@@ -223,8 +234,8 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     if (current_pasien->nyawa == 0)
     {
         deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
-        logout(status_login, current_user);
         printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
+        logout(status_login, current_user);
     }
     clearInputBuffer();
 }
@@ -236,7 +247,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
  *         Nyawa pasien bertambah maksimal 3.
  * Proses : Mengeluarkan obat terakhir yang diminum dari perut pasien dan memasukkannya kembali ke inventory,
  *          serta menambah nyawa pasien jika masih kurang dari maksimum (3). */
-void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+void minumPenawar(DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Pengguna *current_user, boolean *status_login)
 {
     if (!validasiAkses(current_user, status_login, "pasien"))
     {
@@ -250,9 +261,9 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
         printf("Data pasien milik Anda tidak ditemukan.\n");
         return;
     }
-    Pasien *pasien = &db_pasien->pasien[idx];
-    ListObat *inventory = &pasien->inventory;
-    Stack *perut = &pasien->perut;
+    Pasien *current_pasien = &db_pasien->pasien[idx];
+    ListObat *inventory = &current_pasien->inventory;
+    Stack *perut = &current_pasien->perut;
 
     if (isStackEmpty(perut))
     {
@@ -260,20 +271,46 @@ void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *st
     }
     else
     {
-        Obat obat;
-        pop(perut, &obat);
-        insertLastListObat(inventory, &obat);
+        int indeks_obat_diperut = lengthStack(&current_pasien->perut) - 1;
+
+        // Mengeluarkan dari perut dan mengembalikan obat ke inventory
+        Obat obat_dikeluarkan;
+        pop(perut, &obat_dikeluarkan);
+        insertLastListObat(inventory, obat_dikeluarkan);
         printf("Uwekkk!!! ");
-        printf("Obat %s\n", obat.nama);
+        printf("Obat %s\n", obat_dikeluarkan.nama);
         printf("keluar dan kembali ke inventory\n");
 
-        if (pasien->nyawa < 3)
+        // Cek apakah obat yang dikeluarkan sudah pada urutan minum yang benar
+        int indeks_penyakit = searchPenyakitByNama(db_penyakit, current_pasien->riwayat_penyakit);
+        if (indeks_penyakit == IDX_UNDEFF)
         {
-            pasien->nyawa++;
+            printf("Penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
         }
 
+        int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
+        if (indeks_penyakit_map == IDX_UNDEFF)
+        {
+            printf("Obat untuk penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+        }
+
+        ListObat list_obat_dokter;
+        createListObat(&list_obat_dokter);
+        copyListObat(m->data[indeks_penyakit_map].list_obat, &list_obat_dokter);
+
+        if (obat_dikeluarkan.id != list_obat_dokter.data[indeks_obat_diperut].id)
+        {
+            if (current_pasien->nyawa < 3)
+            {
+                current_pasien->nyawa++;
+            }
+        }
+        else
+        {
+            printf("Obat yang dikeluarkan sudah diminum pada urutan yang benar! Nyawa tidak bertambah.\n");
+        }
         printf("Sisa nyawa: ");
-        printNyawa(pasien->nyawa);
+        printNyawa(current_pasien->nyawa);
     }
 }
 
@@ -355,9 +392,12 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
         d->grid[row][col].dokter->aura++;
 
         // Mengatur ulang antrian
-        int id_pasien_masuk = dequeue(&d->grid[row][col].antrian);
-        enqueue(&d->grid[row][col].pasien, id_pasien_masuk);
         dequeue(&d->grid[row][col].pasien);
+        if (!isQueueEmpty(&d->grid[row][col].antrian))
+        {
+            int id_pasien_masuk = dequeue(&d->grid[row][col].antrian);
+            enqueue(&d->grid[row][col].pasien, id_pasien_masuk);
+        }
 
         printf("Selamat! Anda sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();

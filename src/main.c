@@ -5,6 +5,8 @@
 #include "header/adt.h"
 #include "header/boolean.h"
 
+int jumlah_save = 0;
+
 int main(int argc, char *argv[])
 {
     // Input Folder Buka
@@ -154,7 +156,7 @@ int main(int argc, char *argv[])
         // F09 - Lihat Antrian
         else if (strcmp(perintah, "LIHAT_SEMUA_ANTRIAN") == 0)
         {
-            lihatSeluruhAntrian(d, db_pengguna, db_pasien, &current_user, &status_login);
+            lihatSeluruhAntrian(&d, &db_pengguna, &db_pasien, &current_user, &status_login);
             clearInputBuffer();
         }
         // F10 - Tambah Dokter
@@ -200,7 +202,7 @@ int main(int argc, char *argv[])
         // F17 - Minum Penawar
         else if (strcmp(perintah, "PENAWAR") == 0)
         {
-            minumPenawar(&db_pasien, &current_user, &status_login);
+            minumPenawar(&db_pasien, &db_penyakit, &map_obat_penyakit, &current_user, &status_login);
         }
         // D04 - Save
         else if (strcmp(perintah, "SAVE") == 0)

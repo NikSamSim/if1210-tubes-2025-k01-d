@@ -38,9 +38,11 @@ void createListObat(ListObat *l);
 boolean isListObatEmpty(ListObat *l);
 boolean isIdxListObatValid(ListObat *l, int idx);
 void insertFirstListObat(ListObat *l, Obat val);
-void insertAtListObat(ListObat *l, Obat *val, int idx);
-void insertLastListObat(ListObat *l, Obat *val);
+void insertAtListObat(ListObat *l, Obat val, int idx);
+void insertLastListObat(ListObat *l, Obat val);
+void deleteFirstListObat(ListObat *l);
 void deleteAtListObat(ListObat *l, Obat *val, int idx);
+void copyListObat(ListObat l_in, ListObat *l_out);
 void freeListObat(ListObat *l);
 
 /* *** ADT MapObatPenyakit *** */
@@ -48,10 +50,11 @@ void createMapObatPenyakit(MapObatPenyakit *map);
 void freeMapObatPenyakit(MapObatPenyakit *m);
 
 /* *** ADT Obat *** */
-void createDatabaseObat(DatabaseObat *db_pengguna);
-Obat getObatById(DatabaseObat *db_pengguna, int id);
+void createDatabaseObat(DatabaseObat *db_obat);
+void addObat(DatabaseObat *db_obat, Obat obat);
+Obat getObatById(DatabaseObat *db_obat, int id);
 int searchObat(DatabaseObat *db_obat, int id_obat);
-void freeDatabaseObat(DatabaseObat *db_pengguna);
+void freeDatabaseObat(DatabaseObat *db_obat);
 
 /* *** ADT Pasien *** */
 void createDatabasePasien(DatabasePasien *db_pasien);
@@ -59,19 +62,19 @@ void addNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru);
 int searchPasienByUsername(DatabasePasien *db_pasien, const char *username);
 int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
 int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
-void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
-void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
+void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
+void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, int indeks_pasien);
 void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, int indeks_pasien);
 void freeRiwayatPenyakit(Pasien *p);
 void freeDatabasePasien(DatabasePasien *db_pasien);
 
 /* *** ADT Penyakit *** */
-void createDatabasePenyakit(DatabasePenyakit *db_pengguna);
+void createDatabasePenyakit(DatabasePenyakit *db_penyakit);
 int searchPenyakitByNama(DatabasePenyakit *db_penyakit, const char *nama_penyakit);
 int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit);
 int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int id);
-void freeDatabasePenyakit(DatabasePenyakit *db_pengguna);
+void freeDatabasePenyakit(DatabasePenyakit *db_penyakit);
 
 /* *** ADT Queue *** */
 void createQueue(Queue *q);
@@ -107,14 +110,14 @@ boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna);
 int lastIdxUser(DatabasePengguna *db_pengguna);
 void addNewUser(DatabasePengguna *db_pengguna, Pengguna p);
 int searchUserByUsername(DatabasePengguna *db_pengguna, const char *username);
-void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
+void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void deleteUser(DatabasePengguna *db_pengguna, int idx);
 void freeDatabasePengguna(DatabasePengguna *db_pengguna);
 
 /* *** Modul Antrian Pasien *** */
-void antrianSaya(Denah denah_rs, DatabasePasien db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
-void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
-void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_pengguna_pasien, Pengguna *current_user, boolean *status_login);
+void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
+void skipAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Cari Database *** */
 void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
@@ -128,7 +131,7 @@ void assignDokter(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, b
 /* *** Modul Denah *** */
 void lihatDenah(Denah d, boolean *status_login);
 void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_login);
-void lihatSeluruhAntrian(Denah d, DatabasePengguna db_pengguna, DatabasePasien db_pasien, Pengguna *current_user, boolean *status_login);
+void lihatSeluruhAntrian(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login);
 
@@ -138,16 +141,16 @@ void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
 /* *** Modul File External *** */
 void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager);
 void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, const char *nama_folder_tutup);
-void loadObat(const char *folder_name, DatabaseObat *db_pengguna);
+void loadObat(const char *folder_name, DatabaseObat *db_obat);
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup);
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup);
-void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *map_obat_penyakit);
+void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit);
 void saveObatPenyakit(MapObatPenyakit *map_obat_penyakit, const char *nama_folder_tutup);
-void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_penggunaDok, DatabasePengguna *db_penggunaUser, DatabasePasien *db_penyakitasien, DatabaseObat *db_penggunaObat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
-void saveConfig(Denah *d, DatabasePasien *db_penyakitasien, char *nama_folder_tutup);
+void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, DatabasePengguna *db_penggunaUser, DatabasePasien *db_pasien, DatabaseObat *db_obatbat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
+void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);
-void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager);
+void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit, Manager *manager);
 
 /* *** Modul Finance *** */
 unsigned int nextRandom();
@@ -178,7 +181,7 @@ void lihatDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *sta
 /* *** Modul Obat Pasien *** */
 void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, MapObatPenyakit *m, boolean *status_login);
 void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_pengguna, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void minumPenawar(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
+void minumPenawar(DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Pengguna *current_user, boolean *status_login);
 void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Pemeriksaan Pasien *** */

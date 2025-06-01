@@ -14,11 +14,11 @@
 
 /* I.S. sembarang */
 /* F.S. terbentuk DatabasePenyakit kosong dengan kapasitas MAX_CAPACITY */
-void createDatabasePenyakit(DatabasePenyakit *db_pengguna)
+void createDatabasePenyakit(DatabasePenyakit *db_penyakit)
 {
-    db_pengguna->data = (Penyakit *)malloc(sizeof(Penyakit) * MAX_CAPACITY);
-    db_pengguna->jumlah = 0;
-    db_pengguna->kapasitas = MAX_CAPACITY;
+    db_penyakit->data = (Penyakit *)malloc(sizeof(Penyakit) * MAX_CAPACITY);
+    db_penyakit->jumlah = 0;
+    db_penyakit->kapasitas = MAX_CAPACITY;
 }
 
 /* ************ Operasi Pencarian ************ */
@@ -77,10 +77,10 @@ int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit)
 /* ************ Destruktor ************ */
 
 /* Membebaskan memori yang dialokasikan untuk DatabasePenyakit */
-void freeDatabasePenyakit(DatabasePenyakit *db_pengguna)
+void freeDatabasePenyakit(DatabasePenyakit *db_penyakit)
 {
-    free(db_pengguna->data);
-    db_pengguna->data = NULL;
-    db_pengguna->jumlah = 0;
-    db_pengguna->kapasitas = 0;
+    free(db_penyakit->data);
+    db_penyakit->data = NULL;
+    db_penyakit->jumlah = 0;
+    db_penyakit->kapasitas = 0;
 }

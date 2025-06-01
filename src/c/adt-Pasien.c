@@ -85,7 +85,7 @@ int searchPasienById(DatabasePasien *db_pasien, int id_pasien)
 /* I.S. db_pasien terisi, penyakit adalah string nama penyakit yang dicari */
 /* F.S. Mengembalikan TRUE jika ada pasien yang memiliki riwayat penyakit tersebut, FALSE jika tidak */
 /* Proses : Melakukan pencarian linear pada array pasien berdasarkan riwayat penyakit */
-void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
 {
     for (int row = 0; row < denah_rs.baris; row++)
     {
@@ -112,9 +112,9 @@ void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pengguna_pasien, P
 }
 
 /* Mencari posisi pasien di dalam ruangan, mengembalikan indeks ruangan dan posisi pasien */
-/* I.S. denah_rs dan db_pengguna_pasien terdefinisi, pasien_dicari valid */
+/* I.S. denah_rs dan db_pasien terdefinisi, pasien_dicari valid */
 /* F.S. ruangan dan posisi diisi jika pasien ditemukan, tidak berubah jika tidak ditemukan */
-void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
+void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi)
 {
     for (int row = 0; row < denah_rs.baris; row++)
     {
@@ -199,6 +199,12 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
         int indeks_pasien_inside = posisi_pasien_diruangan - 1;
         deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idx_head, indeks_pasien_inside, &indeks_pasien_inside);
         denah_rs->grid[row][col].pasien.size--;
+
+        if (!isQueueEmpty(&denah_rs->grid[row][col].antrian))
+        {
+            int id_pasien_masuk = dequeue(&denah_rs->grid[row][col].antrian);
+            enqueue(&denah_rs->grid[row][col].pasien, id_pasien_masuk);
+        }
     }
     else
     {

@@ -118,10 +118,13 @@ int searchDokterById(DatabaseDokter *db_dokter, int id_dokter)
     return IDX_UNDEFF;
 }
 
+/* Proses: Melakukan pencarian terhadap seluruh grid denah untuk menemukan ruangan yang berisi
+         dokter dengan ID yang sama dengan current_user->id. Jika ditemukan, hitung indeks dengan rumus: r + (c * denah_rs->baris). */
 /*
-I.S. db_pengguna_dokter berisi data dokter, dan id_dokter adalah ID yang dicari.
-F.S. Mengembalikan indeks dokter dengan ID yang cocok. Jika tidak ditemukan, mengembalikan IDX_UNDEFF.
-*/
+ * I.S.  : denah_rs dan current_user terdefinisi.
+ * F.S.  : Mengembalikan indeks lokasi (dalam bentuk integer tunggal) ruangan dokter jika ditemukan.
+ *         Jika tidak ditemukan, mengembalikan IDX_UNDEFF.
+ */
 int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user)
 {
     for (int r = 0; r < denah_rs->baris; r++)
@@ -145,8 +148,6 @@ int searchRuanganDokter(Denah *denah_rs, Pengguna *current_user)
 /* F.S. Memori dibebaskan dan pointer diset ke NULL */
 void freeDatabaseDokter(DatabaseDokter *db_dokter)
 {
-    free(db_dokter->dokter);
     db_dokter->dokter = NULL;
     db_dokter->jumlah = 0;
-    db_dokter->kapasitas = 0;
 }

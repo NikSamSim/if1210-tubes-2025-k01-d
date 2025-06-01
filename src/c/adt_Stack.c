@@ -178,7 +178,7 @@ void stacktoList(Stack *s, ListObat *l)
     while (!isStackEmpty(&s_reversed))
     {
         pop(&s_reversed, &temp);
-        insertLastListObat(l, &temp);
+        insertLastListObat(l, temp);
     }
 }
 

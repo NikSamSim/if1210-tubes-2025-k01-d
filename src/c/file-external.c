@@ -53,7 +53,7 @@ void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, 
 /* Menyimpan seluruh data dari program ke dalam folder hasil penyimpanan */
 /* I.S. Struktur data terisi oleh data program */
 /* F.S. Data disimpan ke file-file sesuai format dalam folder tertentu */
-void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager)
+void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit, Manager *manager)
 {
     char nama_folder_tutup[MAX_CAPACITY];
     printf("Masukkan nama folder: ");
@@ -69,11 +69,11 @@ void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasie
 
     saveUser(db_pengguna, db_pasien, db_dokter, nama_folder_tutup);
     savePenyakit(db_penyakit, nama_folder_tutup);
-    saveObat(dob, nama_folder_tutup);
+    saveObat(db_obat, nama_folder_tutup);
     saveObatPenyakit(map_obat_penyakit, nama_folder_tutup);
     saveConfig(d, db_pasien, nama_folder_tutup);
 
-    loadFiles(nama_folder_tutup, d, db_pengguna, db_pasien, db_dokter, dob, db_penyakit, map_obat_penyakit, manager);
+    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
 }
 
 /* *** Pemrosesan file user.csv *** */
@@ -211,7 +211,6 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
 
         count_user++;
     }
-
     fclose(file);
 }
 
@@ -270,7 +269,6 @@ void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Database
             fprintf(file, ";;;;;;;;;;;;\n");
         }
     }
-    printf("Berhasil menyimpan data di folder data %s!\n", nama_folder_tutup);
 
     fclose(file);
 }
@@ -280,7 +278,7 @@ void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Database
 /* Membaca data obat dari file di folder `folder_name` dan memuatnya ke dalam database obat */
 /* I.S. Database obat mungkin kosong */
 /* F.S. Database obat terisi sesuai isi file */
-void loadObat(const char *folder_name, DatabaseObat *db_pengguna)
+void loadObat(const char *folder_name, DatabaseObat *db_obat)
 {
     char filename[100];
     sprintf(filename, "%s/obat.csv", folder_name);
@@ -291,68 +289,39 @@ void loadObat(const char *folder_name, DatabaseObat *db_pengguna)
         return;
     }
 
-    char line[256];
-    int baris = 0;
+    char buffer[256];
+    fgets(buffer, sizeof(buffer), file); // skip header
 
-    while (fgets(line, sizeof(line), file))
+    while (fgets(buffer, sizeof(buffer), file))
     {
-        if (baris == 0)
+        Obat obat;
+        memset(&obat, 0, sizeof(Obat));
+
+        int substring = 1, j = 0;
+        char temp[MAX_STRING];
+        for (int k = 0;; k++)
         {
-            baris++;
-            continue;
-        } // skip header
-
-        int i = 0, pos = 0, field = 0;
-        char temp[128] = {0};
-        Obat o = {0};
-
-        while (1)
-        {
-            char c = line[i];
-
+            char c = buffer[k];
             if (c == ';' || c == '\n' || c == '\0')
             {
-                temp[pos] = '\0';
-                switch (field)
-                {
-                case 0:
-                    o.id = atoi(temp);
-                    break;
-                case 1:
-                    strncpy(o.nama, temp, sizeof(o.nama) - 1);
-                    o.nama[sizeof(o.nama) - 1] = '\0';
-                    break;
-                }
-                field++;
-                pos = 0;
-                memset(temp, 0, sizeof(temp));
+                temp[j] = '\0';
+                if (substring == 1)
+                    obat.id = atoi(temp);
+                else if (substring == 2)
+                    strcpy(obat.nama, temp);
 
-                if (c == '\n' || c == '\0')
+                substring++;
+                j = 0;
+                if (c == '\0' || c == '\n')
                     break;
             }
             else
             {
-                if (pos < sizeof(temp) - 1)
-                {
-                    temp[pos++] = c;
-                }
+                temp[j++] = c;
             }
-            i++;
         }
-
-        if (db_pengguna->jumlah < 100)
-        {
-            db_pengguna->data[db_pengguna->jumlah++] = o;
-        }
-        else
-        {
-            printf("Database obat penuh!\n");
-            break;
-        }
-
-        baris++;
+        addObat(db_obat, obat);
     }
-
     fclose(file);
 }
 
@@ -581,7 +550,7 @@ void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 /* Membaca file eksternal .csv dan menghubungkan obat dengan penyakit sesuai file */
 /* I.S. file .csv berisi data relasi obat-penyakit tersedia dan valid */
 /* F.S. Relasi antara penyakit dan obat dalam DatabasePenyakit terisi */
-void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPenyakit *map_obat_penyakit)
+void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit)
 {
     char filename[100];
     sprintf(filename, "%s/obat_penyakit.csv", folder_name);
@@ -593,16 +562,10 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
     }
 
     char line[256];
-    int isHeader = 1;
+    fgets(line, sizeof(line), fp); // Skip header
 
     while (fgets(line, sizeof(line), fp))
     {
-        if (isHeader)
-        {
-            isHeader = 0;
-            continue;
-        }
-
         int fields[3] = {0, 0, 0};
         int fieldIndex = 0;
         int currentNumber = 0;
@@ -631,7 +594,7 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
         int penyakit_id = fields[1];
         int urutan_minum = fields[2];
 
-        Obat obat = getObatById(db_penggunaO, obat_id);
+        Obat obat = getObatById(db_obat, obat_id);
 
         int idx = searchPenyakitDiMapById(map_obat_penyakit, penyakit_id);
         if (idx == IDX_UNDEFF)
@@ -651,16 +614,16 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_penggunaO, MapObatPeny
 
         if (list->jumlah == 0)
         {
-            insertLastListObat(list, &obat);
+            insertLastListObat(list, obat);
         }
         else
         {
-            int insertPos = urutan_minum - 1;
+            int insert_pos = urutan_minum - 1;
 
-            if (insertPos > list->jumlah)
-                insertPos = list->jumlah;
+            if (insert_pos > list->jumlah)
+                insert_pos = list->jumlah;
 
-            insertAtListObat(list, &obat, insertPos);
+            insertAtListObat(list, obat, insert_pos);
         }
     }
 
@@ -716,10 +679,10 @@ int ambilAngka(const char *str, int *index)
 /* Membaca file config.txt dan mengisi struktur Denah berdasarkan isi file */
 /* I.S. file config.txt tersedia dan berisi konfigurasi denah rumah sakit */
 /* F.S. Denah terisi sesuai dengan informasi dari file */
-void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_dokter, DatabasePengguna *dbUser, DatabasePasien *db_pasien, DatabaseObat *db_obat, MapObatPenyakit *m, DatabasePenyakit *dpy)
+void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, DatabasePengguna *dbUser, DatabasePasien *db_pasien, DatabaseObat *db_obat, MapObatPenyakit *m, DatabasePenyakit *dpy)
 {
     char config_file_name[150];
-    sprintf(config_file_name, "%s/config.txt", folderPath);
+    sprintf(config_file_name, "%s/config.txt", folder_path);
 
     FILE *fp = fopen(config_file_name, "r");
     if (!fp)
@@ -865,7 +828,7 @@ void loadConfig(const char *folderPath, Denah *d, DatabaseDokter *db_dokter, Dat
                         break;
 
                     Obat obat = getObatById(db_obat, id_obat);
-                    insertLastListObat(&db_pasien->pasien[indeks_pasien].inventory, &obat);
+                    insertLastListObat(&db_pasien->pasien[indeks_pasien].inventory, obat);
 
                     count++;
                 }
@@ -972,21 +935,29 @@ void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup)
             if (d->grid[i][j].dokter != NULL)
             {
                 fprintf(fp, "%d ", d->grid[i][j].dokter->data->id);
+                Queue ruangan;
+                createQueue(&ruangan);
+                copyQueue(d->grid[i][j].pasien, &ruangan);
+
+                Queue antrian;
+                createQueue(&antrian);
+                copyQueue(d->grid[i][j].antrian, &antrian);
+                copyQueue(d->grid[i][j].antrian, &antrian);
                 if (isQueueEmpty(&d->grid[i][j].pasien) && isQueueEmpty(&d->grid[i][j].antrian))
                 {
                     fprintf(fp, "0");
                 }
                 else
                 {
-                    while (!isQueueEmpty(&d->grid[i][j].pasien))
+                    while (!isQueueEmpty(&ruangan))
                     {
-                        int id_pasien = dequeue(&d->grid[i][j].pasien);
+                        int id_pasien = dequeue(&ruangan);
                         fprintf(fp, "%d ", id_pasien);
                     }
 
-                    while (!isQueueEmpty(&d->grid[i][j].antrian))
+                    while (!isQueueEmpty(&antrian))
                     {
-                        int id_pasien = dequeue(&d->grid[i][j].antrian);
+                        int id_pasien = dequeue(&antrian);
                         fprintf(fp, "%d ", id_pasien);
                     }
                 }
@@ -1023,9 +994,14 @@ void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup)
             if (!isListObatEmpty(&db_pasien->pasien[i].inventory))
             {
                 fprintf(fp, "%d ", db_pasien->pasien[i].data->id);
-                for (int j = 0; j < db_pasien->pasien[i].inventory.jumlah; j++)
+
+                ListObat obat_inventory;
+                createListObat(&obat_inventory);
+                copyListObat(db_pasien->pasien[i].inventory, &obat_inventory);
+                while (!isListObatEmpty(&obat_inventory))
                 {
-                    fprintf(fp, "%d ", db_pasien->pasien[i].inventory.data[j].id);
+                    fprintf(fp, "%d ", obat_inventory.data[0].id);
+                    deleteFirstListObat(&obat_inventory);
                 }
                 fprintf(fp, "\n");
             }
@@ -1040,19 +1016,14 @@ void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup)
             if (!isStackEmpty(&db_pasien->pasien[i].perut))
             {
                 fprintf(fp, "%d ", db_pasien->pasien[i].data->id);
-
-                ListObat list_obat_pasien;
-                createListObat(&list_obat_pasien);
-
                 Stack s_copy;
                 createStack(&s_copy);
                 copyStack(db_pasien->pasien[i].perut, &s_copy);
-                reverseStack(&s_copy);
-                stacktoList(&s_copy, &list_obat_pasien);
-
-                for (int j = 0; j < list_obat_pasien.jumlah; j++)
+                while (!isStackEmpty(&s_copy))
                 {
-                    fprintf(fp, "%d ", list_obat_pasien.data[j].id);
+                    Obat obat;
+                    pop(&s_copy, &obat);
+                    fprintf(fp, "%d ", obat.id);
                 }
                 fprintf(fp, "\n");
             }

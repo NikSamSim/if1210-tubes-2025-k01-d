@@ -74,7 +74,7 @@ void insertFirstListObat(ListObat *l, Obat val)
        dan menggeser elemen setelah idx ke kanan.
        Jika idx tidak valid, tidak ada perubahan.
  */
-void insertAtListObat(ListObat *l, Obat *val, int idx)
+void insertAtListObat(ListObat *l, Obat val, int idx)
 {
     if (idx < 0 || idx > l->jumlah)
     {
@@ -93,7 +93,7 @@ void insertAtListObat(ListObat *l, Obat *val, int idx)
         l->data[i] = l->data[i - 1];
     }
 
-    l->data[idx] = *val;
+    l->data[idx] = val;
     l->jumlah++;
 }
 
@@ -102,14 +102,32 @@ void insertAtListObat(ListObat *l, Obat *val, int idx)
    F.S. Menambahkan val di akhir list obat,
        memperluas kapasitas jika perlu.
  */
-void insertLastListObat(ListObat *l, Obat *val)
+void insertLastListObat(ListObat *l, Obat val)
 {
     if (l->jumlah == l->kapasitas)
     {
         l->kapasitas *= 2;
         l->data = (Obat *)realloc(l->data, l->kapasitas * sizeof(Obat));
     }
-    l->data[l->jumlah++] = *val;
+    l->data[l->jumlah++] = val;
+}
+
+/* Proses: Mengecek apakah list kosong. Jika tidak, geser semua elemen satu posisi ke kiri, lalu kurangi jumlah. */
+/*
+ * I.S.  : List l mungkin kosong atau berisi satu atau lebih obat.
+ * F.S.  : Jika l tidak kosong, elemen pertama dihapus dan elemen lain digeser ke kiri.
+ *         Jika l kosong, list tetap.
+ */
+void deleteFirstListObat(ListObat *l)
+{
+    if (l->jumlah == 0)
+        return;
+
+    for (int i = 0; i < l->jumlah - 1; i++)
+    {
+        l->data[i] = l->data[i + 1];
+    }
+    l->jumlah--;
 }
 
 /* Menghapus elemen di indeks idx dan menyimpan hasilnya di val */
@@ -133,6 +151,21 @@ void deleteAtListObat(ListObat *l, Obat *val, int idx)
 }
 
 /* ************ Operasi lain ************ */
+
+/* Menyalin isi list obat dari l_in ke l_out satu per satu. */
+/*
+ * I.S.  : l_in terdefinisi dan mungkin kosong, l_out sembarang.
+ * F.S.  : l_out berisi salinan dari seluruh elemen l_in (jumlah, id, dan nama obat).
+ */
+void copyListObat(ListObat l_in, ListObat *l_out)
+{
+    l_out->jumlah = l_in.jumlah;
+    for (int i = 0; i < l_in.jumlah; i++)
+    {
+        l_out->data[i].id = l_in.data[i].id;
+        strcpy(l_out->data[i].nama, l_in.data[i].nama);
+    }
+}
 
 /* ************ Destruktor ************ */
 
