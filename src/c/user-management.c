@@ -271,9 +271,23 @@ void helpManager(char *username,
 {
     printf("\n=========== HELP ===========\n\n");
     printf("Halo Manager %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
-    printf("    1. LOGOUT        : Keluar dari akun\n");
-    printf("    2. TAMBAH_DOKTER : Mendaftarkan dokter baru ke sistem\n");
-    printf("    3. LIHAT_USER    : Melihat daftar pengguna\n\n");
+    printf("    1. LOGOUT             : Keluar dari akun\n");
+    printf("    2. TAMBAH_DOKTER      : Mendaftarkan dokter baru ke sistem\n");
+    printf("    3. LIHAT_USER         : Melihat daftar semua pengguna (dokter + pasien)\n");
+    printf("    4. LIHAT_PASIEN       : Melihat daftar pasien beserta penyakit mereka\n");
+    printf("    5. LIHAT_DOKTER       : Melihat daftar dokter beserta aura mereka\n");
+    printf("    6. CARI_USER          : Mencari pengguna (dokter/pasien) berdasarkan ID atau nama\n");
+    printf("    7. CARI_PASIEN        : Mencari pasien berdasarkan ID, nama, atau penyakit\n");
+    printf("    8. CARI_DOKTER        : Mencari dokter berdasarkan ID atau nama\n");
+    printf("    9. ASSIGN_DOKTER      : Menempatkan dokter ke ruangan yang tersedia\n");
+    printf("   10. LIHAT_SEMUA_ANTRIAN: Menampilkan seluruh antrian pasien di setiap ruangan\n");
+    printf("   11. UBAH_DENAH         : Mengubah konfigurasi denah rumah sakit\n");
+    printf("   12. PINDAH_DOKTER      : Memindahkan dokter ke ruangan lain\n");
+    printf("   13. LIHAT_FINANSIAL    : Menampilkan laporan finansial\n");
+    printf("   14. HELP               : Menampilkan daftar command dan deskripsi singkat\n");
+    printf("   15. LUPA_PASSWORD      : Mengganti password akun dengan kode unik\n");
+    printf("   16. SAVE               : Menyimpan semua perubahan data ke file eksternal\n");
+    printf("   17. EXIT               : Keluar dari program\n\n");
     printf("    - Total Manager : %d\n", hitungManager(mgr));
     printf("    - Total Dokter  : %d\n", hitungDokter(db_dokter));
     printf("    - Total Pasien  : %d\n", hitungPasien(db_pasien));
@@ -288,9 +302,17 @@ void helpDokter(char *username)
 {
     printf("\n=========== HELP ===========\n\n");
     printf("Halo Dokter %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
-    printf("    1. LOGOUT   : Keluar dari akun\n");
-    printf("    2. DIAGNOSIS: Melakukan diagnosis pasien\n");
-    printf("    3. NGOBATIN : Memberikan obat kepada pasien\n\n");
+    printf("    1. LOGOUT       : Keluar dari akun\n");
+    printf("    2. DIAGNOSIS    : Melakukan diagnosis pasien berdasarkan kondisi tubuh mereka\n");
+    printf("    3. NGOBATIN     : Memberikan obat kepada pasien yang sudah terdiagnosis\n");
+    printf("    4. LIHAT_AKUN   : Menampilkan informasi detail akun dokter (nama, role, dll.)\n");
+    printf("    5. LIHAT_DENAH  : Menampilkan denah rumah sakit dalam bentuk grid\n");
+    printf("    6. LIHAT_RUANGAN: Menampilkan detail ruangan tempat dokter bertugas (kode, kapasitas, pasien)\n");
+    printf("    7. LIHAT_DOMPET : Menampilkan saldo dan riwayat transaksi dompet dokter\n");
+    printf("    8. LUPA_PASSWORD: Mengganti password jika lupa, dengan memverifikasi kode unik\n");
+    printf("    9. HELP         : Menampilkan daftar command dan deskripsi singkat\n");
+    printf("   10. SAVE         : Menyimpan perubahan data ke file eksternal\n");
+    printf("   11. EXIT         : Keluar dari program\n\n");
     helpFootnote();
 }
 
@@ -304,7 +326,24 @@ void helpPasien(char *username)
     printf("Selamat datang, Pasien %s. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n\n", username);
     printf("    1. LOGOUT         : Keluar dari akun\n");
     printf("    2. DAFTAR_CHECKUP : Mendaftarkan diri untuk check-up\n");
-    printf("    3. ANTRIAN        : Melihat status antrian\n\n");
+    printf("    3. ANTRIAN        : Melihat status antrian\n");
+    printf("    4. LIHAT_AKUN     : Menampilkan informasi detail akun kamu (nama, role, dll.)\n");
+    printf("    5. LIHAT_DENAH    : Menampilkan denah rumah sakit dalam bentuk grid\n");
+    printf("    6. LIHAT_RUANGAN  : Menampilkan detail ruangan tertentu\n");
+    printf("    7. DAFTAR_CHECKUP : Mendaftarkan diri untuk pemeriksaan check-up\n");
+    printf("    8. ANTRIAN        : Melihat status antrian kamu (dokter, ruangan, posisi)\n");
+    printf("    9. SKIP_ANTRIAN   : Meminta untuk melewati giliran dalam antrian\n");
+    printf("   10. CANCEL_ANTRIAN : Membatalkan pendaftaran antrian kamu (keluar dari antrian)\n");
+    printf("   11. MINUM_OBAT     : Meminum obat yang ada di inventory sesuai urutan dokter\n");
+    printf("   12. PULANGDOK      : Memeriksa apakah kamu sudah boleh pulang setelah obat selesai\n");
+    printf("   13. PENAWAR        : Mengeluarkan obat terakhir dari perut kembali ke inventory\n");
+    printf("   14. GACHA_GAMING   : Bermain mini-game gacha untuk hadiah\n");
+    printf("   15. LIHAT_DOMPET   : Menampilkan saldo dan riwayat transaksi dompet kamu\n");
+    printf("   16. LUPA_PASSWORD  : Mengganti password jika lupa, dengan memverifikasi kode unik\n");
+    printf("   17. HELP           : Menampilkan daftar command dan deskripsi singkat\n");
+    printf("   18. LOGOUT         : Keluar dari akun (akhiri sesi login)\n");
+    printf("   19. SAVE           : Menyimpan perubahan data ke file eksternal\n");
+    printf("   20. EXIT           : Keluar dari program\n\n");
     helpFootnote();
 }
 
