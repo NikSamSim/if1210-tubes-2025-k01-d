@@ -141,7 +141,7 @@ void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pengguna_pasien, P
 
 /* Mendapatkan indeks ruangan tempat pasien berada sebagai pasien utama (head) */
 /* I.S. denah_rs dan current_pasien valid */
-/* F.S. Mengembalikan indeks ruangan pasien atau IDX_UNDEFF jika tidak ditemukan */
+/* F.S. Mengembalikan indeks ruangan pasien jika pasien berada di urutan paling depan di dalam ruangan atau IDX_UNDEFF jika tidak ditemukan */
 int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 {
     for (int i = 0; i < denah_rs->baris; i++)
@@ -149,9 +149,9 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
         for (int j = 0; j < denah_rs->kolom; j++)
         {
             Ruangan *ruangan_pasien = &denah_rs->grid[i][j];
-            if (ruangan_pasien != NULL && ruangan_pasien->pasien.idxHead != NULL)
+            if (ruangan_pasien != NULL && ruangan_pasien->pasien.idx_head != NULL)
             {
-                int id_pasien_terdepan = ruangan_pasien->pasien.idxHead->infoint;
+                int id_pasien_terdepan = ruangan_pasien->pasien.idx_head->infoint;
                 if (id_pasien_terdepan == current_pasien->data->id)
                 {
                     return i * denah_rs->kolom + j;
@@ -197,7 +197,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
     if (ruangan_pasien_diruangan != IDX_UNDEFF)
     {
         int indeks_pasien_inside = posisi_pasien_diruangan - 1;
-        deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idxHead, indeks_pasien_inside, &indeks_pasien_inside);
+        deleteAtLinkedListInt(&denah_rs->grid[row][col].pasien.idx_head, indeks_pasien_inside, &indeks_pasien_inside);
         denah_rs->grid[row][col].pasien.size--;
     }
     else
@@ -209,7 +209,7 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
         if (ruangan_pasien_antri != IDX_UNDEFF)
         {
             int indeks_pasien_diantrian = posisi_pasien_diantrian - 1;
-            deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idxHead, indeks_pasien_diantrian, &id_pasien_dihapus);
+            deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idx_head, indeks_pasien_diantrian, &id_pasien_dihapus);
             denah_rs->grid[row][col].antrian.size--;
         }
         // else: Pasien tidak berada di luar antrian, tidak dilakukan proses penghapusan dari antrian

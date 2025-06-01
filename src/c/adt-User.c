@@ -27,6 +27,35 @@ boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna)
     return db_pengguna->jumlah == 0;
 }
 
+/* *** Getter *** */
+
+/* Mengembalikan ID pengguna terbesar di database */
+/* I.S. db_pengguna terdefinisi sebagai pointer ke sebuah
+       DatabasePengguna.
+   F.S. Mengembalikan ID pengguna terbesar (terakhir) yang ada
+        di dalam database. Jika database kosong, mengembalikan
+        0.
+*/
+int lastIdxUser(DatabasePengguna *db_pengguna)
+{
+    if (isDatabaseUserEmpty(db_pengguna))
+    {
+        return 0;
+    }
+    else
+    {
+        int max = db_pengguna->pengguna[0].id;
+        for (int i = 1; i < db_pengguna->jumlah; i++)
+        {
+            if (max < db_pengguna->pengguna[i].id)
+            {
+                max = db_pengguna->pengguna[i].id;
+            }
+        }
+        return max;
+    }
+}
+
 /* ************ Operasi Add/Delete ************ */
 
 /* Menambahkan pengguna_baru ke database */
@@ -60,31 +89,14 @@ void deleteUser(DatabasePengguna *db_pengguna, int idx)
     db_pengguna->jumlah--;
 }
 
-/* *** Getter *** */
-
-int lastIdxUser(DatabasePengguna *db_pengguna)
-{
-    if (isDatabaseUserEmpty(db_pengguna))
-    {
-        return IDX_UNDEFF;
-    }
-    else
-    {
-        int max = db_pengguna->pengguna[0].id;
-        for (int i = 1; i < db_pengguna->jumlah; i++)
-        {
-            if (max < db_pengguna->pengguna[i].id)
-            {
-                max = db_pengguna->pengguna[i].id;
-            }
-        }
-        return max;
-    }
-}
-
 /* *** Operasi Searching *** */
 
-/* Mengirim indeks pengguna dengan username yang sesuai, atau -1 jika tidak ditemukan */
+/* Mengirim indeks pengguna dengan username yang sesuai
+   I.S. db_pengguna sudah terinisialisasi dan berisi data
+       pengguna
+   F.S. mengembalikan indeks pengguna dengan username sesuai
+        input, atau -1 jika tidak ditemukan
+*/
 int searchUserByUsername(DatabasePengguna *db_pengguna, const char *username)
 {
     for (int i = 0; i < db_pengguna->jumlah; i++)

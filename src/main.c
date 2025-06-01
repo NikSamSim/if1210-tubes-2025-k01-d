@@ -185,8 +185,7 @@ int main(int argc, char *argv[])
         // F14 - Daftar Check-Up (Belum Ada)
         else if (strcmp(perintah, "DAFTAR_CHECKUP") == 0)
         {
-            daftarCheckup(&d, &db_pengguna, &db_pasien, &current_user, &manager, &status_login);
-            clearInputBuffer();
+            daftarCheckup(&d, &db_pengguna, &db_pasien, &db_dokter, &current_user, &manager, &status_login);
         }
         // F15 - Antrian Saya! (Belum Ada)
         else if (strcmp(perintah, "ANTRIAN") == 0)
@@ -225,7 +224,7 @@ int main(int argc, char *argv[])
         }
         else if (strcmp(perintah, "LIHAT_FINANSIAL") == 0)
         {
-            lihatFinansial(&current_user, &status_login);
+            lihatFinansial(&current_user, &manager, &status_login);
         }
         else if (strcmp(perintah, "GACHA_GAMING") == 0)
         {

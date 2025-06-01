@@ -24,6 +24,10 @@ void createDatabasePenyakit(DatabasePenyakit *db_pengguna)
 /* ************ Operasi Pencarian ************ */
 
 /* Mencari indeks penyakit berdasarkan nama, mengembalikan IDX_UNDEFF jika tidak ditemukan */
+/* I.S. database penyakit sudah terinisialisasi dan berisi data
+   F.S. mengembalikan indeks penyakit dengan nama sesuai input,
+        atau IDX_UNDEFF jika tidak ditemukan
+*/
 int searchPenyakitByNama(DatabasePenyakit *db_penyakit, const char *nama_penyakit)
 {
     for (int i = 0; i < db_penyakit->jumlah; i++)
@@ -37,6 +41,10 @@ int searchPenyakitByNama(DatabasePenyakit *db_penyakit, const char *nama_penyaki
 }
 
 /* Mencari indeks penyakit di map obat-penyakit berdasarkan indeks penyakit */
+/* I.S. map penyakit-obat sudah terinisialisasi dan berisi data
+   F.S. mengembalikan indeks entry penyakit dengan id == idx,
+        atau IDX_UNDEFF jika tidak ditemukan
+*/
 int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int idx)
 {
     for (int i = 0; i < m->nEff; i++)
@@ -50,6 +58,10 @@ int searchIndeksPenyakitdiMap(MapObatPenyakit *m, int idx)
 }
 
 /* Mencari indeks penyakit di map obat-penyakit berdasarkan id penyakit */
+/* I.S. map sudah terinisialisasi dan berisi data
+   F.S. mengembalikan indeks entry penyakit dengan id_penyakit
+        yang dicari,atau -1 jika tidak ditemukan
+*/
 int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit)
 {
     for (int i = 0; i < map->nEff; i++)
@@ -60,28 +72,6 @@ int searchPenyakitDiMapById(MapObatPenyakit *map, int id_penyakit)
         }
     }
     return IDX_UNDEFF;
-}
-
-/* ************ Operasi Output ************ */
-
-/* Mencetak daftar penyakit yang ada */
-void printPenyakit(DatabasePenyakit db_pengguna)
-{
-    printf("\n");
-    printf("=========== DAFTAR PENYAKIT ===========\n");
-    printf("| ID | Nama Penyakit       | Suhu (°C)     | Sistolik (mmHg) |\n");
-    printf("---------------------------------------------------------------\n");
-    for (int i = 0; i < db_pengguna.jumlah; i++)
-    {
-        printf("| %-2d | %-20s | %.1f - %.1f | %3d - %3d        |\n",
-               db_pengguna.data[i].id_penyakit,
-               db_pengguna.data[i].nama_penyakit,
-               db_pengguna.data[i].suhu_tubuh_min,
-               db_pengguna.data[i].suhu_tubuh_max,
-               db_pengguna.data[i].tekanan_darah_sistolik_min,
-               db_pengguna.data[i].tekanan_darah_sistolik_max);
-    }
-    printf("---------------------------------------------------------------\n");
 }
 
 /* ************ Destruktor ************ */

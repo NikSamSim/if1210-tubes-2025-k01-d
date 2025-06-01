@@ -26,23 +26,3 @@ void createMapObatPenyakit(MapObatPenyakit *m)
         m->data[i].list_obat.kapasitas = MAX_LIST;
     }
 }
-
-/* ************ Operasi Output ************ */
-
-/* Mencetak seluruh data obat-penyakit dalam map */
-void printMapObatPenyakit(MapObatPenyakit *map)
-{
-    printf("\n=== Data Obat Penyakit ===\n");
-    for (int i = 0; i < map->nEff; i++)
-    {
-        MapEntry *entry = &map->data[i];
-        printf("Penyakit ID: %d\n", entry->id_penyakit);
-        printf("Daftar Obat (urutan minum):\n");
-        for (int j = 0; j < entry->list_obat.jumlah; j++)
-        {
-            Obat *o = &entry->list_obat.data[j];
-            printf("  Urutan %d: Obat ID %d, Nama: %s\n", j + 1, o->id, o->nama);
-        }
-        printf("\n");
-    }
-}

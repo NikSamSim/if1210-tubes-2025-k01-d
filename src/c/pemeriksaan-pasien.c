@@ -20,7 +20,7 @@
    - Jika pasien sudah terdaftar: tidak terjadi perubahan, hanya menampilkan pesan
 */
 /* Proses : Mendaftarkan pasien (yang sedang login) ke dalam antrian check-up sesuai ruangan dokter pada denah */
-void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, Manager *manager, boolean *status_login)
+void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, Manager *manager, boolean *status_login)
 {
     if (!validasiAkses(current_user, status_login, "pasien"))
     {
@@ -181,6 +181,7 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         printf("Pilih dokter (1-%d): ", count);
         scanf("%d", &pilihan_dokter);
     } while (pilihan_dokter < 1 || pilihan_dokter > count);
+    clearInputBuffer();
 
     int row = ruangan_tersedia[pilihan_dokter - 1][0];
     int col = ruangan_tersedia[pilihan_dokter - 1][1];
@@ -199,10 +200,8 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         pasien->status_checkup = 1;
 
         // Menangani proses pembayaran
-        current_user->banarich -= ruangan->dokter->biaya;
-        int biaya_rs = ruangan->dokter->biaya * 0.2;
-        ruangan->dokter->data->banarich += (ruangan->dokter->biaya - biaya_rs);
-        manager->data.banarich += biaya_rs;
+        int indeks_dokter_dbpengguna = searchUserByUsername(db_pengguna, ruangan->dokter->data->username);
+        pembayaranCheckup(db_pengguna, ruangan->dokter, manager, current_user, indeks_dokter_dbpengguna);
 
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda langsung masuk ke dalam ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
@@ -217,16 +216,12 @@ void daftarCheckup(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
         }
         enqueue(&ruangan->antrian, pasien->data->id);
         pasien->status_checkup = 1;
-        int posisi_luar = 1;
-        LinkedListInt *curr = ruangan->antrian.idxHead;
-        while (curr != NULL)
-        {
-            if (curr->infoint == pasien->data->id)
-                break;
-            posisi_luar++;
-            curr = curr->next;
-        }
-        int posisi_total = ruangan->pasien.size + posisi_luar;
+
+        // Menangani proses pembayaran
+        int indeks_dokter_dbpengguna = searchUserByUsername(db_pengguna, ruangan->dokter->data->username);
+        pembayaranCheckup(db_pengguna, ruangan->dokter, manager, current_user, indeks_dokter_dbpengguna);
+
+        int posisi_total = ruangan->pasien.size + ruangan->antrian.size;
         printf("\nPendaftaran check-up berhasil!\n");
         printf("Anda terdaftar pada antrian luar ruangan Dr. %s di ruangan %c%d.\n", ruangan->dokter->data->username, 'A' + row, col + 1);
         printf("Posisi antrian Anda: %d\n", posisi_total);
@@ -277,7 +272,7 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
         return;
     }
 
-    int patientId = currentRoom->pasien.idxHead->infoint;
+    int patientId = currentRoom->pasien.idx_head->infoint;
     int indeks_pasien = searchPasienById(db_pasien, patientId);
     Pasien *pasien = &db_pasien->pasien[indeks_pasien];
 
@@ -313,49 +308,49 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
     for (int i = 0; i < db_penggunaP->jumlah; i++)
     {
         Penyakit penyakit = db_penggunaP->data[i];
-        boolean kondisiCocok = TRUE;
+        boolean kondisi_cocok = TRUE;
 
         if (!(pasien->suhu_tubuh >= penyakit.suhu_tubuh_min && pasien->suhu_tubuh <= penyakit.suhu_tubuh_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->tekanan_darah_sistolik >= penyakit.tekanan_darah_sistolik_min && pasien->tekanan_darah_sistolik <= penyakit.tekanan_darah_sistolik_max))
+        if (kondisi_cocok && !(pasien->tekanan_darah_sistolik >= penyakit.tekanan_darah_sistolik_min && pasien->tekanan_darah_sistolik <= penyakit.tekanan_darah_sistolik_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->tekanan_darah_diastolik >= penyakit.tekanan_darah_diastolik_min && pasien->tekanan_darah_diastolik <= penyakit.tekanan_darah_diastolik_max))
+        if (kondisi_cocok && !(pasien->tekanan_darah_diastolik >= penyakit.tekanan_darah_diastolik_min && pasien->tekanan_darah_diastolik <= penyakit.tekanan_darah_diastolik_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->detak_jantung >= penyakit.detak_jantung_min && pasien->detak_jantung <= penyakit.detak_jantung_max))
+        if (kondisi_cocok && !(pasien->detak_jantung >= penyakit.detak_jantung_min && pasien->detak_jantung <= penyakit.detak_jantung_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->saturasi_oksigen >= penyakit.saturasi_oksigen_min && pasien->saturasi_oksigen <= penyakit.saturasi_oksigen_max))
+        if (kondisi_cocok && !(pasien->saturasi_oksigen >= penyakit.saturasi_oksigen_min && pasien->saturasi_oksigen <= penyakit.saturasi_oksigen_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !((float)pasien->kadar_gula_darah >= penyakit.kadar_gula_darah_min && (float)pasien->kadar_gula_darah <= penyakit.kadar_gula_darah_max))
+        if (kondisi_cocok && !((float)pasien->kadar_gula_darah >= penyakit.kadar_gula_darah_min && (float)pasien->kadar_gula_darah <= penyakit.kadar_gula_darah_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->berat_badan >= penyakit.berat_badan_min && pasien->berat_badan <= penyakit.berat_badan_max))
+        if (kondisi_cocok && !(pasien->berat_badan >= penyakit.berat_badan_min && pasien->berat_badan <= penyakit.berat_badan_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->tinggi_badan >= penyakit.tinggi_badan_min && pasien->tinggi_badan <= penyakit.tinggi_badan_max))
+        if (kondisi_cocok && !(pasien->tinggi_badan >= penyakit.tinggi_badan_min && pasien->tinggi_badan <= penyakit.tinggi_badan_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->kadar_kolesterol >= penyakit.kadar_kolesterol_min && pasien->kadar_kolesterol <= penyakit.kadar_kolesterol_max))
+        if (kondisi_cocok && !(pasien->kadar_kolesterol >= penyakit.kadar_kolesterol_min && pasien->kadar_kolesterol <= penyakit.kadar_kolesterol_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok && !(pasien->trombosit >= penyakit.trombosit_min && pasien->trombosit <= penyakit.trombosit_max))
+        if (kondisi_cocok && !(pasien->trombosit >= penyakit.trombosit_min && pasien->trombosit <= penyakit.trombosit_max))
         {
-            kondisiCocok = FALSE;
+            kondisi_cocok = FALSE;
         }
-        if (kondisiCocok)
+        if (kondisi_cocok)
         {
             strncpy(pasien->riwayat_penyakit, penyakit.nama_penyakit, sizeof(pasien->riwayat_penyakit) - 1);
             pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';

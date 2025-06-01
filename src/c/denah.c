@@ -92,14 +92,14 @@ void lihatDetailRuangan(Denah d, DatabasePengguna db_pengguna, boolean *status_l
         }
 
         printf("Pasien di dalam ruangan:\n");
-        if (r.pasien.size == 0 || r.pasien.idxHead->infoint == 0)
+        if (r.pasien.size == 0 || r.pasien.idx_head->infoint == 0)
         {
             printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
         }
         else
         {
             // Menampilkan pasien yang ada di dalam ruangan
-            LinkedListInt *curr = r.pasien.idxHead;
+            LinkedListInt *curr = r.pasien.idx_head;
             int nomor = 1;
             while (curr != NULL && curr->infoint != 0)
             {

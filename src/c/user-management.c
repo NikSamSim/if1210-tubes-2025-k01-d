@@ -25,7 +25,7 @@ void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_penggu
         printf("ID\t\t : %d\n", current_user->id);
         printf("Username\t : %s\n", current_user->username);
         printf("Role\t\t : %s\n", current_user->role);
-        printf("Banarich\t : %d\n", current_user->banarich);
+        printf("Banarich\t : %.2f\n", current_user->banarich);
         if (strcmp(current_user->role, "pasien") == 0)
         {
             int indeks_pasien = searchPasienById(db_pengguna_pasien, current_user->id);
@@ -134,6 +134,87 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
     }
 }
 
+/* I.S. Sudah login */
+/* F.S. Password pengguna berhasil diperbarui jika valid */
+/* Proses: Mengganti password pengguna jika kode unik (RLE dari username) cocok */
+void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user)
+{
+    if (*status_pengguna == TRUE)
+    {
+        char username[100], kode_unik[200];
+        printf("Username : ");
+        scanf("%s", username);
+        printf("Kode Unik: ");
+        scanf("%s", kode_unik);
+
+        if (strcmp(username, current_user.username) != 0)
+        {
+            printf("Maaf, Anda tidak memiliki akses untuk mengubah password pengguna ini!\n");
+            return;
+        }
+
+        int index_pengguna = IDX_UNDEFF;
+        for (int i = 0; i < db_pengguna->kapasitas; i++)
+        {
+            if (strcmp(db_pengguna->pengguna[i].username, username) == 0)
+            {
+                index_pengguna = i;
+                break;
+            }
+        }
+
+        if (index_pengguna == IDX_UNDEFF)
+        {
+            printf("Username tidak terdaftar!\n");
+            return;
+        }
+
+        // Buat RLE
+        int len = strlen(username);
+        char *rle_result = (char *)malloc(2 * len + 1); // max RLE size
+        if (!rle_result)
+        {
+            fprintf(stderr, "Memory allocation failed.\n");
+            return;
+        }
+
+        int count, pos = 0;
+        for (int i = 0; i < len; i++)
+        {
+            count = 1;
+            while (i < len - 1 && username[i] == username[i + 1])
+            {
+                count++;
+                i++;
+            }
+            if (count == 1)
+                pos += sprintf(rle_result + pos, "%c", username[i]);
+            else
+                pos += sprintf(rle_result + pos, "%d%c", count, username[i]);
+        }
+        rle_result[pos] = '\0';
+
+        if (strcmp(rle_result, kode_unik) == 0)
+        {
+            printf("Halo %s %s, silahkan daftarkan ulang password anda!\n",
+                   db_pengguna->pengguna[index_pengguna].role,
+                   db_pengguna->pengguna[index_pengguna].username);
+            printf("Password Baru: ");
+            scanf("%s", db_pengguna->pengguna[index_pengguna].password);
+        }
+        else
+        {
+            printf("Kode unik salah!\n");
+        }
+
+        free(rle_result);
+    }
+    else
+    {
+        printf("Anda belum Login! silahkan login terlebih dahulu untuk mengganti Password\n");
+    }
+}
+
 /* Helper */
 /* Mengembalikan 1 jika terdapat data manager, 0 jika tidak */
 int hitungManager(Manager *manager)
@@ -143,9 +224,9 @@ int hitungManager(Manager *manager)
 
 /* Helper */
 /* Mengembalikan jumlah total dokter dalam database */
-int hitungDokter(DatabaseDokter *db_pengguna_dokter)
+int hitungDokter(DatabaseDokter *db_dokter)
 {
-    return db_pengguna_dokter->jumlah;
+    return db_dokter->jumlah;
 }
 
 /* Helper */
@@ -232,7 +313,7 @@ void helpPasien(char *username)
 /* Proses: Menampilkan bantuan (help) sesuai dengan role pengguna yang sedang login */
 void help(Pengguna *current_user,
           Manager *manger,
-          DatabaseDokter *db_pengguna_dokter,
+          DatabaseDokter *db_dokter,
           DatabasePasien *db_pengguna_pasien)
 {
     if (strcmp(current_user->role, "") == 0)
@@ -241,7 +322,7 @@ void help(Pengguna *current_user,
     }
     else if (strcmp(current_user->role, "manager") == 0)
     {
-        helpManager(current_user->username, manger, db_pengguna_dokter, db_pengguna_pasien);
+        helpManager(current_user->username, manger, db_dokter, db_pengguna_pasien);
     }
     else if (strcmp(current_user->role, "dokter") == 0)
     {
@@ -250,87 +331,6 @@ void help(Pengguna *current_user,
     else if (strcmp(current_user->role, "pasien") == 0)
     {
         helpPasien(current_user->username);
-    }
-}
-
-/* I.S. Sudah login */
-/* F.S. Password pengguna berhasil diperbarui jika valid */
-/* Proses: Mengganti password pengguna jika kode unik (RLE dari username) cocok */
-void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user)
-{
-    if (*status_pengguna == TRUE)
-    {
-        char username[100], kode_unik[200];
-        printf("Username : ");
-        scanf("%s", username);
-        printf("Kode Unik: ");
-        scanf("%s", kode_unik);
-
-        if (strcmp(username, current_user.username) != 0)
-        {
-            printf("Maaf, Anda tidak memiliki akses untuk mengubah password pengguna ini!\n");
-            return;
-        }
-
-        int index_pengguna = IDX_UNDEFF;
-        for (int i = 0; i < db_pengguna->kapasitas; i++)
-        {
-            if (strcmp(db_pengguna->pengguna[i].username, username) == 0)
-            {
-                index_pengguna = i;
-                break;
-            }
-        }
-
-        if (index_pengguna == IDX_UNDEFF)
-        {
-            printf("Username tidak terdaftar!\n");
-            return;
-        }
-
-        // Buat RLE
-        int len = strlen(username);
-        char *rle_result = (char *)malloc(2 * len + 1); // max RLE size
-        if (!rle_result)
-        {
-            fprintf(stderr, "Memory allocation failed.\n");
-            return;
-        }
-
-        int count, pos = 0;
-        for (int i = 0; i < len; i++)
-        {
-            count = 1;
-            while (i < len - 1 && username[i] == username[i + 1])
-            {
-                count++;
-                i++;
-            }
-            if (count == 1)
-                pos += sprintf(rle_result + pos, "%c", username[i]);
-            else
-                pos += sprintf(rle_result + pos, "%d%c", count, username[i]);
-        }
-        rle_result[pos] = '\0';
-
-        if (strcmp(rle_result, kode_unik) == 0)
-        {
-            printf("Halo %s %s, silahkan daftarkan ulang password anda!\n",
-                   db_pengguna->pengguna[index_pengguna].role,
-                   db_pengguna->pengguna[index_pengguna].username);
-            printf("Password Baru: ");
-            scanf("%s", db_pengguna->pengguna[index_pengguna].password);
-        }
-        else
-        {
-            printf("Kode unik salah!\n");
-        }
-
-        free(rle_result);
-    }
-    else
-    {
-        printf("Anda belum Login! silahkan login terlebih dahulu untuk mengganti Password\n");
     }
 }
 

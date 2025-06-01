@@ -75,7 +75,7 @@ void addNewDokter(DatabaseDokter *db_dokter, Pengguna p, int aura)
     *(dokter_baru.data) = p;
     dokter_baru.ruang = -1;
     dokter_baru.aura = aura;
-    dokter_baru.biaya = randomNumber(3, 10);
+    dokter_baru.biaya = randomNumber(20, 50);
 
     db_dokter->dokter[db_dokter->jumlah++] = dokter_baru;
 }
@@ -96,11 +96,11 @@ int searchDokterByUsername(DatabaseDokter *db_dokter, const char *username)
 }
 
 /* Mengirim indeks dokter dengan ID yang sesuai, atau IDX_UNDEFF jika tidak ditemukan */
-int searchDokterById(DatabaseDokter *db_pengguna_dokter, int id_dokter)
+int searchDokterById(DatabaseDokter *db_dokter, int id_dokter)
 {
-    for (int i = 0; i < db_pengguna_dokter->jumlah; i++)
+    for (int i = 0; i < db_dokter->jumlah; i++)
     {
-        if (db_pengguna_dokter->dokter[i].data->id == id_dokter)
+        if (db_dokter->dokter[i].data->id == id_dokter)
         {
             return i;
         }

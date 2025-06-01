@@ -13,11 +13,11 @@
 /* ************ Konstruktor ************ */
 
 /* I.S. sembarang */
-/* F.S. Terbentuk queue kosong, idxHead dan idxTail bernilai NULL, size = 0 */
+/* F.S. Terbentuk queue kosong, idx_head dan idx_tail bernilai NULL, size = 0 */
 void createQueue(Queue *q)
 {
-    q->idxHead = NULL;
-    q->idxTail = NULL;
+    q->idx_head = NULL;
+    q->idx_tail = NULL;
     q->size = 0;
 }
 
@@ -27,9 +27,9 @@ void createQueue(Queue *q)
 /* Jika queue kosong, mengembalikan IDX_UNDEFF */
 int headQueue(Queue *q)
 {
-    if (q->idxHead != NULL)
+    if (q->idx_head != NULL)
     {
-        return q->idxHead->infoint;
+        return q->idx_head->infoint;
     }
     else
     {
@@ -41,9 +41,9 @@ int headQueue(Queue *q)
 /* Jika queue kosong, mengembalikan IDX_UNDEFF */
 int tailQueue(Queue *q)
 {
-    if (q->idxTail != NULL)
+    if (q->idx_tail != NULL)
     {
-        return q->idxTail->infoint;
+        return q->idx_tail->infoint;
     }
     else
     {
@@ -54,7 +54,7 @@ int tailQueue(Queue *q)
 /* Mengembalikan true jika queue kosong */
 boolean isQueueEmpty(Queue *q)
 {
-    return q->idxHead == NULL;
+    return q->idx_head == NULL;
 }
 
 /* Mengembalikan jumlah elemen dalam queue */
@@ -72,13 +72,13 @@ void enqueue(Queue *q, int value)
     createLinkedListInt(&newNode, value);
     if (isQueueEmpty(q))
     {
-        q->idxHead = newNode;
-        q->idxTail = newNode;
+        q->idx_head = newNode;
+        q->idx_tail = newNode;
     }
     else
     {
-        q->idxTail->next = newNode;
-        q->idxTail = newNode;
+        q->idx_tail->next = newNode;
+        q->idx_tail = newNode;
     }
     q->size++;
 }
@@ -93,12 +93,12 @@ int dequeue(Queue *q)
     }
     else
     {
-        LinkedListInt *temp = q->idxHead;
+        LinkedListInt *temp = q->idx_head;
         int value = temp->infoint;
-        q->idxHead = q->idxHead->next;
+        q->idx_head = q->idx_head->next;
         if (q->size == 1)
         {
-            q->idxTail = NULL;
+            q->idx_tail = NULL;
         }
         free(temp);
         q->size--;
@@ -118,36 +118,36 @@ int indexofQueue(Queue *q, int value)
     }
     else
     {
-        return indexofLinkedListInt(q->idxHead, value);
+        return indexofLinkedListInt(q->idx_head, value);
     }
 }
 
-/* Menyalin isi queue qIn ke qOut (deep copy) */
-void copyQueue(Queue qIn, Queue *qOut)
+/* Menyalin isi queue q_in ke q_out (deep copy) */
+void copyQueue(Queue q_in, Queue *q_out)
 {
-    qOut->idxHead = NULL;
-    qOut->idxTail = NULL;
-    qOut->size = 0;
+    q_out->idx_head = NULL;
+    q_out->idx_tail = NULL;
+    q_out->size = 0;
 
-    LinkedListInt *curr = qIn.idxHead;
+    LinkedListInt *curr = q_in.idx_head;
     while (curr != NULL)
     {
         LinkedListInt *newNode = (LinkedListInt *)malloc(sizeof(LinkedListInt));
         newNode->infoint = curr->infoint;
         newNode->next = NULL;
 
-        if (qOut->idxTail == NULL)
+        if (q_out->idx_tail == NULL)
         {
-            qOut->idxHead = newNode;
-            qOut->idxTail = newNode;
+            q_out->idx_head = newNode;
+            q_out->idx_tail = newNode;
         }
         else
         {
-            qOut->idxTail->next = newNode;
-            qOut->idxTail = newNode;
+            q_out->idx_tail->next = newNode;
+            q_out->idx_tail = newNode;
         }
 
-        qOut->size++;
+        q_out->size++;
 
         curr = curr->next;
     }
@@ -157,7 +157,7 @@ void copyQueue(Queue qIn, Queue *qOut)
 void moveFirst(Queue *Q, int value)
 {
     LinkedListInt *prev = NULL;
-    LinkedListInt *curr = Q->idxHead;
+    LinkedListInt *curr = Q->idx_head;
 
     while (curr != NULL && curr->infoint != value)
     {
@@ -168,14 +168,14 @@ void moveFirst(Queue *Q, int value)
     if (prev != NULL)
     {
         prev->next = curr->next;
-        if (curr == Q->idxTail)
+        if (curr == Q->idx_tail)
         {
-            Q->idxTail = prev;
+            Q->idx_tail = prev;
         }
     }
 
-    curr->next = Q->idxHead;
-    Q->idxHead = curr;
+    curr->next = Q->idx_head;
+    Q->idx_head = curr;
 }
 
 /* ************ Destruktor ************ */
@@ -184,7 +184,7 @@ void moveFirst(Queue *Q, int value)
 /* F.S. Semua node dalam queue dibebaskan dari memori */
 void freeQueue(Queue *q)
 {
-    freeLinkedListInt(q->idxHead);
-    free(q->idxHead);
-    free(q->idxTail);
+    freeLinkedListInt(q->idx_head);
+    free(q->idx_head);
+    free(q->idx_tail);
 }

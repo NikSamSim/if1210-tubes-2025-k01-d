@@ -62,7 +62,7 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
         return;
     }
 
-    int id_pasien = current_room->pasien.idxHead->infoint;
+    int id_pasien = current_room->pasien.idx_head->infoint;
     int indeks_pasien = searchPasienById(db_pasien, id_pasien);
     if (indeks_pasien == IDX_UNDEFF)
     {
@@ -175,25 +175,27 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     }
 
     printf("\n============ DAFTAR OBAT ============\n");
-    for (int i = 0; i < inventory->jumlah; i++)
-    {
-        printf("%d. %s\n", i + 1, inventory->data[i].nama);
-    }
+    printListObat(inventory);
 
     int x;
     do
     {
-        printf("Pilih obat untuk diminum: ");
+        printf("Pilih obat untuk diminum (-1 untuk batal): ");
         scanf("%d", &x);
-        if (x < 0 || x > inventory->jumlah - 1){
+        if (x < 0 || x > inventory->jumlah - 1)
+        {
             printf("Pilihan nomor tidak tersedia!\n");
             clearInputBuffer();
         }
-    } while (x < 0 || x > inventory->jumlah - 1);
+    } while (x < 0 || x > inventory->jumlah);
     x--;
 
     // Jika pilihan obat benar
-    if (x >= 0 && x < inventory->jumlah)
+    if (x == IDX_UNDEFF)
+    {
+        printf("Aksi minum obat dibatalkan!\n");
+    }
+    else
     {
         Obat obat_diminum = current_pasien->inventory.data[x];
         printf("%s\n", obat_diminum.nama);

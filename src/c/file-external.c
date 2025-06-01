@@ -170,15 +170,15 @@ void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePas
 
         if (strcmp(p.role, "manager") == 0)
         {
-            p.banarich = randomNumber(500, 1000);
+            p.banarich = randomNumber(2500, 5000);
         }
         else if (strcmp(p.role, "dokter") == 0)
         {
-            p.banarich = randomNumber(20, 50);
+            p.banarich = randomNumber(200, 500);
         }
         else
         {
-            p.banarich = randomNumber(10, 20);
+            p.banarich = randomNumber(30, 50);
         }
 
         addNewUser(db_pengguna, p);

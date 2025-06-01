@@ -8,13 +8,13 @@
 #include "function.h"
 
 /* Helper */
-/* I.S. db_pengguna terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* I.S. db_pengguna terurut berdasarkan ID, arr_length adalah jumlah data, target adalah ID yang dicari */
 /* F.S. Mengembalikan index pengguna jika ditemukan, -1 jika tidak ditemukan */
 /* Proses : Melakukan binary search pada array pengguna berdasarkan ID */
-int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
+int binarySearchIDUser(DatabasePengguna *db_pengguna, int arr_length, int target)
 {
     int left = 0;
-    int rigth = lengthArr - 1;
+    int rigth = arr_length - 1;
 
     while (left <= rigth)
     {
@@ -38,13 +38,13 @@ int binarySearchIDUser(DatabasePengguna *db_pengguna, int lengthArr, int target)
 
 /* Helper */
 /* Mencari index pasien berdasarkan ID dengan binary search */
-/* I.S. db_pasien terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* I.S. db_pasien terurut berdasarkan ID, arr_length adalah jumlah data, target adalah ID yang dicari */
 /* F.S. Mengembalikan index pasien jika ditemukan, -1 jika tidak ditemukan */
 /* Proses : Melakukan binary search pada array pasien berdasarkan ID */
-int binarySearchIdPasien(DatabasePasien *db_pasien, int lengthArr, int target)
+int binarySearchIdPasien(DatabasePasien *db_pasien, int arr_length, int target)
 {
     int left = 0;
-    int rigth = lengthArr - 1;
+    int rigth = arr_length - 1;
 
     while (left <= rigth)
     {
@@ -68,13 +68,13 @@ int binarySearchIdPasien(DatabasePasien *db_pasien, int lengthArr, int target)
 
 /* Helper */
 /* Mencari index dokter berdasarkan ID dengan binary search */
-/* I.S. db_dokter terurut berdasarkan ID, lengthArr adalah jumlah data, target adalah ID yang dicari */
+/* I.S. db_dokter terurut berdasarkan ID, arr_length adalah jumlah data, target adalah ID yang dicari */
 /* F.S. Mengembalikan index dokter jika ditemukan, -1 jika tidak ditemukan */
 /* Proses : Melakukan binary search pada array dokter berdasarkan ID */
-int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target)
+int binarySearchIdDokter(DatabaseDokter *db_dokter, int arr_length, int target)
 {
     int left = 0;
-    int rigth = lengthArr - 1;
+    int rigth = arr_length - 1;
 
     while (left <= rigth)
     {
@@ -98,43 +98,43 @@ int binarySearchIdDokter(DatabaseDokter *db_dokter, int lengthArr, int target)
 
 /* *** Helper: Fungsi sorting pasien ascending berdasarkan username untuk penyakit tertentu *** */
 
-/* I.S. databaseSementara berisi pasien tidak terurut */
-/* F.S. databaseSementara terurut ascending berdasarkan username pasien */
+/* I.S. database_sementara berisi pasien tidak terurut */
+/* F.S. database_sementara terurut ascending berdasarkan username pasien */
 /* Mengurutkan pasien pada database sementara ascending berdasarkan username */
-void sortingPenyakitAss(DatabasePasien *databaseSementara)
+void sortingPenyakitAss(DatabasePasien *database_sementara)
 {
-    for (int i = 0; i < databaseSementara->jumlah - 1; i++)
+    for (int i = 0; i < database_sementara->jumlah - 1; i++)
     {
-        for (int j = 0; j < databaseSementara->jumlah - i - 1; j++)
+        for (int j = 0; j < database_sementara->jumlah - i - 1; j++)
         {
-            if (strcmp(databaseSementara->pasien[j].data->username,
-                       databaseSementara->pasien[j + 1].data->username) > 0)
+            if (strcmp(database_sementara->pasien[j].data->username,
+                       database_sementara->pasien[j + 1].data->username) > 0)
             {
                 // Tukar
-                Pasien temp = databaseSementara->pasien[j];
-                databaseSementara->pasien[j] = databaseSementara->pasien[j + 1];
-                databaseSementara->pasien[j + 1] = temp;
+                Pasien temp = database_sementara->pasien[j];
+                database_sementara->pasien[j] = database_sementara->pasien[j + 1];
+                database_sementara->pasien[j + 1] = temp;
             }
         }
     }
 }
 
-/* I.S. databaseSementara berisi pasien tidak terurut */
-/* F.S. databaseSementara terurut descending berdasarkan username pasien */
+/* I.S. database_sementara berisi pasien tidak terurut */
+/* F.S. database_sementara terurut descending berdasarkan username pasien */
 /* Mengurutkan pasien pada database sementara descending berdasarkan username */
-void sortingPenyakitDes(DatabasePasien *databaseSementara)
+void sortingPenyakitDes(DatabasePasien *database_sementara)
 {
-    for (int i = 0; i < databaseSementara->jumlah - 1; i++)
+    for (int i = 0; i < database_sementara->jumlah - 1; i++)
     {
-        for (int j = 0; j < databaseSementara->jumlah - i - 1; j++)
+        for (int j = 0; j < database_sementara->jumlah - i - 1; j++)
         {
-            if (strcmp(databaseSementara->pasien[j].data->username,
-                       databaseSementara->pasien[j + 1].data->username) < 0)
+            if (strcmp(database_sementara->pasien[j].data->username,
+                       database_sementara->pasien[j + 1].data->username) < 0)
             {
                 // Tukar
-                Pasien temp = databaseSementara->pasien[j];
-                databaseSementara->pasien[j] = databaseSementara->pasien[j + 1];
-                databaseSementara->pasien[j + 1] = temp;
+                Pasien temp = database_sementara->pasien[j];
+                database_sementara->pasien[j] = database_sementara->pasien[j + 1];
+                database_sementara->pasien[j + 1] = temp;
             }
         }
     }
@@ -154,47 +154,47 @@ boolean pencarianPenyakit(DatabasePasien *db_pasien, char penyakit[])
     return FALSE;
 }
 
-/* I.S. 'asal' terdefinisi, 'tujuan' bisa kosong */
-/* F.S. 'tujuan' menjadi salinan identik dari 'asal', termasuk jumlah dan isi dokter */
-/* Proses : Menyalin seluruh isi database dokter dari 'asal' ke 'tujuan' */
-void copyDatabasePengguna(const DatabasePengguna *asal, DatabasePengguna *tujuan)
+/* I.S. 'database_in' terdefinisi, 'database_out' bisa kosong */
+/* F.S. 'database_out' menjadi salinan identik dari 'database_in', termasuk jumlah dan isi dokter */
+/* Proses : Menyalin seluruh isi database dokter dari 'database_in' ke 'database_out' */
+void copyDatabasePengguna(const DatabasePengguna *database_in, DatabasePengguna *database_out)
 {
-    tujuan->kapasitas = asal->kapasitas;
-    tujuan->jumlah = asal->jumlah;
-    tujuan->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * tujuan->kapasitas);
+    database_out->kapasitas = database_in->kapasitas;
+    database_out->jumlah = database_in->jumlah;
+    database_out->pengguna = (Pengguna *)malloc(sizeof(Pengguna) * database_out->kapasitas);
 
-    for (int i = 0; i < asal->jumlah; i++)
+    for (int i = 0; i < database_in->jumlah; i++)
     {
-        tujuan->pengguna[i] = asal->pengguna[i];
+        database_out->pengguna[i] = database_in->pengguna[i];
     }
 }
 
-/* I.S. 'asal' terdefinisi, 'tujuan' bisa kosong */
-/* F.S. 'tujuan' menjadi salinan identik dari 'asal', termasuk jumlah dan isi dokter */
-/* Proses : Menyalin seluruh isi database dokter dari 'asal' ke 'tujuan' */
-void copyDatabaseDokter(const DatabaseDokter *asal, DatabaseDokter *tujuan)
+/* I.S. 'database_in' terdefinisi, 'database_out' bisa kosong */
+/* F.S. 'database_out' menjadi salinan identik dari 'database_in', termasuk jumlah dan isi dokter */
+/* Proses : Menyalin seluruh isi database dokter dari 'database_in' ke 'database_out' */
+void copyDatabaseDokter(const DatabaseDokter *database_in, DatabaseDokter *database_out)
 {
-    tujuan->kapasitas = asal->kapasitas;
-    tujuan->jumlah = asal->jumlah;
-    tujuan->dokter = (Dokter *)malloc(sizeof(Dokter) * tujuan->kapasitas);
-    for (int i = 0; i < asal->jumlah; i++)
+    database_out->kapasitas = database_in->kapasitas;
+    database_out->jumlah = database_in->jumlah;
+    database_out->dokter = (Dokter *)malloc(sizeof(Dokter) * database_out->kapasitas);
+    for (int i = 0; i < database_in->jumlah; i++)
     {
-        tujuan->dokter[i] = asal->dokter[i];
+        database_out->dokter[i] = database_in->dokter[i];
     }
 }
 
-/* Proses: Menyalin isi database pasien dari asal ke tujuan */
-/* I.S. asal terdefinisi, tujuan bisa kosong */
-/* F.S. tujuan menjadi salinan identik dari asal, termasuk isi dan jumlah pasien */
-void copyDatabasePasien(const DatabasePasien *asal, DatabasePasien *tujuan)
+/* Proses: Menyalin isi database pasien dari database_in ke database_out */
+/* I.S. database_in terdefinisi, database_out bisa kosong */
+/* F.S. database_out menjadi salinan identik dari database_in, termasuk isi dan jumlah pasien */
+void copyDatabasePasien(const DatabasePasien *database_in, DatabasePasien *database_out)
 {
-    tujuan->kapasitas = asal->kapasitas;
-    tujuan->jumlah = asal->jumlah;
-    tujuan->pasien = (Pasien *)malloc(sizeof(Pasien) * tujuan->kapasitas);
+    database_out->kapasitas = database_in->kapasitas;
+    database_out->jumlah = database_in->jumlah;
+    database_out->pasien = (Pasien *)malloc(sizeof(Pasien) * database_out->kapasitas);
 
-    for (int i = 0; i < asal->jumlah; i++)
+    for (int i = 0; i < database_in->jumlah; i++)
     {
-        tujuan->pasien[i] = asal->pasien[i];
+        database_out->pasien[i] = database_in->pasien[i];
     }
 }
 
@@ -508,41 +508,41 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
             }
             else if (basis_pengurutan == 2 && urutan_sort == 1)
             {
-                DatabasePasien databaseSementara;
-                createDatabasePasien(&databaseSementara);
-                databaseSementara.jumlah = db_pasien->jumlah;
-                for (int i = 0; i < databaseSementara.jumlah; i++)
+                DatabasePasien database_sementara;
+                createDatabasePasien(&database_sementara);
+                database_sementara.jumlah = db_pasien->jumlah;
+                for (int i = 0; i < database_sementara.jumlah; i++)
                 {
-                    databaseSementara.pasien = db_pasien->pasien;
+                    database_sementara.pasien = db_pasien->pasien;
                 }
-                sortingPenyakitAss(&databaseSementara);
+                sortingPenyakitAss(&database_sementara);
 
-                for (int i = 0; i < databaseSementara.jumlah; i++)
+                for (int i = 0; i < database_sementara.jumlah; i++)
                 {
-                    if (strcmp(databaseSementara.pasien[i].riwayat_penyakit, penyakit) == 0)
+                    if (strcmp(database_sementara.pasien[i].riwayat_penyakit, penyakit) == 0)
                     {
-                        printf("| %-3d | %-14s | %-20s |\n", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username,
-                               strlen(databaseSementara.pasien[i].riwayat_penyakit) ? databaseSementara.pasien[i].riwayat_penyakit : "-");
+                        printf("| %-3d | %-14s | %-20s |\n", database_sementara.pasien[i].data->id, database_sementara.pasien[i].data->username,
+                               strlen(database_sementara.pasien[i].riwayat_penyakit) ? database_sementara.pasien[i].riwayat_penyakit : "-");
                     }
                 }
             }
             else if (basis_pengurutan == 2 && urutan_sort == 2)
             {
-                DatabasePasien databaseSementara;
-                createDatabasePasien(&databaseSementara);
-                databaseSementara.jumlah = db_pasien->jumlah;
-                for (int i = 0; i < databaseSementara.jumlah; i++)
+                DatabasePasien database_sementara;
+                createDatabasePasien(&database_sementara);
+                database_sementara.jumlah = db_pasien->jumlah;
+                for (int i = 0; i < database_sementara.jumlah; i++)
                 {
-                    databaseSementara.pasien = db_pasien->pasien;
+                    database_sementara.pasien = db_pasien->pasien;
                 }
 
-                sortingPenyakitDes(&databaseSementara);
-                for (int i = 0; i < databaseSementara.jumlah; i++)
+                sortingPenyakitDes(&database_sementara);
+                for (int i = 0; i < database_sementara.jumlah; i++)
                 {
-                    if (strcmp(databaseSementara.pasien[i].riwayat_penyakit, penyakit) == 0)
+                    if (strcmp(database_sementara.pasien[i].riwayat_penyakit, penyakit) == 0)
                     {
-                        printf("| %-3d | %-14s | %-20s |\n", databaseSementara.pasien[i].data->id, databaseSementara.pasien[i].data->username,
-                               strlen(databaseSementara.pasien[i].riwayat_penyakit) ? databaseSementara.pasien[i].riwayat_penyakit : "-");
+                        printf("| %-3d | %-14s | %-20s |\n", database_sementara.pasien[i].data->id, database_sementara.pasien[i].data->username,
+                               strlen(database_sementara.pasien[i].riwayat_penyakit) ? database_sementara.pasien[i].riwayat_penyakit : "-");
                     }
                 }
             }

@@ -25,55 +25,79 @@ void createStack(Stack *s)
 /* ********** Predikat ********** */
 
 /* Mengembalikan true jika stack kosong */
+/* I.S. s sudah terinisialisasi
+   F.S. mengembalikan true jika stack kosong (idx_top ==
+        IDX_UNDEFF), false jika tidak kosong
+*/
 boolean isStackEmpty(Stack *s)
 {
     return IDX_TOP(*s) == IDX_UNDEFF;
 }
 
 /* Mengembalikan true jika stack penuh (MAX_STACK) */
+/* I.S. s sudah terinisialisasi
+   F.S. mengembalikan true jika stack penuh (idx_top ==
+        MAX_STACK - 1), false jika belum penuh
+*/
 boolean isStackFull(Stack *s)
 {
     return IDX_TOP(*s) == MAX_STACK - 1;
 }
 
 /* Mengembalikan banyak elemen dalam stack */
+/* I.S. s sudah terinisialisasi
+   F.S. mengembalikan banyak elemen dalam stack (idx_top + 1)
+*/
 int lengthStack(Stack *s)
 {
     return s->idx_top + 1;
 }
 
-/* ********** Operasi Penambahan/Pengurangan ********** */
+/* ********** Operasi Add/Delete ********** */
 
 /* Menambahkan Obat val ke atas stack */
 /* Alokasi memori baru untuk setiap elemen */
+/* I.S. s sudah terinisialisasi, mungkin kosong atau berisi
+       elemen
+   F.S. jika stack belum penuh, elemen val ditambahkan ke atas
+        stack
+*/
 void push(Stack *s, Obat val)
 {
     if (!isStackFull(s))
     {
-        Obat *newObat = (Obat *)malloc(sizeof(Obat));
-        if (newObat != NULL)
+        Obat *obat_baru = (Obat *)malloc(sizeof(Obat));
+        if (obat_baru != NULL)
         {
-            *newObat = val;
+            *obat_baru = val;
             s->idx_top++;
-            s->data[s->idx_top] = newObat;
+            s->data[s->idx_top] = obat_baru;
         }
     }
 }
 
-/* Menghapus elemen paling atas dari stack dan menyimpannya ke *o */
-void pop(Stack *s, Obat *o)
+/* Menghapus elemen paling atas dari stack dan menyimpannya ke *obat */
+/* I.S. s sudah terinisialisasi dan tidak kosong
+   F.S. elemen paling atas stack dikeluarkan dan disalin ke obat,
+        ukuran stack berkurang satu
+*/
+void pop(Stack *s, Obat *obat)
 {
     if (!isStackEmpty(s))
     {
-        o->id = s->data[s->idx_top]->id;
-        strcpy(o->nama, s->data[s->idx_top]->nama);
+        obat->id = s->data[s->idx_top]->id;
+        strcpy(obat->nama, s->data[s->idx_top]->nama);
         s->data[s->idx_top] = NULL;
         s->idx_top--;
     }
 }
 
 /* Mengembalikan elemen paling atas tanpa menghapusnya */
-/* Jika kosong, mengembalikan Obat dengan id = 0 dan nama = "" */
+/* I.S. s sudah terinisialisasi
+   F.S. mengembalikan elemen paling atas dari stack tanpa
+        mengubah stack. Jika stack kosong, mengembalikan Obat
+        kosong (id = 0, nama = ""
+*/
 Obat peek(Stack *s)
 {
     Obat kosong = {0, ""};
@@ -87,6 +111,10 @@ Obat peek(Stack *s)
 /* ********** Operasi Lain ********** */
 
 /* Menyalin isi stack in ke out (shallow copy pointer) */
+/* I.S. in sudah terinisialisasi dan berisi elemen stack
+   F.S. out berisi salinan dari in, termasuk idx_top dan
+        elemen-elemennya
+*/
 void copyStack(Stack in, Stack *out)
 {
     if (!isStackEmpty(&in))
@@ -183,28 +211,6 @@ int compareStack(Stack *s_perut, Stack *s_obat)
 
     return kesalahan;
 }
-
-/* ********** Operasi Output ********** */
-
-/* Mencetak isi stack dari atas ke bawah ke layar */
-void printStack(Stack *s)
-{
-    if (isStackEmpty(s))
-    {
-        printf("Stack kosong.\n");
-        return;
-    }
-
-    printf("Isi stack (atas ke bawah):\n");
-    for (int i = s->idx_top; i >= 0; i--)
-    {
-        if (s->data[i] != NULL)
-        {
-            printf("- ID: %d, Nama: %s\n", s->data[i]->id, s->data[i]->nama);
-        }
-    }
-}
-
 /* ********** Destruktor ********** */
 
 /* I.S. Stack mungkin kosong atau terisi */
