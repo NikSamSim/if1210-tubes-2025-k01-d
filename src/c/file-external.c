@@ -902,7 +902,7 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
                 if (db_pasien->pasien[indeks_pasien].nyawa <= 0)
                 {
                     printf("Pasien dengan ID %d tidak memiliki nyawa yang cukup! Pasien dikeluarkan dari rumah sakit.\n", current_pasien->data->id);
-                    deletePasien(d, dbUser, db_pasien, current_pasien, &indeks_pasien);
+                    deletePasien(d, dbUser, db_pasien, current_pasien, indeks_pasien);
                 }
             }
         }
