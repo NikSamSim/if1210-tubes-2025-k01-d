@@ -80,7 +80,7 @@ int searchObat(DatabaseObat *db_obat, int id_obat)
 /* F.S. memori dinamis dibebaskan dan pointer diset ke NULL */
 void freeDatabaseObat(DatabaseObat *db_obat)
 {
-    free(db_obat);
+    free(db_obat->data);
     db_obat->data = NULL;
     db_obat->jumlah = 0;
     db_obat->kapasitas = 0;
