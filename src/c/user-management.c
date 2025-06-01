@@ -25,7 +25,6 @@ void lihatAkun(DatabasePengguna *db_pengguna_pengguna, DatabasePasien *db_penggu
         printf("ID\t\t : %d\n", current_user->id);
         printf("Username\t : %s\n", current_user->username);
         printf("Role\t\t : %s\n", current_user->role);
-        printf("Banarich\t : %.2f\n", current_user->banarich);
         if (strcmp(current_user->role, "pasien") == 0)
         {
             int indeks_pasien = searchPasienById(db_pengguna_pasien, current_user->id);
