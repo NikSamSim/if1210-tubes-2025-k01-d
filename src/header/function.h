@@ -111,7 +111,6 @@ boolean isDatabaseUserEmpty(DatabasePengguna *db_pengguna);
 int lastIdxUser(DatabasePengguna *db_pengguna);
 void addNewUser(DatabasePengguna *db_pengguna, Pengguna p);
 int searchUserByUsername(DatabasePengguna *db_pengguna, const char *username);
-void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void deleteUser(DatabasePengguna *db_pengguna, int idx);
 void freeDatabasePengguna(DatabasePengguna *db_pengguna);
 
@@ -190,6 +189,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
 void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul User Management *** */
+void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, boolean *status_login);
 void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user);

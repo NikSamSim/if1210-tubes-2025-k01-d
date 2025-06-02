@@ -13,7 +13,7 @@
 /* F.S. Menampilkan seluruh pengguna yang tersimpan, termasuk ID, Nama, Role, dan Riwayat Penyakit (jika role = pasien) */
 /* Proses : Menampilkan data pengguna yang ada di database */
 /*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
-void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login)
+void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
     {
@@ -29,6 +29,12 @@ void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Penggun
         {
             int indeks_pasien = searchPasienById(db_pasien, current_user->id);
             printf("Nyawa\t\t : %d\n", db_pasien->pasien[indeks_pasien].nyawa);
+        }
+        else if (strcmp(current_user->role, "dokter") == 0)
+        {
+            int indeks_dokter = searchDokterById(db_dokter, current_user->id);
+            printf("Nyawa\t\t : %d\n", db_dokter->dokter[indeks_dokter].aura);
+            printf("Biaya\t\t : %d\n", db_dokter->dokter[indeks_dokter].biaya);
         }
     }
 }
