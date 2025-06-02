@@ -262,16 +262,16 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
     int row_ruangan_dokter = ruangan_dokter / denah_rs->kolom;
     int col_ruangan_dokter = ruangan_dokter % denah_rs->kolom;
 
-    Ruangan *currentRoom = &denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter];
-    if (isQueueEmpty(&currentRoom->pasien))
+    Ruangan *current_room = &denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter];
+    if (isQueueEmpty(&current_room->pasien))
     {
         printf("Tidak ada pasien yang sedang diobati di ruangan ini.\n");
         printf("Kembali ke menu utama\n");
         return;
     }
 
-    int patientId = currentRoom->pasien.idx_head->infoint;
-    int indeks_pasien = searchPasienById(db_pasien, patientId);
+    int id_pasien = current_room->pasien.idx_head->infoint;
+    int indeks_pasien = searchPasienById(db_pasien, id_pasien);
     Pasien *pasien = &db_pasien->pasien[indeks_pasien];
 
     if (strlen(pasien->riwayat_penyakit) != 0)
@@ -360,11 +360,31 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
     }
     if (!terdiagnosis)
     {
+        // Bebaslan data pasien
         printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", pasien->data->username, pasien->data->id);
         strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
-        pasien->riwayat_penyakit[sizeof(pasien->riwayat_penyakit) - 1] = '\0';
+        pasien->berat_badan = 0;
+        pasien->suhu_tubuh = 0;
+        pasien->tekanan_darah_sistolik = 0;
+        pasien->tekanan_darah_diastolik = 0;
+        pasien->detak_jantung = 0;
+        pasien->saturasi_oksigen = 0;
+        pasien->kadar_gula_darah = 0;
+        pasien->tinggi_badan = 0;
+        pasien->kadar_kolesterol = 0;
+        pasien->trombosit = 0;
+        pasien->status_checkup = FALSE;
         freeStack(&pasien->perut);
+        freeRiwayatPenyakit(pasien);
+
+        // Atur ulang antrian
         dequeue(&denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter].pasien);
+        if (!isQueueEmpty(&denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter].antrian))
+        {
+            int id_pasien_masuk = dequeue(&denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter].antrian);
+            enqueue(&denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter].pasien, id_pasien_masuk);
+        }
+
         printf("Selamat! Anda sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
         nimonsLove();
         return;

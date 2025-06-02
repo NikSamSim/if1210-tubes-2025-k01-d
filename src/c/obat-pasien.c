@@ -366,7 +366,8 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
 
     if (current_pasien->nyawa == 3 && length > 0)
     {
-        // Mengatur ulang informasi pasien
+        // Bebaskan data pasien
+        current_pasien->berat_badan = 0;
         current_pasien->suhu_tubuh = 0;
         current_pasien->tekanan_darah_sistolik = 0;
         current_pasien->tekanan_darah_diastolik = 0;

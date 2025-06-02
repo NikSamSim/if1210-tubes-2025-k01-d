@@ -136,7 +136,7 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
 void pindahDokter(Denah *d, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Exit *** */
-void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager, boolean *status);
+void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit, Manager *manager, boolean *status);
 
 /* *** Modul File External *** */
 void loadUser(char *nama_folder_buka, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Manager *manager);

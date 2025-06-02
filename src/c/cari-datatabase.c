@@ -297,22 +297,22 @@ void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna
         printf("\n");
 
         // Pencarian indeks dari rekaman data dimana ID_cari = ID_aktual
-        DatabasePengguna db_penggunaDummy;
-        copyDatabasePengguna(db_pengguna, &db_penggunaDummy);
-        sortingDatabasePengguna(&db_penggunaDummy);
-        int index_cari = binarySearchIDUser(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+        DatabasePengguna db_pengguna_dummy;
+        copyDatabasePengguna(db_pengguna, &db_pengguna_dummy);
+        sortingDatabasePengguna(&db_pengguna_dummy);
+        int index_cari = binarySearchIDUser(&db_pengguna_dummy, db_pengguna_dummy.jumlah, ID);
         if (index_cari != IDX_UNDEFF)
         {
             printf("+-----+----------------+------------+----------------------+\n");
             printf("| ID  | Nama           | Role       | Penyakit             |\n");
             printf("+-----+----------------+------------+----------------------+\n");
             printf("| %-3d | %-14s | %-10s | ",
-                   db_penggunaDummy.pengguna[index_cari].id,
-                   db_penggunaDummy.pengguna[index_cari].username,
-                   db_penggunaDummy.pengguna[index_cari].role);
-            if (strcmp(db_penggunaDummy.pengguna[index_cari].role, "pasien") == 0)
+                   db_pengguna_dummy.pengguna[index_cari].id,
+                   db_pengguna_dummy.pengguna[index_cari].username,
+                   db_pengguna_dummy.pengguna[index_cari].role);
+            if (strcmp(db_pengguna_dummy.pengguna[index_cari].role, "pasien") == 0)
             {
-                int index_pasien = searchPasienByUsername(db_pasien, db_penggunaDummy.pengguna[index_cari].username);
+                int index_pasien = searchPasienByUsername(db_pasien, db_pengguna_dummy.pengguna[index_cari].username);
                 if (strlen(db_pasien->pasien[index_pasien].riwayat_penyakit) == 0)
                 {
                     printf("%-20s |\n", "-");
@@ -416,11 +416,11 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
         scanf("%d", &ID);
         printf("\n");
 
-        DatabasePasien db_penggunaDummy;
-        copyDatabasePasien(db_pasien, &db_penggunaDummy);
-        sortingDatabasePasien(&db_penggunaDummy);
+        DatabasePasien db_pengguna_dummy;
+        copyDatabasePasien(db_pasien, &db_pengguna_dummy);
+        sortingDatabasePasien(&db_pengguna_dummy);
 
-        int indeks_cari = binarySearchIdPasien(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+        int indeks_cari = binarySearchIdPasien(&db_pengguna_dummy, db_pengguna_dummy.jumlah, ID);
 
         if (indeks_cari != -1)
         {
@@ -428,11 +428,11 @@ void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *stat
             printf("+-----+----------------+----------------------+\n");
             printf("| ID  | Nama           | Penyakit             |\n");
             printf("+-----+----------------+----------------------+\n");
-            printf("| %-3d | %-14s | ", db_penggunaDummy.pasien[indeks_cari].data->id, db_penggunaDummy.pasien[indeks_cari].data->username);
-            if (strlen(db_penggunaDummy.pasien[indeks_cari].riwayat_penyakit) == 0)
+            printf("| %-3d | %-14s | ", db_pengguna_dummy.pasien[indeks_cari].data->id, db_pengguna_dummy.pasien[indeks_cari].data->username);
+            if (strlen(db_pengguna_dummy.pasien[indeks_cari].riwayat_penyakit) == 0)
                 printf("%-20s |\n", "-");
             else
-                printf("%-20s |\n", db_penggunaDummy.pasien[indeks_cari].riwayat_penyakit);
+                printf("%-20s |\n", db_pengguna_dummy.pasien[indeks_cari].riwayat_penyakit);
             printf("+-----+----------------+----------------------+\n");
         }
         else
@@ -608,18 +608,18 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
         scanf("%d", &ID);
         printf("\n");
 
-        DatabaseDokter db_penggunaDummy;
-        copyDatabaseDokter(db_dokter, &db_penggunaDummy);
-        sortingDatabaseDokter(&db_penggunaDummy);
-        int indexData = binarySearchIdDokter(&db_penggunaDummy, db_penggunaDummy.jumlah, ID);
+        DatabaseDokter db_pengguna_dummy;
+        copyDatabaseDokter(db_dokter, &db_pengguna_dummy);
+        sortingDatabaseDokter(&db_pengguna_dummy);
+        int indeks_data = binarySearchIdDokter(&db_pengguna_dummy, db_pengguna_dummy.jumlah, ID);
 
-        if (indexData != -1)
+        if (indeks_data != -1)
         {
             printf("Menampilkan Dokter dengan nomor ID %d...\n", ID);
             printf("+-----+----------------+-----------------+\n");
             printf("| ID  | Nama           | Aura   | Biaya  |\n");
             printf("+-----+----------------+-----------------+\n");
-            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_penggunaDummy.dokter[indexData].data->id, db_penggunaDummy.dokter[indexData].data->username, db_dokter->dokter[indexData].aura, db_dokter->dokter[indexData].biaya);
+            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_pengguna_dummy.dokter[indeks_data].data->id, db_pengguna_dummy.dokter[indeks_data].data->username, db_dokter->dokter[indeks_data].aura, db_dokter->dokter[indeks_data].biaya);
             printf("+-----+----------------+-----------------+\n");
         }
         else
@@ -634,14 +634,14 @@ void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *stat
         char nama[100];
         scanf("%s", nama);
 
-        int indexCari = searchDokterByUsername(db_dokter, nama);
-        if (indexCari != IDX_UNDEFF)
+        int indeks_cari = searchDokterByUsername(db_dokter, nama);
+        if (indeks_cari != IDX_UNDEFF)
         {
             printf("Menampilkan Dokter dengan nama %s... \n", nama);
             printf("+-----+----------------+-----------------+\n");
             printf("| ID  | Nama           | Aura   | Biaya  |\n");
             printf("+-----+----------------+-----------------+\n");
-            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_dokter->dokter[indexCari].data->id, db_dokter->dokter[indexCari].data->username, db_dokter->dokter[indexCari].aura, db_dokter->dokter[indexCari].biaya);
+            printf("| %-3d | %-14s | %-6d | %-6d |\n", db_dokter->dokter[indeks_cari].data->id, db_dokter->dokter[indeks_cari].data->username, db_dokter->dokter[indeks_cari].aura, db_dokter->dokter[indeks_cari].biaya);
             printf("+-----+----------------+-----------------+\n");
         }
         else

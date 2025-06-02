@@ -14,7 +14,7 @@
 /* F.S. Jika pengguna memilih menyimpan (input 'y'), semua data disimpan ke file dan status di-set ke FALSE;
         Jika tidak (input 'n'), langsung keluar tanpa menyimpan, dan status juga di-set ke FALSE */
 /* Proses: Menanyakan kepada pengguna apakah ingin menyimpan data sebelum keluar dari program */
-void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *dob, MapObatPenyakit *map_obat_penyakit, Manager *manager, boolean *status)
+void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit, Manager *manager, boolean *status)
 {
     char simpanFile;
     while (TRUE)
@@ -26,7 +26,7 @@ void keluarProgram(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_p
     }
     if (simpanFile == 'y')
     {
-        saveFiles(d, db_pengguna, db_pasien, db_dokter, db_penyakit, dob, map_obat_penyakit, manager);
+        saveFiles(d, db_pengguna, db_pasien, db_dokter, db_penyakit, db_obat, map_obat_penyakit, manager);
         *status = FALSE;
     }
     else

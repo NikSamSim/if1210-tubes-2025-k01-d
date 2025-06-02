@@ -280,12 +280,12 @@ void saveUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Database
 /* F.S. Database obat terisi sesuai isi file */
 void loadObat(const char *folder_name, DatabaseObat *db_obat)
 {
-    char filename[100];
-    sprintf(filename, "%s/obat.csv", folder_name);
-    FILE *file = fopen(filename, "r");
+    char file_name[100];
+    sprintf(file_name, "%s/obat.csv", folder_name);
+    FILE *file = fopen(file_name, "r");
     if (!file)
     {
-        printf("Gagal membuka file %s\n", filename);
+        printf("Gagal membuka file %s\n", file_name);
         return;
     }
 
@@ -330,9 +330,9 @@ void loadObat(const char *folder_name, DatabaseObat *db_obat)
 /* F.S. Data obat tersimpan ke file dalam folder tujuan */
 void saveObat(DatabaseObat *dob, const char *nama_folder_tutup)
 {
-    char filename[100];
-    snprintf(filename, sizeof(filename), "%s/obat.csv", nama_folder_tutup);
-    FILE *file = fopen(filename, "w");
+    char file_name[100];
+    snprintf(file_name, sizeof(file_name), "%s/obat.csv", nama_folder_tutup);
+    FILE *file = fopen(file_name, "w");
     if (file == NULL)
     {
         printf("Gagal membuka file obat.csv\n");
@@ -356,12 +356,12 @@ void saveObat(DatabaseObat *dob, const char *nama_folder_tutup)
 /* F.S. Database penyakit terisi sesuai isi file */
 void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna)
 {
-    char filename[100];
-    sprintf(filename, "%s/penyakit.csv", folder_name);
-    FILE *file = fopen(filename, "r");
+    char file_name[100];
+    sprintf(file_name, "%s/penyakit.csv", folder_name);
+    FILE *file = fopen(file_name, "r");
     if (!file)
     {
-        printf("Gagal membuka file %s\n", filename);
+        printf("Gagal membuka file %s\n", file_name);
         return;
     }
 
@@ -493,12 +493,12 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna)
 /* F.S. File .csv berisi representasi data dari DatabasePenyakit tersimpan */
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 {
-    char filename[100];
-    snprintf(filename, sizeof(filename), "%s/penyakit.csv", nama_folder_tutup);
-    FILE *fp = fopen(filename, "w");
+    char file_name[100];
+    snprintf(file_name, sizeof(file_name), "%s/penyakit.csv", nama_folder_tutup);
+    FILE *fp = fopen(file_name, "w");
     if (!fp)
     {
-        printf("Gagal membuka file %s untuk ditulis.\n", filename);
+        printf("Gagal membuka file %s untuk ditulis.\n", file_name);
         return;
     }
 
@@ -552,12 +552,12 @@ void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup)
 /* F.S. Relasi antara penyakit dan obat dalam DatabasePenyakit terisi */
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit)
 {
-    char filename[100];
-    sprintf(filename, "%s/obat_penyakit.csv", folder_name);
-    FILE *fp = fopen(filename, "r");
+    char file_name[100];
+    sprintf(file_name, "%s/obat_penyakit.csv", folder_name);
+    FILE *fp = fopen(file_name, "r");
     if (!fp)
     {
-        printf("Gagal membuka file %s\n", filename);
+        printf("Gagal membuka file %s\n", file_name);
         return;
     }
 
@@ -567,28 +567,28 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit 
     while (fgets(line, sizeof(line), fp))
     {
         int fields[3] = {0, 0, 0};
-        int fieldIndex = 0;
-        int currentNumber = 0;
+        int field_index = 0;
+        int current_number = 0;
         int i = 0;
 
         while (line[i] != '\0' && line[i] != '\n')
         {
             if (line[i] >= '0' && line[i] <= '9')
             {
-                currentNumber = currentNumber * 10 + (line[i] - '0');
+                current_number = current_number * 10 + (line[i] - '0');
             }
             else if (line[i] == ';')
             {
-                if (fieldIndex < 3)
+                if (field_index < 3)
                 {
-                    fields[fieldIndex++] = currentNumber;
+                    fields[field_index++] = current_number;
                 }
-                currentNumber = 0;
+                current_number = 0;
             }
             i++;
         }
-        if (fieldIndex < 3)
-            fields[fieldIndex] = currentNumber;
+        if (field_index < 3)
+            fields[field_index] = current_number;
 
         int obat_id = fields[0];
         int penyakit_id = fields[1];
@@ -635,12 +635,12 @@ void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit 
 /* F.S. File .csv berisi representasi relasi tersebut tersimpan */
 void saveObatPenyakit(MapObatPenyakit *map_obat_penyakit, const char *nama_folder_tutup)
 {
-    char filename[100];
-    snprintf(filename, sizeof(filename), "%s/obat_penyakit.csv", nama_folder_tutup);
-    FILE *fp = fopen(filename, "w");
+    char file_name[100];
+    snprintf(file_name, sizeof(file_name), "%s/obat_penyakit.csv", nama_folder_tutup);
+    FILE *fp = fopen(file_name, "w");
     if (!fp)
     {
-        printf("Gagal membuka file %s untuk ditulis.\n", filename);
+        printf("Gagal membuka file %s untuk ditulis.\n", file_name);
         return;
     }
 
@@ -799,15 +799,15 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
     }
 
     // Memproses pasien yang punya obat
-    int jumlahPasien = 0;
+    int jumlah_pasien = 0;
     if (fgets(line, sizeof(line), fp))
     {
         idx = 0;
-        jumlahPasien = ambilAngka(line, &idx);
+        jumlah_pasien = ambilAngka(line, &idx);
     }
 
     // Memproses inventory pasien
-    for (int i = 0; i < jumlahPasien; i++)
+    for (int i = 0; i < jumlah_pasien; i++)
     {
         if (fgets(line, sizeof(line), fp))
         {
@@ -838,15 +838,15 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
     }
 
     // Memproses jumlah pasien yang sudah sempat memakan obatnya dan obatnya berada di perut pasien
-    int jumlahPasienStack = 0;
+    int jumlah_pasien_stack = 0;
     if (fgets(line, sizeof(line), fp))
     {
         idx = 0;
-        jumlahPasienStack = ambilAngka(line, &idx);
+        jumlah_pasien_stack = ambilAngka(line, &idx);
     }
 
     // Memproses tiap stack perut pasien
-    for (int i = 0; i < jumlahPasienStack; i++)
+    for (int i = 0; i < jumlah_pasien_stack; i++)
     {
         if (fgets(line, sizeof(line), fp))
         {
@@ -916,12 +916,12 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
 /* F.S. File config.txt berisi representasi konfigurasi dari Denah */
 void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup)
 {
-    char filename[100];
-    snprintf(filename, sizeof(filename), "%s/config.txt", nama_folder_tutup);
-    FILE *fp = fopen(filename, "w");
+    char file_name[100];
+    snprintf(file_name, sizeof(file_name), "%s/config.txt", nama_folder_tutup);
+    FILE *fp = fopen(file_name, "w");
     if (!fp)
     {
-        printf("Gagal membuka file %s untuk ditulis.\n", filename);
+        printf("Gagal membuka file %s untuk ditulis.\n", file_name);
         return;
     }
 
