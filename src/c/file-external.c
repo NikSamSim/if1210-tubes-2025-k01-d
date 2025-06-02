@@ -743,59 +743,49 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
             }
             else
             {
-                if (id_dokter != 0)
+                d->grid[x][y].dokter = &db_dokter->dokter[indeks_dokter];
+                db_dokter->dokter[indeks_dokter].ruang = i;
+
+                // ambil pasien dalam ruangan
+                int count = 0;
+                while (count < d->kapasitas_ruangan && line[idx] != '\0')
                 {
-                    for (int j = 0; j < db_dokter->jumlah; j++)
+                    int id_pasien_ruangan = ambilAngka(line, &idx);
+
+                    if (id_pasien_ruangan == 0)
+                        break;
+
+                    int idx_pasien = searchPasienById(db_pasien, id_pasien_ruangan);
+                    if (idx_pasien == IDX_UNDEFF)
                     {
-                        if (db_dokter->dokter[indeks_dokter].data->id == id_dokter)
-                        {
-                            d->grid[x][y].dokter = &db_dokter->dokter[indeks_dokter];
-                            db_dokter->dokter[indeks_dokter].ruang = i;
-                            break;
-                        }
+                        printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_ruangan);
                     }
+                    db_pasien->pasien[idx_pasien].status_checkup = TRUE;
+                    enqueue(&d->grid[x][y].pasien, id_pasien_ruangan);
+                    count++;
                 }
+                d->grid[x][y].pasien.size = count;
+
+                // ambil pasien di antrian
+                count = 0;
+                while (count < d->kapasitas_antrian && line[idx] != '\0')
+                {
+                    int id_pasien_antrian = ambilAngka(line, &idx);
+                    if (id_pasien_antrian == 0)
+                        break;
+
+                    int idx_pasien = searchPasienById(db_pasien, id_pasien_antrian);
+                    if (idx_pasien == IDX_UNDEFF)
+                    {
+                        printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_antrian);
+                    }
+                    db_pasien->pasien[id_pasien_antrian].status_checkup = TRUE;
+                    enqueue(&d->grid[x][y].antrian, id_pasien_antrian);
+                    count++;
+                }
+                d->grid[x][y].antrian.size = count;
             }
         }
-
-        // ambil pasien dalam ruangan
-        int count = 0;
-        while (count < d->kapasitas_ruangan && line[idx] != '\0')
-        {
-            int id_pasien_ruangan = ambilAngka(line, &idx);
-
-            if (id_pasien_ruangan == 0)
-                break;
-
-            int idx_pasien = searchPasienById(db_pasien, id_pasien_ruangan);
-            if (idx_pasien == IDX_UNDEFF)
-            {
-                printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_ruangan);
-            }
-            db_pasien->pasien[idx_pasien].status_checkup = TRUE;
-            enqueue(&d->grid[x][y].pasien, id_pasien_ruangan);
-            count++;
-        }
-        d->grid[x][y].pasien.size = count;
-
-        // ambil pasien di antrian
-        count = 0;
-        while (count < d->kapasitas_antrian && line[idx] != '\0')
-        {
-            int id_pasien_antrian = ambilAngka(line, &idx);
-            if (id_pasien_antrian == 0)
-                break;
-
-            int idx_pasien = searchPasienById(db_pasien, id_pasien_antrian);
-            if (idx_pasien == IDX_UNDEFF)
-            {
-                printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_antrian);
-            }
-            db_pasien->pasien[id_pasien_antrian].status_checkup = TRUE;
-            enqueue(&d->grid[x][y].antrian, id_pasien_antrian);
-            count++;
-        }
-        d->grid[x][y].antrian.size = count;
     }
 
     // Memproses pasien yang punya obat
