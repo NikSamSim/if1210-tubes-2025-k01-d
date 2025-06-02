@@ -117,24 +117,15 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
             addNewUser(db_pengguna, pengguna_baru);
 
             Pengguna *pengguna_ptr = &db_pengguna->pengguna[db_pengguna->jumlah - 1];
+
+            // Menyiapkan data pasien baru
             Pasien pasien_baru;
             pasien_baru.data = pengguna_ptr;
-            pasien_baru.berat_badan = 0;
-            pasien_baru.detak_jantung = 0;
-            pasien_baru.kadar_gula_darah = 0;
-            pasien_baru.kadar_kolesterol = 0;
-            pasien_baru.nyawa = 3;
-            pasien_baru.saturasi_oksigen = 0;
-            pasien_baru.status_checkup = FALSE;
-            pasien_baru.suhu_tubuh = 0;
-            pasien_baru.tekanan_darah_diastolik = 0;
-            pasien_baru.tekanan_darah_sistolik = 0;
-            pasien_baru.tinggi_badan = 0;
-            pasien_baru.trombosit = 0;
+            resetDataPasien(&pasien_baru);
             createStack(&pasien_baru.perut);
             createListObat(&pasien_baru.inventory);
-            strcpy(pasien_baru.riwayat_penyakit, "");
 
+            // Menambahkan pasien ke database
             addNewPasien(db_pasien, pasien_baru);
 
             printf("Selamat datang %s! Ada keluhan apa?\n", username);

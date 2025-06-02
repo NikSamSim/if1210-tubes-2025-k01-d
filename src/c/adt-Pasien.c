@@ -232,15 +232,16 @@ void freeRiwayatPenyakit(Pasien *pasien)
 void resetDataPasien(Pasien *pasien)
 {
     pasien->berat_badan = 0;
-    pasien->suhu_tubuh = 0;
-    pasien->tekanan_darah_sistolik = 0;
-    pasien->tekanan_darah_diastolik = 0;
     pasien->detak_jantung = 0;
-    pasien->saturasi_oksigen = 0;
     pasien->kadar_gula_darah = 0;
-    pasien->tinggi_badan = 0;
     pasien->kadar_kolesterol = 0;
+    pasien->saturasi_oksigen = 0;
+    pasien->suhu_tubuh = 0;
+    pasien->tekanan_darah_diastolik = 0;
+    pasien->tekanan_darah_sistolik = 0;
+    pasien->tinggi_badan = 0;
     pasien->trombosit = 0;
+    pasien->nyawa = 3;
     pasien->status_checkup = FALSE;
     freeRiwayatPenyakit(pasien);
 }
