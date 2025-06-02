@@ -13,7 +13,7 @@
 /* F.S. Menampilkan seluruh pengguna yang tersimpan, termasuk ID, Nama, Role, dan Riwayat Penyakit (jika role = pasien) */
 /* Proses : Menampilkan data pengguna yang ada di database */
 /*          Data dapat diurutkan berdasarkan ID atau Nama secara ASC atau DESC */
-void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
+void lihatAkun(DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login)
 {
     if (!*status_login)
     {

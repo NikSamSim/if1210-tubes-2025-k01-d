@@ -189,7 +189,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
 void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul User Management *** */
-void lihatAkun(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
+void lihatAkun(DatabasePasien *db_pasien, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 void loginPengguna(DatabasePengguna *db_pengguna, boolean *status_login, Pengguna *current_user);
 void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, boolean *status_login);
 void lupaPassword(DatabasePengguna *db_pengguna, boolean *status_pengguna, Pengguna current_user);

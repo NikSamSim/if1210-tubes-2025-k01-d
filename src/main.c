@@ -254,7 +254,7 @@ int main(int argc, char *argv[])
         // BXX - Kreativitas
         else if (strcmp(perintah, "LIHAT_AKUN") == 0)
         {
-            lihatAkun(&db_pengguna, &db_pasien, &db_dokter, &current_user, &status_login);
+            lihatAkun(&db_pasien, &db_dokter, &current_user, &status_login);
         }
         else
         {
