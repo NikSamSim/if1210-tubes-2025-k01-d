@@ -758,11 +758,14 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
                     int idx_pasien = searchPasienById(db_pasien, id_pasien_ruangan);
                     if (idx_pasien == IDX_UNDEFF)
                     {
-                        printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_ruangan);
+                        printf("Pasien dengan ID %d tidak ditemukan! Pasien tidak ditambahkan ke ruangan\n", id_pasien_ruangan);
                     }
-                    db_pasien->pasien[idx_pasien].status_checkup = TRUE;
-                    enqueue(&d->grid[x][y].pasien, id_pasien_ruangan);
-                    count++;
+                    else
+                    {
+                        db_pasien->pasien[idx_pasien].status_checkup = TRUE;
+                        enqueue(&d->grid[x][y].pasien, id_pasien_ruangan);
+                        count++;
+                    }
                 }
                 d->grid[x][y].pasien.size = count;
 
@@ -777,11 +780,14 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
                     int idx_pasien = searchPasienById(db_pasien, id_pasien_antrian);
                     if (idx_pasien == IDX_UNDEFF)
                     {
-                        printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_antrian);
+                        printf("Pasien dengan ID %d tidak ditemukan! Pasien tidak ditambahkan ke antrian\n", id_pasien_antrian);
                     }
-                    db_pasien->pasien[id_pasien_antrian].status_checkup = TRUE;
-                    enqueue(&d->grid[x][y].antrian, id_pasien_antrian);
-                    count++;
+                    else
+                    {
+                        db_pasien->pasien[id_pasien_antrian].status_checkup = TRUE;
+                        enqueue(&d->grid[x][y].antrian, id_pasien_antrian);
+                        count++;
+                    }
                 }
                 d->grid[x][y].antrian.size = count;
             }
