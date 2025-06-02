@@ -82,7 +82,7 @@ void addNewUser(DatabasePengguna *db_pengguna, Pengguna pengguna_baru)
 /* F.S. pengguna pada indeks idx dihapus dan elemen setelahnya digeser ke kiri */
 void deleteUser(DatabasePengguna *db_pengguna, int idx)
 {
-    for (int i = idx; i < db_pengguna->jumlah; i++)
+    for (int i = idx; i < db_pengguna->jumlah - 1; i++)
     {
         db_pengguna->pengguna[i] = db_pengguna->pengguna[i + 1];
     }

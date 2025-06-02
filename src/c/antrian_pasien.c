@@ -22,6 +22,7 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
     if (indeks_pasien == IDX_UNDEFF)
     {
         printf("Data pasien milik Anda tidak ditemukan.\n");
+        return;
     }
 
     Pasien *saya = &db_pasien.pasien[indeks_pasien];

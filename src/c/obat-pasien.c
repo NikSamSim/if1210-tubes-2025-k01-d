@@ -90,6 +90,7 @@ void ngobatin(Pengguna *current_user, Denah *denah_rs, DatabaseDokter *db_dokter
     if (indeks_penyakit == IDX_UNDEFF)
     {
         printf("Penyakit %s tidak ditemukan!\n", pasien->riwayat_penyakit);
+        return;
     }
 
     char namaPenyakit[100];
@@ -203,13 +204,15 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     int indeks_penyakit = searchPenyakitByNama(db_penyakit, current_pasien->riwayat_penyakit);
     if (indeks_penyakit == IDX_UNDEFF)
     {
-        printf("Penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+        printf("\nPenyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+        return;
     }
 
     int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
     if (indeks_penyakit_map == IDX_UNDEFF)
     {
-        printf("Obat untuk penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+        printf("\nObat untuk penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+        return;
     }
 
     ListObat list_obat_dokter;
@@ -230,7 +233,7 @@ void minumObat(Denah *denah_rs, MapObatPenyakit *m, DatabasePengguna *db_penggun
     if (current_pasien->nyawa == 0)
     {
         deletePasien(denah_rs, db_pengguna, db_pasien, current_pasien, idx);
-        printf("Nyawa habis! Anda dikeluarkan dari rumah sakit.\n");
+        printf("\nNyawa habis! Anda dikeluarkan dari rumah sakit.\n");
         logout(status_login, current_user);
     }
     clearInputBuffer();
@@ -273,7 +276,7 @@ void minumPenawar(DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, MapO
         Obat obat_dikeluarkan;
         pop(perut, &obat_dikeluarkan);
         insertLastListObat(inventory, obat_dikeluarkan);
-        printf("Uwekkk!!! ");
+        printf("\nUwekkk!!! ");
         printf("Obat %s\n", obat_dikeluarkan.nama);
         printf("keluar dan kembali ke inventory\n");
 
@@ -282,12 +285,14 @@ void minumPenawar(DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, MapO
         if (indeks_penyakit == IDX_UNDEFF)
         {
             printf("Penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+            return;
         }
 
         int indeks_penyakit_map = searchIndeksPenyakitdiMap(m, db_penyakit->data[indeks_penyakit].id_penyakit);
         if (indeks_penyakit_map == IDX_UNDEFF)
         {
             printf("Obat untuk penyakit %s tidak ditemukan.\n", current_pasien->riwayat_penyakit);
+            return;
         }
 
         ListObat list_obat_dokter;
@@ -303,9 +308,9 @@ void minumPenawar(DatabasePasien *db_pasien, DatabasePenyakit *db_penyakit, MapO
         }
         else
         {
-            printf("Obat yang dikeluarkan sudah diminum pada urutan yang benar! Nyawa tidak bertambah.\n");
+            printf("\nObat yang dikeluarkan sudah diminum pada urutan yang benar! Nyawa tidak bertambah.");
         }
-        printf("Sisa nyawa: ");
+        printf("\nSisa nyawa: ");
         printNyawa(current_pasien->nyawa);
     }
 }

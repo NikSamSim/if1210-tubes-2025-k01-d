@@ -241,12 +241,21 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
     }
 
     int baris_baru, kolom_baru;
-    printf("Masukkan ukuran denah (conth. 3 4): ");
+    printf("Masukkan ukuran denah <baris> <kolom> (conth. 3 4): ");
     scanf("%d %d", &baris_baru, &kolom_baru);
+
+    if (baris_baru < 0 || kolom_baru < 0 || baris_baru > 26)
+    {
+        printf("\nUkuran denah yang dimasukkan tidak valid!\n");
+        printf("Batas ukuran:\n");
+        printf("0 <= baris <= 26\n");
+        printf("kolom >= 0:\n");
+        return;
+    }
 
     if (baris_baru == d->baris && kolom_baru == d->kolom)
     {
-        printf("Ukuran denah yang dimasukkan sama dengan ukuran denah saat ini! Tidak ada perubahan yang dilakukan.\n");
+        printf("\nUkuran denah yang dimasukkan sama dengan ukuran denah saat ini! Tidak ada perubahan yang dilakukan.\n");
         return;
     }
 
@@ -256,7 +265,7 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
         {
             if (d->grid[i][j].dokter != NULL)
             {
-                printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
+                printf("\nTidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
                 return;
             }
         }
@@ -267,7 +276,7 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
         {
             if (d->grid[i][j].dokter != NULL)
             {
-                printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
+                printf("\nTidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati oleh Dr. %s. Silakan pindahkan dokter terlebih dahulu.\n", 'A' + i, j + 1, d->grid[i][j].dokter->data->username);
                 return;
             }
         }
@@ -299,7 +308,7 @@ void ubahDenah(Denah *d, DatabaseDokter *db_dokter, Pengguna *current_user, bool
     d->baris = baris_baru;
     d->kolom = kolom_baru;
 
-    printf("Denah rumah sakit berhasil diubah menjadi %d baris dan %d kolom.\n", baris_baru, kolom_baru);
+    printf("\nDenah rumah sakit berhasil diubah menjadi %d baris dan %d kolom.\n", baris_baru, kolom_baru);
 }
 
 /*
