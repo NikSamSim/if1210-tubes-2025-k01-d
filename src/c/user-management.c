@@ -125,7 +125,7 @@ void registerPasien(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, bo
             pasien_baru.kadar_kolesterol = 0;
             pasien_baru.nyawa = 3;
             pasien_baru.saturasi_oksigen = 0;
-            pasien_baru.status_checkup = 0;
+            pasien_baru.status_checkup = FALSE;
             pasien_baru.suhu_tubuh = 0;
             pasien_baru.tekanan_darah_diastolik = 0;
             pasien_baru.tekanan_darah_sistolik = 0;

@@ -24,10 +24,18 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
         printf("Data pasien milik Anda tidak ditemukan.\n");
     }
 
-    Pasien saya = db_pasien.pasien[indeks_pasien];
+    Pasien *saya = &db_pasien.pasien[indeks_pasien];
+
+    if (saya->status_checkup == FALSE)
+    {
+        printf("Anda belum terdaftar dalam antrian check-up!\n");
+        return;
+    }
+
     int ruangan_saya_inside;
     int posisi_saya_inside;
-    searchPasienInRuangan(denah_rs, &db_pasien, &saya, &ruangan_saya_inside, &posisi_saya_inside);
+    searchPasienInRuangan(denah_rs, &db_pasien,
+                          saya, &ruangan_saya_inside, &posisi_saya_inside);
 
     if (ruangan_saya_inside != IDX_UNDEFF)
     {
@@ -37,22 +45,16 @@ void antrianSaya(Denah denah_rs, DatabasePasien db_pasien, Pengguna *current_use
     {
         int ruangan_saya_outside;
         int posisi_saya_outside;
-        searchPasienInAntrian(denah_rs, &db_pasien, &saya, &ruangan_saya_outside, &posisi_saya_outside);
-        if (ruangan_saya_outside == IDX_UNDEFF)
-        {
-            printf("Anda belum terdaftar dalam antrian check-up!\n");
-        }
-        else
-        {
-            int row = ruangan_saya_outside / denah_rs.kolom;
-            int col = ruangan_saya_outside % denah_rs.kolom;
-            static char ruanganStr[20];
-            printf("\nStatus antrian Anda:\n");
-            printf("Dokter: %s\n", denah_rs.grid[row][col].dokter->data->username);
-            sprintf(ruanganStr, "%c%d", 'A' + row, col + 1);
-            printf("Ruangan: %s\n", ruanganStr);
-            printf("Posisi antrian: %d dari %d\n", posisi_saya_outside, denah_rs.grid[row][col].antrian.size);
-        }
+        searchPasienInAntrian(denah_rs, &db_pasien, saya, &ruangan_saya_outside, &posisi_saya_outside);
+
+        int row = ruangan_saya_outside / denah_rs.kolom;
+        int col = ruangan_saya_outside % denah_rs.kolom;
+        static char ruanganStr[20];
+        printf("\nStatus antrian Anda:\n");
+        printf("Dokter: %s\n", denah_rs.grid[row][col].dokter->data->username);
+        sprintf(ruanganStr, "%c%d", 'A' + row, col + 1);
+        printf("Ruangan: %s\n", ruanganStr);
+        printf("Posisi antrian: %d dari %d\n", posisi_saya_outside, denah_rs.grid[row][col].antrian.size);
     }
 };
 

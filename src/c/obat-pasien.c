@@ -333,7 +333,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
 
     Pasien *current_pasien = &db_pasien->pasien[indeks_pasien];
 
-    int idx_ruangan_pasien = indeksRuanganPasien(d, current_pasien);
+    int idx_ruangan_pasien = ruanganPasienTerdepan(d, current_pasien);
     if (idx_ruangan_pasien == IDX_UNDEFF)
     {
         printf("\nAnda bukan pasien terdepan dalam antrian! Anda tidak memiliki akses terhadap fitur ini.\n");
@@ -376,7 +376,7 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
         current_pasien->tinggi_badan = 0;
         current_pasien->kadar_kolesterol = 0;
         current_pasien->trombosit = 0;
-        current_pasien->status_checkup = 0;
+        current_pasien->status_checkup = FALSE;
         freeStack(&current_pasien->perut);
         freeRiwayatPenyakit(current_pasien);
 

@@ -61,7 +61,7 @@ void createDatabasePasien(DatabasePasien *db_pasien);
 void addNewPasien(DatabasePasien *db_pasien, Pasien pasien_baru);
 int searchPasienByUsername(DatabasePasien *db_pasien, const char *username);
 int searchPasienById(DatabasePasien *db_pasien, int id_pasien);
-int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien);
+int ruanganPasienTerdepan(Denah *denah_rs, Pasien *current_pasien);
 void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const int indeks_pasien);
@@ -122,7 +122,7 @@ void cancelAntrian(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasie
 /* *** Modul Cari Database *** */
 void cariPasien(DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
 void cariUser(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pengguna *current_user, boolean *status_login);
-void cariDokter(DatabaseDokter *db_dokter, Pengguna *currentUser, boolean *status_login);
+void cariDokter(DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
 
 /* *** Modul Doctor Management *** */
 void tambahDokter(DatabasePengguna *db_pengguna, DatabaseDokter *db_dokter, Pengguna *current_user, boolean *status_login);
@@ -147,7 +147,7 @@ void loadPenyakit(const char *folder_name, DatabasePenyakit *db_pengguna);
 void savePenyakit(DatabasePenyakit *db_penyakit, const char *nama_folder_tutup);
 void loadObatPenyakit(char *folder_name, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit);
 void saveObatPenyakit(MapObatPenyakit *map_obat_penyakit, const char *nama_folder_tutup);
-void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, DatabasePengguna *db_penggunaUser, DatabasePasien *db_pasien, DatabaseObat *db_obatbat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
+void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseObat *db_obat, MapObatPenyakit *m, DatabasePenyakit *db_penyakit);
 void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup);
 void loadFiles(char *nama_folder_buka, Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabaseObat *dob, DatabasePenyakit *db_penyakit, MapObatPenyakit *m, Manager *manager);
 void saveFiles(Denah *d, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, DatabaseDokter *db_dokter, DatabasePenyakit *db_penyakit, DatabaseObat *db_obat, MapObatPenyakit *map_obat_penyakit, Manager *manager);

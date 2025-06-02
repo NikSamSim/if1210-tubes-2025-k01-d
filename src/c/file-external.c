@@ -772,7 +772,7 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
             {
                 printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_ruangan);
             }
-            db_pasien->pasien[idx_pasien].status_checkup = 1;
+            db_pasien->pasien[idx_pasien].status_checkup = TRUE;
             enqueue(&d->grid[x][y].pasien, id_pasien_ruangan);
             count++;
         }
@@ -791,7 +791,7 @@ void loadConfig(const char *folder_path, Denah *d, DatabaseDokter *db_dokter, Da
             {
                 printf("Pasien dengan ID %d tidak ditemukan.\n", id_pasien_antrian);
             }
-            db_pasien->pasien[id_pasien_antrian].status_checkup = 1;
+            db_pasien->pasien[id_pasien_antrian].status_checkup = TRUE;
             enqueue(&d->grid[x][y].antrian, id_pasien_antrian);
             count++;
         }
@@ -994,14 +994,9 @@ void saveConfig(Denah *d, DatabasePasien *db_pasien, char *nama_folder_tutup)
             if (!isListObatEmpty(&db_pasien->pasien[i].inventory))
             {
                 fprintf(fp, "%d ", db_pasien->pasien[i].data->id);
-
-                ListObat obat_inventory;
-                createListObat(&obat_inventory);
-                copyListObat(db_pasien->pasien[i].inventory, &obat_inventory);
-                while (!isListObatEmpty(&obat_inventory))
+                for (int j = 0; j < db_pasien->pasien[i].inventory.jumlah; j++)
                 {
-                    fprintf(fp, "%d ", obat_inventory.data[0].id);
-                    deleteFirstListObat(&obat_inventory);
+                    fprintf(fp, "%d ", db_pasien->pasien[i].inventory.data[j].id);
                 }
                 fprintf(fp, "\n");
             }

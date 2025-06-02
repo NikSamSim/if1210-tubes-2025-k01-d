@@ -53,7 +53,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
             break;
     }
 
-    if (pasien->status_checkup == 1)
+    if (pasien->status_checkup == TRUE)
     {
         printf("\nAnda sudah terdaftar dalam antrian check-up!\n");
         printf("Silakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");
@@ -197,7 +197,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
     if (ruangan->pasien.size < d->kapasitas_ruangan)
     {
         enqueue(&ruangan->pasien, pasien->data->id);
-        pasien->status_checkup = 1;
+        pasien->status_checkup = TRUE;
 
         // Menangani proses pembayaran
         pembayaranCheckup(ruangan->dokter, manager, current_user);
@@ -214,7 +214,7 @@ void daftarCheckup(Denah *d, DatabasePasien *db_pasien, DatabaseDokter *db_dokte
             return;
         }
         enqueue(&ruangan->antrian, pasien->data->id);
-        pasien->status_checkup = 1;
+        pasien->status_checkup = TRUE;
 
         // Menangani proses pembayaran
         pembayaranCheckup(ruangan->dokter, manager, current_user);

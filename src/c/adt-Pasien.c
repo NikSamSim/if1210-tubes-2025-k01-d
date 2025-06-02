@@ -142,7 +142,7 @@ void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pa
 /* Mendapatkan indeks ruangan tempat pasien berada sebagai pasien utama (head) */
 /* I.S. denah_rs dan current_pasien valid */
 /* F.S. Mengembalikan indeks ruangan pasien jika pasien berada di urutan paling depan di dalam ruangan atau IDX_UNDEFF jika tidak ditemukan */
-int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
+int ruanganPasienTerdepan(Denah *denah_rs, Pasien *current_pasien)
 {
     for (int i = 0; i < denah_rs->baris; i++)
     {
@@ -169,7 +169,8 @@ int indeksRuanganPasien(Denah *denah_rs, Pasien *current_pasien)
 /* F.S. Pasien dihapus dari ruangan/antrian dan database */
 void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, const int indeks_pasien)
 {
-    int idx_ruangan_pasien = indeksRuanganPasien(denah_rs, current_pasien);
+    // Hapus pengguna dari antrian
+    int idx_ruangan_pasien = ruanganPasienTerdepan(denah_rs, current_pasien);
     int row = idx_ruangan_pasien / denah_rs->kolom;
     int col = idx_ruangan_pasien % denah_rs->kolom;
 
@@ -204,9 +205,10 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
             deleteAtLinkedListInt(&denah_rs->grid[row][col].antrian.idx_head, indeks_pasien_diantrian, &id_pasien_dihapus);
             denah_rs->grid[row][col].antrian.size--;
         }
-        // else: Pasien tidak berada di luar antrian, tidak dilakukan proses penghapusan dari antrian
+        // else: Pasien tidak berada di antrian, tidak dilakukan proses penghapusan dari antrian
     }
 
+    // Hapus pengguna dari database
     int indeks_pengguna_dihapus = searchUserByUsername(db_pengguna, db_pasien->pasien[indeks_pasien].data->username);
     deleteUser(db_pengguna, indeks_pengguna_dihapus);
 }

@@ -15,6 +15,7 @@
 
 /* ********** Konstruktor ********** */
 
+/* Membuat stack kosong */
 /* I.S. sembarang */
 /* F.S. Terbentuk stack kosong dengan idx_top = IDX_UNDEFF */
 void createStack(Stack *s)
@@ -144,6 +145,11 @@ void reverseStack(Stack *s)
 }
 
 /* Mengisi stack dari ListObat l dengan urutan dari belakang list ke atas stack */
+/*
+ * I.S.  : Stack s kosong dan ListObat l terisi sejumlah obat.
+ * F.S.  : Stack s berisi seluruh elemen dari ListObat l, dengan elemen terakhir list berada di atas stack.
+ * Proses: Melakukan iterasi dari elemen terakhir ListObat ke pertama, lalu mem-push tiap elemen ke dalam stack.
+ */
 void listToStack(ListObat *l, Stack *s)
 {
     // Menghasilkan stack dengan elemen paling atas adalah elemen terakhir list
@@ -157,6 +163,11 @@ void listToStack(ListObat *l, Stack *s)
 }
 
 /* Mengubah isi stack menjadi ListObat dengan urutan dari bawah stack ke atas list */
+/*
+ * I.S.  : Stack s terisi dengan beberapa elemen obat, dan ListObat l kosong.
+ * F.S.  : ListObat l berisi elemen dari Stack s dengan urutan dari bawah ke atas (elemen terbawah stack menjadi elemen pertama list).
+ * Proses: Menyalin stack ke stack sementara, membalik stack tersebut, lalu mengisinya ke ListObat l secara berurutan.
+ */
 void stacktoList(Stack *s, ListObat *l)
 {
     Stack s_copy;
@@ -183,7 +194,11 @@ void stacktoList(Stack *s, ListObat *l)
 }
 
 /* Membandingkan dua stack dan menghitung perbedaan urutan ID Obat */
-/* Mengembalikan jumlah ketidaksesuaian ID antara dua stack */
+/**
+ * I.S.  : Dua stack (s_perut dan s_obat) terisi dengan urutan obat tertentu.
+ * F.S.  : Menghasilkan jumlah perbedaan ID obat pada posisi yang sama dari kedua stack tanpa mengubah isi stack asli.
+ * Proses: Menyalin kedua stack ke salinan lokal, lalu membandingkan elemen satu per satu dari atas dan menghitung perbedaan ID.
+ */
 int compareStack(Stack *s_perut, Stack *s_obat)
 {
     int kesalahan = 0;
@@ -211,10 +226,15 @@ int compareStack(Stack *s_perut, Stack *s_obat)
 
     return kesalahan;
 }
+
 /* ********** Destruktor ********** */
 
-/* I.S. Stack mungkin kosong atau terisi */
-/* F.S. Stack dikosongkan, idx_top = IDX_UNDEFF */
+/* Mengosongkan isi stack */
+/**
+ * I.S.  : Stack s mungkin kosong atau terisi dengan beberapa elemen.
+ * F.S.  : Stack s menjadi kosong dan indeks top diset ke IDX_UNDEFF.
+ * Proses: Mengatur nilai idx_top ke IDX_UNDEFF tanpa mengubah isi array secara eksplisit.
+ */
 void freeStack(Stack *s)
 {
     s->idx_top = IDX_UNDEFF;
