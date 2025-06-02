@@ -66,7 +66,8 @@ void searchPasienInRuangan(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pa
 void searchPasienInAntrian(Denah denah_rs, DatabasePasien *db_pasien, Pasien *pasien_dicari, int *ruangan, int *posisi);
 void deletePasienFromDatabase(DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, const int indeks_pasien);
 void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien *db_pasien, Pasien *current_pasien, const int indeks_pasien);
-void freeRiwayatPenyakit(Pasien *p);
+void freeRiwayatPenyakit(Pasien *pasien);
+void resetDataPasien(Pasien *pasien);
 void freeDatabasePasien(DatabasePasien *db_pasien);
 
 /* *** ADT Penyakit *** */

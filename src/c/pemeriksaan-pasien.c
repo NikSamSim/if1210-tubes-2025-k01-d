@@ -360,22 +360,11 @@ void diagnosisPasien(Denah *denah_rs, DatabaseDokter *db_dokter, DatabasePasien 
     }
     if (!terdiagnosis)
     {
-        // Bebaslan data pasien
         printf("Pasien %s (ID: %d) tidak terdiagnosis penyakit apapun.\n", pasien->data->username, pasien->data->id);
         strncpy(pasien->riwayat_penyakit, "Tidak terdiagnosis", sizeof(pasien->riwayat_penyakit) - 1);
-        pasien->berat_badan = 0;
-        pasien->suhu_tubuh = 0;
-        pasien->tekanan_darah_sistolik = 0;
-        pasien->tekanan_darah_diastolik = 0;
-        pasien->detak_jantung = 0;
-        pasien->saturasi_oksigen = 0;
-        pasien->kadar_gula_darah = 0;
-        pasien->tinggi_badan = 0;
-        pasien->kadar_kolesterol = 0;
-        pasien->trombosit = 0;
-        pasien->status_checkup = FALSE;
-        freeStack(&pasien->perut);
-        freeRiwayatPenyakit(pasien);
+
+        // Bebaslan data pasien
+        resetDataPasien(pasien);
 
         // Atur ulang antrian
         dequeue(&denah_rs->grid[row_ruangan_dokter][col_ruangan_dokter].pasien);

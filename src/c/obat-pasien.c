@@ -367,19 +367,8 @@ void pulangDok(Denah *d, MapObatPenyakit *m, DatabasePenyakit *db_penyakit, Data
     if (current_pasien->nyawa == 3 && length > 0)
     {
         // Bebaskan data pasien
-        current_pasien->berat_badan = 0;
-        current_pasien->suhu_tubuh = 0;
-        current_pasien->tekanan_darah_sistolik = 0;
-        current_pasien->tekanan_darah_diastolik = 0;
-        current_pasien->detak_jantung = 0;
-        current_pasien->saturasi_oksigen = 0;
-        current_pasien->kadar_gula_darah = 0;
-        current_pasien->tinggi_badan = 0;
-        current_pasien->kadar_kolesterol = 0;
-        current_pasien->trombosit = 0;
-        current_pasien->status_checkup = FALSE;
+        resetDataPasien(current_pasien);
         freeStack(&current_pasien->perut);
-        freeRiwayatPenyakit(current_pasien);
 
         // Menentukan row dan col ruangan
         int row = idx_ruangan_pasien / d->kolom;

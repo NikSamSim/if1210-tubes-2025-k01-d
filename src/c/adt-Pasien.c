@@ -218,11 +218,31 @@ void deletePasien(Denah *denah_rs, DatabasePengguna *db_pengguna, DatabasePasien
 /* Mengosongkan riwayat penyakit pasien */
 /* I.S. p terdefinisi */
 /* F.S. riwayat_penyakit pada pasien dikosongkan */
-void freeRiwayatPenyakit(Pasien *p)
+void freeRiwayatPenyakit(Pasien *pasien)
 {
-    if (p == NULL)
+    if (pasien == NULL)
         return;
-    p->riwayat_penyakit[0] = '\0';
+    pasien->riwayat_penyakit[0] = '\0';
+}
+
+/* Mengatur semua atribut hasil checkup pasien ke nilai default, mengosongkan stack perut, dan membebaskan memori/struktur riwayat penyakit. */
+/* I.S.  : Pasien memiliki data hasil checkup dan riwayat penyakit yang mungkin telah terisi. */
+/* F.S.  : Data hasil checkup pasien disetel ulang ke nilai default (0 atau FALSE),
+          stack perut dikosongkan, dan riwayat penyakit dibebaskan. */
+void resetDataPasien(Pasien *pasien)
+{
+    pasien->berat_badan = 0;
+    pasien->suhu_tubuh = 0;
+    pasien->tekanan_darah_sistolik = 0;
+    pasien->tekanan_darah_diastolik = 0;
+    pasien->detak_jantung = 0;
+    pasien->saturasi_oksigen = 0;
+    pasien->kadar_gula_darah = 0;
+    pasien->tinggi_badan = 0;
+    pasien->kadar_kolesterol = 0;
+    pasien->trombosit = 0;
+    pasien->status_checkup = FALSE;
+    freeRiwayatPenyakit(pasien);
 }
 
 /* Membebaskan memori database pasien */
